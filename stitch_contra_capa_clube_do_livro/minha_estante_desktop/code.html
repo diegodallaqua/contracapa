@@ -1,0 +1,407 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Minha Estante - Contracapa</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+    globalThis.tailwind = globalThis.tailwind || {};
+    globalThis.tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          colors: {
+            'light-background': '#F6F7F2',
+            'light-surface': '#FFFFFF',
+            'light-surface-container': '#EEF1E8',
+            'light-on-surface': '#1F2A24',
+            'light-on-surface-muted': '#414943',
+            'light-primary': '#2F5D46',
+            'light-on-primary': '#FFFFFF',
+            'light-primary-container': '#D9E6DC',
+            'light-on-primary-container': '#131E18',
+            'light-accent': '#C4622D',
+            'light-accent-surface': '#FFEDE6',
+            'light-on-accent-surface': '#561F00',
+            'light-outline': '#87948B',
+            'light-outline-variant': '#DCE5DD',
+            'light-error': '#BA1A1A',
+            'light-on-error': '#FFFFFF',
+            'dark-background': '#111713',
+            'dark-surface': '#1A231D',
+            'dark-surface-container': '#222D26',
+            'dark-on-surface': '#E6EDE7',
+            'dark-on-surface-muted': '#A5ADA6',
+            'dark-primary': '#7FBF9A',
+            'dark-on-primary': '#111713',
+            'dark-primary-container': '#214F39',
+            'dark-on-primary-container': '#E6EDE7',
+            'dark-accent': '#E8935F',
+            'dark-accent-surface': '#351000',
+            'dark-on-accent-surface': '#FFDBCC',
+            'dark-outline': '#55615A',
+            'dark-outline-variant': '#2B322D',
+            'dark-error': '#FFB4AB',
+            'dark-on-error': '#690004',
+          },
+          borderRadius: {
+            'sm': '6px',
+            'DEFAULT': '10px',
+            'md': '12px',
+            'lg': '16px',
+            'xl': '20px',
+            'full': '9999px',
+          },
+          spacing: {
+            'gutter-xs': '4px',
+            'gutter-sm': '8px',
+            'gutter-md': '16px',
+            'gutter-lg': '24px',
+            'gutter-xl': '32px',
+            'section': '40px',
+            'page-margin': '20px',
+          },
+          fontFamily: {
+            'display': ['"Alegreya"', 'sans-serif'],
+            'headline': ['"Alegreya"', 'sans-serif'],
+            'title': ['"Alegreya"', 'sans-serif'],
+            'body': ['"Lato"', 'sans-serif'],
+            'label': ['"Lato"', 'sans-serif'],
+            'mono': ['"Source Code Pro"', 'monospace'],
+          },
+          fontSize: {
+            'display-lg': ['36px', { lineHeight: '44px', letterSpacing: '-0.5px', fontWeight: '700' }],
+            'display-lg-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.25px', fontWeight: '700' }],
+            'headline-lg': ['28px', { lineHeight: '34px', letterSpacing: '-0.25px', fontWeight: '700' }],
+            'headline-md': ['22px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '700' }],
+            'title-md': ['18px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '700' }],
+            'body-lg': ['17px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '400' }],
+            'body-md': ['15px', { lineHeight: '23px', letterSpacing: '0.1px', fontWeight: '400' }],
+            'label-lg': ['15px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '700' }],
+            'label-md': ['13px', { lineHeight: '18px', letterSpacing: '0.2px', fontWeight: '700' }],
+            'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '700' }],
+            'mono-sm': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '600' }],
+          },
+          transitionDuration: {
+            'state-change': '120ms',
+            'surface-enter': '220ms',
+            'surface-exit': '150ms',
+          },
+          transitionDelay: {
+            'state-change': '0ms',
+            'surface-enter': '0ms',
+            'surface-exit': '0ms',
+          },
+          transitionTimingFunction: {
+            'state-change': 'ease-out',
+            'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+            'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+          },
+        },
+      },
+    };
+    if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+  </script>
+  <link href="https://fonts.googleapis.com/css2?family=Alegreya:wght@700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Lato:wght@400;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Source+Code+Pro:wght@600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+
+    [hidden] {
+      display: none !important;
+    }
+
+    dialog::backdrop {
+      background-color: rgba(17, 23, 19, 0.55);
+    }
+  </style>
+</head>
+
+<body class="bg-light-background dark:bg-dark-background text-light-on-surface dark:text-dark-on-surface font-body antialiased">
+  <div class="min-h-[1024px] flex flex-col" data-stitch-vh="min-h-[1024px]===min-h-screen">
+    <!-- App Shell Header -->
+    <header class="sticky top-0 z-20 bg-light-surface dark:bg-dark-surface border-b border-light-outline-variant dark:border-dark-outline-variant">
+      <div class="max-w-6xl mx-auto px-gutter-lg py-gutter-sm flex items-center justify-between gap-gutter-md">
+        <a href="MinhaEstanteDesktop.html" class="flex items-center gap-gutter-sm min-h-[44px]">
+          <span class="material-symbols-outlined text-[24px] text-light-primary dark:text-dark-primary" aria-hidden="true">auto_stories</span>
+          <span class="font-display text-headline-md text-light-on-surface dark:text-dark-on-surface" data-design-text-token="headline-md">Contracapa</span>
+        </a>
+
+        <nav aria-label="Navegação principal" class="flex items-center gap-gutter-sm">
+          <a href="MinhaEstanteDesktop.html" aria-current="page" class="inline-flex items-center gap-gutter-xs min-h-[44px] px-gutter-md rounded bg-light-primary-container dark:bg-dark-primary-container text-light-on-primary-container dark:text-dark-on-primary-container font-label text-label-lg" data-design-text-token="label-lg">
+            Minha estante
+          </a>
+          <a href="../adicionar-livro-desktop/AdicionarLivroDesktop.html" class="inline-flex items-center gap-gutter-xs min-h-[44px] px-gutter-md rounded text-light-on-surface-muted dark:text-dark-on-surface-muted hover:text-light-on-surface dark:hover:text-dark-on-surface font-label text-label-lg" data-design-text-token="label-lg">
+            Adicionar livro
+          </a>
+        </nav>
+
+        <div class="flex items-center gap-gutter-sm">
+          <button id="theme-toggle" type="button" aria-label="Alternar tema claro e escuro" class="inline-flex items-center gap-gutter-xs min-h-[44px] px-gutter-md rounded-full border border-light-outline-variant dark:border-dark-outline-variant text-light-on-surface dark:text-dark-on-surface hover:bg-light-surface-container dark:hover:bg-dark-surface-container transition-colors duration-state-change">
+            <span id="theme-icon" class="material-symbols-outlined text-[20px]" aria-hidden="true">dark_mode</span>
+            <span id="theme-label" class="font-label text-label-md" data-design-text-token="label-md">Tema escuro</span>
+          </button>
+          <a href="../auth-desktop/CadastroLoginDesktop.html" class="inline-flex items-center justify-center min-h-[44px] px-gutter-sm rounded font-label text-label-md text-light-primary dark:text-dark-primary hover:underline" data-design-text-token="label-md">
+            Sair
+          </a>
+        </div>
+      </div>
+    </header>
+
+    <main class="flex-1 max-w-6xl w-full mx-auto px-gutter-lg py-gutter-xl">
+      <div class="flex flex-wrap items-end justify-between gap-gutter-md mb-gutter-xl">
+        <div class="flex flex-col gap-gutter-xs">
+          <h1 class="font-display text-display-lg text-light-on-surface dark:text-dark-on-surface" data-design-text-token="display-lg">Minha estante</h1>
+          <p class="font-body text-body-lg text-light-on-surface-muted dark:text-dark-on-surface-muted" data-design-text-token="body-lg">
+            Livros que você está lendo agora, com discussões protegidas por página.
+          </p>
+        </div>
+
+        <div class="flex items-center gap-gutter-sm">
+          <button id="toggle-empty-state" type="button" class="inline-flex items-center justify-center min-h-[44px] px-gutter-md rounded border border-light-outline dark:border-dark-outline bg-light-surface dark:bg-dark-surface text-light-on-surface dark:text-dark-on-surface font-label text-label-md hover:bg-light-surface-container dark:hover:bg-dark-surface-container transition-colors duration-state-change">
+            <span id="empty-toggle-text" data-design-text-token="label-md">Simular estante vazia</span>
+          </button>
+          <a href="../adicionar-livro-desktop/AdicionarLivroDesktop.html" data-component-id="button-with-icon" data-component-type="button" data-component-variant="with-icon" class="inline-flex items-center justify-center gap-gutter-xs min-h-[44px] px-gutter-lg rounded bg-light-primary dark:bg-dark-primary text-light-on-primary dark:text-dark-on-primary font-label text-label-lg hover:opacity-90 transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">add</span>
+            <span data-design-text-token="label-lg">Adicionar livro</span>
+          </a>
+        </div>
+      </div>
+
+      <!-- Grade 3 colunas em desktop -->
+      <section id="books-grid" aria-label="Livros em leitura" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-gutter-lg items-stretch">
+        <!-- Livro 1 -->
+        <article data-book-id="dom-casmurro" data-total-pages="256" data-current-page="142" data-component-id="card-action" data-component-type="card" data-component-variant="action" class="relative bg-light-surface dark:bg-dark-surface border border-light-outline-variant dark:border-dark-outline-variant rounded-md p-gutter-lg flex flex-col justify-between gap-gutter-md h-full">
+          <div class="flex gap-gutter-md">
+            <img src="images/image_1.png" alt="Capa do livro Dom Casmurro" class="w-20 h-28 rounded-sm object-cover shrink-0 border border-light-outline-variant dark:border-dark-outline-variant">
+            <div class="flex flex-col justify-between flex-1 min-w-0 gap-gutter-sm">
+              <div>
+                <h2 class="font-headline text-headline-md text-light-on-surface dark:text-dark-on-surface text-balance" data-design-text-token="headline-md">Dom Casmurro</h2>
+                <p class="font-body text-body-md text-light-on-surface-muted dark:text-dark-on-surface-muted" data-design-text-token="body-md">Machado de Assis</p>
+              </div>
+              <div class="flex flex-col gap-gutter-xs">
+                <div class="flex items-center justify-between gap-gutter-sm">
+                  <span class="book-page-label font-mono text-mono-sm text-light-on-surface dark:text-dark-on-surface tabular-nums" data-design-text-token="mono-sm">Pág. 142 de 256</span>
+                  <span class="book-percent-label font-mono text-mono-sm text-light-on-surface-muted dark:text-dark-on-surface-muted tabular-nums" data-design-text-token="mono-sm">55%</span>
+                </div>
+                <div class="book-progress-track w-full h-2 rounded-full bg-light-surface-container dark:bg-dark-surface-container overflow-hidden" role="progressbar" aria-label="Progresso em Dom Casmurro" aria-valuenow="55" aria-valuemin="0" aria-valuemax="100">
+                  <div class="book-progress-fill h-full bg-light-accent dark:bg-dark-accent rounded-full" style="width: 55%"></div>
+                </div>
+              </div>
+            </div>
+          </div>
+          <footer class="flex items-center justify-between gap-gutter-sm pt-gutter-sm border-t border-light-outline-variant dark:border-dark-outline-variant">
+            <a href="../livro-desktop/PaginaDoLivroDesktop.html" class="inline-flex items-center min-h-[44px] font-label text-label-md text-light-primary dark:text-dark-primary hover:underline" data-design-text-token="label-md">
+              Abrir discussões
+            </a>
+            <button type="button" class="open-progress-btn inline-flex items-center justify-center min-h-[44px] px-gutter-md py-gutter-sm rounded bg-light-primary dark:bg-dark-primary text-light-on-primary dark:text-dark-on-primary font-label text-label-md hover:opacity-90 transition-colors duration-state-change">
+              <span data-design-text-token="label-md">Atualizar progresso</span>
+            </button>
+          </footer>
+        </article>
+
+        <!-- Livro 2 -->
+        <article data-book-id="memorias-postumas" data-total-pages="240" data-current-page="64" data-component-id="card-action" data-component-type="card" data-component-variant="action" class="relative bg-light-surface dark:bg-dark-surface border border-light-outline-variant dark:border-dark-outline-variant rounded-md p-gutter-lg flex flex-col justify-between gap-gutter-md h-full">
+          <div class="flex gap-gutter-md">
+            <img src="images/image_2.png" alt="Capa do livro Memórias Póstumas de Brás Cubas" class="w-20 h-28 rounded-sm object-cover shrink-0 border border-light-outline-variant dark:border-dark-outline-variant">
+            <div class="flex flex-col justify-between flex-1 min-w-0 gap-gutter-sm">
+              <div>
+                <h2 class="font-headline text-headline-md text-light-on-surface dark:text-dark-on-surface text-balance" data-design-text-token="headline-md">Memórias Póstumas de Brás Cubas</h2>
+                <p class="font-body text-body-md text-light-on-surface-muted dark:text-dark-on-surface-muted" data-design-text-token="body-md">Machado de Assis</p>
+              </div>
+              <div class="flex flex-col gap-gutter-xs">
+                <div class="flex items-center justify-between gap-gutter-sm">
+                  <span class="book-page-label font-mono text-mono-sm text-light-on-surface dark:text-dark-on-surface tabular-nums" data-design-text-token="mono-sm">Pág. 64 de 240</span>
+                  <span class="book-percent-label font-mono text-mono-sm text-light-on-surface-muted dark:text-dark-on-surface-muted tabular-nums" data-design-text-token="mono-sm">27%</span>
+                </div>
+                <div class="book-progress-track w-full h-2 rounded-full bg-light-surface-container dark:bg-dark-surface-container overflow-hidden" role="progressbar" aria-label="Progresso em Memórias Póstumas de Brás Cubas" aria-valuenow="27" aria-valuemin="0" aria-valuemax="100">
+                  <div class="book-progress-fill h-full bg-light-accent dark:bg-dark-accent rounded-full" style="width: 27%"></div>
+                </div>
+              </div>
+            </div>
+          </div>
+          <footer class="flex items-center justify-between gap-gutter-sm pt-gutter-sm border-t border-light-outline-variant dark:border-dark-outline-variant">
+            <a href="../livro-desktop/PaginaDoLivroDesktop.html" class="inline-flex items-center min-h-[44px] font-label text-label-md text-light-primary dark:text-dark-primary hover:underline" data-design-text-token="label-md">
+              Abrir discussões
+            </a>
+            <button type="button" class="open-progress-btn inline-flex items-center justify-center min-h-[44px] px-gutter-md py-gutter-sm rounded bg-light-primary dark:bg-dark-primary text-light-on-primary dark:text-dark-on-primary font-label text-label-md hover:opacity-90 transition-colors duration-state-change">
+              <span data-design-text-token="label-md">Atualizar progresso</span>
+            </button>
+          </footer>
+        </article>
+
+        <!-- Livro 3 -->
+        <article data-book-id="o-cortico" data-total-pages="224" data-current-page="198" data-component-id="card-action" data-component-type="card" data-component-variant="action" class="relative bg-light-surface dark:bg-dark-surface border border-light-outline-variant dark:border-dark-outline-variant rounded-md p-gutter-lg flex flex-col justify-between gap-gutter-md h-full">
+          <div class="flex gap-gutter-md">
+            <img src="images/image_3.png" alt="Capa do livro O Cortiço" class="w-20 h-28 rounded-sm object-cover shrink-0 border border-light-outline-variant dark:border-dark-outline-variant">
+            <div class="flex flex-col justify-between flex-1 min-w-0 gap-gutter-sm">
+              <div>
+                <h2 class="font-headline text-headline-md text-light-on-surface dark:text-dark-on-surface text-balance" data-design-text-token="headline-md">O Cortiço</h2>
+                <p class="font-body text-body-md text-light-on-surface-muted dark:text-dark-on-surface-muted" data-design-text-token="body-md">Aluísio Azevedo</p>
+              </div>
+              <div class="flex flex-col gap-gutter-xs">
+                <div class="flex items-center justify-between gap-gutter-sm">
+                  <span class="book-page-label font-mono text-mono-sm text-light-on-surface dark:text-dark-on-surface tabular-nums" data-design-text-token="mono-sm">Pág. 198 de 224</span>
+                  <span class="book-percent-label font-mono text-mono-sm text-light-on-surface-muted dark:text-dark-on-surface-muted tabular-nums" data-design-text-token="mono-sm">88%</span>
+                </div>
+                <div class="book-progress-track w-full h-2 rounded-full bg-light-surface-container dark:bg-dark-surface-container overflow-hidden" role="progressbar" aria-label="Progresso em O Cortiço" aria-valuenow="88" aria-valuemin="0" aria-valuemax="100">
+                  <div class="book-progress-fill h-full bg-light-accent dark:bg-dark-accent rounded-full" style="width: 88%"></div>
+                </div>
+              </div>
+            </div>
+          </div>
+          <footer class="flex items-center justify-between gap-gutter-sm pt-gutter-sm border-t border-light-outline-variant dark:border-dark-outline-variant">
+            <a href="../livro-desktop/PaginaDoLivroDesktop.html" class="inline-flex items-center min-h-[44px] font-label text-label-md text-light-primary dark:text-dark-primary hover:underline" data-design-text-token="label-md">
+              Abrir discussões
+            </a>
+            <button type="button" class="open-progress-btn inline-flex items-center justify-center min-h-[44px] px-gutter-md py-gutter-sm rounded bg-light-primary dark:bg-dark-primary text-light-on-primary dark:text-dark-on-primary font-label text-label-md hover:opacity-90 transition-colors duration-state-change">
+              <span data-design-text-token="label-md">Atualizar progresso</span>
+            </button>
+          </footer>
+        </article>
+      </section>
+
+      <!-- Estado de estante vazia -->
+      <section id="empty-shelf" hidden aria-label="Estante vazia" class="bg-light-surface dark:bg-dark-surface border border-light-outline-variant dark:border-dark-outline-variant rounded-lg p-gutter-xl text-center max-w-lg mx-auto my-gutter-xl">
+        <div class="w-14 h-14 mx-auto mb-gutter-md rounded-full bg-light-primary-container dark:bg-dark-primary-container flex items-center justify-center">
+          <span class="material-symbols-outlined text-[28px] text-light-primary dark:text-dark-primary" aria-hidden="true">menu_book</span>
+        </div>
+        <h2 class="font-headline text-headline-md text-light-on-surface dark:text-dark-on-surface mb-gutter-xs" data-design-text-token="headline-md">Sua estante ainda está vazia</h2>
+        <p class="font-body text-body-md text-light-on-surface-muted dark:text-dark-on-surface-muted mb-gutter-lg text-pretty" data-design-text-token="body-md">
+          Adicione o livro que você está lendo agora para registrar sua página atual e acompanhar os comentários do clube sem spoilers.
+        </p>
+        <a href="../adicionar-livro-desktop/AdicionarLivroDesktop.html" class="inline-flex items-center justify-center gap-gutter-xs min-h-[48px] px-gutter-lg rounded bg-light-primary dark:bg-dark-primary text-light-on-primary dark:text-dark-on-primary font-label text-label-lg hover:opacity-90 transition-colors duration-state-change">
+          <span class="material-symbols-outlined text-[20px]" aria-hidden="true">add</span>
+          <span data-design-text-token="label-lg">Escolher meu primeiro livro</span>
+        </a>
+      </section>
+    </main>
+
+    <!-- Modal Atualizar Progresso -->
+    <dialog id="progress-dialog" data-component-id="modal-standard" data-component-type="modal" data-component-variant="standard" aria-labelledby="progress-dialog-title" class="w-[calc(100%-32px)] max-w-md m-auto p-gutter-lg rounded-lg bg-light-surface dark:bg-dark-surface border border-light-outline-variant dark:border-dark-outline-variant text-light-on-surface dark:text-dark-on-surface">
+      <header class="flex items-start justify-between gap-gutter-md mb-gutter-md">
+        <div>
+          <h2 id="progress-dialog-title" class="font-headline text-headline-md" data-design-text-token="headline-md">Atualizar progresso</h2>
+          <p id="progress-dialog-book" class="font-body text-body-md text-light-on-surface-muted dark:text-dark-on-surface-muted" data-design-text-token="body-md">Dom Casmurro · 256 páginas</p>
+        </div>
+        <button id="close-progress-dialog" type="button" aria-label="Fechar janela" class="inline-flex items-center justify-center w-[44px] h-[44px] rounded-full text-light-on-surface dark:text-dark-on-surface hover:bg-light-surface-container dark:hover:bg-dark-surface-container">
+          <span class="material-symbols-outlined text-[22px]" aria-hidden="true">close</span>
+        </button>
+      </header>
+
+      <form id="progress-form" class="flex flex-col gap-gutter-md">
+        <label class="flex flex-col gap-gutter-xs">
+          <span class="font-label text-label-md text-light-on-surface dark:text-dark-on-surface" data-design-text-token="label-md">Página atual</span>
+          <input id="progress-input" type="number" inputmode="numeric" min="1" max="256" class="w-full min-h-[44px] px-gutter-md py-gutter-sm rounded bg-light-surface dark:bg-dark-surface border border-light-outline dark:border-dark-outline text-light-on-surface dark:text-dark-on-surface font-mono text-mono-sm tabular-nums">
+          <span id="progress-hint" class="font-body text-label-sm text-light-on-surface-muted dark:text-dark-on-surface-muted" data-design-text-token="label-sm">Digite um número entre 1 e 256.</span>
+        </label>
+        <p id="progress-error" role="alert" hidden class="font-body text-label-md text-light-error dark:text-dark-error"></p>
+
+        <footer class="flex items-center justify-end gap-gutter-sm pt-gutter-sm">
+          <button id="cancel-progress-dialog" type="button" class="inline-flex items-center justify-center min-h-[44px] px-gutter-md rounded border border-light-outline dark:border-dark-outline text-light-on-surface dark:text-dark-on-surface font-label text-label-lg">
+            <span data-design-text-token="label-lg">Cancelar</span>
+          </button>
+          <button type="submit" class="inline-flex items-center justify-center min-h-[44px] px-gutter-lg rounded bg-light-primary dark:bg-dark-primary text-light-on-primary dark:text-dark-on-primary font-label text-label-lg">
+            <span data-design-text-token="label-lg">Salvar página</span>
+          </button>
+        </footer>
+      </form>
+    </dialog>
+  </div>
+
+  <script>
+    (function () {
+      const root = document.documentElement;
+      const themeToggle = document.getElementById('theme-toggle');
+      const themeIcon = document.getElementById('theme-icon');
+      const themeLabel = document.getElementById('theme-label');
+
+      function applyTheme(isDark) {
+        root.classList.toggle('dark', isDark);
+        themeIcon.textContent = isDark ? 'light_mode' : 'dark_mode';
+        themeLabel.textContent = isDark ? 'Tema claro' : 'Tema escuro';
+        try { localStorage.setItem('contracapa-theme', isDark ? 'dark' : 'light'); } catch (e) { }
+      }
+      try {
+        if (localStorage.getItem('contracapa-theme') === 'dark') applyTheme(true);
+      } catch (e) { }
+      themeToggle.addEventListener('click', function () { applyTheme(!root.classList.contains('dark')); });
+
+      const booksGrid = document.getElementById('books-grid');
+      const emptyShelf = document.getElementById('empty-shelf');
+      const toggleEmptyBtn = document.getElementById('toggle-empty-state');
+      const emptyToggleText = document.getElementById('empty-toggle-text');
+      let showingEmpty = false;
+
+      toggleEmptyBtn.addEventListener('click', function () {
+        showingEmpty = !showingEmpty;
+        booksGrid.hidden = showingEmpty;
+        emptyShelf.hidden = !showingEmpty;
+        emptyToggleText.textContent = showingEmpty ? 'Ver livros em leitura' : 'Simular estante vazia';
+      });
+
+      const dialog = document.getElementById('progress-dialog');
+      const dialogBook = document.getElementById('progress-dialog-book');
+      const progressInput = document.getElementById('progress-input');
+      const progressHint = document.getElementById('progress-hint');
+      const progressError = document.getElementById('progress-error');
+      let activeCard = null;
+
+      document.querySelectorAll('.open-progress-btn').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          activeCard = btn.closest('article');
+          const title = activeCard.querySelector('h2').textContent;
+          const total = Number(activeCard.dataset.totalPages);
+          const current = Number(activeCard.dataset.currentPage);
+          dialogBook.textContent = title + ' · ' + total + ' páginas';
+          progressInput.value = current;
+          progressInput.max = total;
+          progressHint.textContent = 'Digite um número entre 1 e ' + total + '.';
+          progressError.hidden = true;
+          dialog.showModal();
+        });
+      });
+
+      function closeDialog() { dialog.close(); }
+      document.getElementById('close-progress-dialog').addEventListener('click', closeDialog);
+      document.getElementById('cancel-progress-dialog').addEventListener('click', closeDialog);
+
+      document.getElementById('progress-form').addEventListener('submit', function (e) {
+        e.preventDefault();
+        if (!activeCard) return;
+        const total = Number(activeCard.dataset.totalPages);
+        const val = Number(progressInput.value);
+        if (!Number.isInteger(val) || val < 1 || val > total) {
+          progressError.textContent = 'Informe uma página válida entre 1 e ' + total + ' para esta edição.';
+          progressError.hidden = false;
+          return;
+        }
+        const pct = Math.round((val / total) * 100);
+        activeCard.dataset.currentPage = String(val);
+        activeCard.querySelector('.book-page-label').textContent = 'Pág. ' + val + ' de ' + total;
+        activeCard.querySelector('.book-percent-label').textContent = pct + '%';
+        activeCard.querySelector('.book-progress-track').setAttribute('aria-valuenow', String(pct));
+        activeCard.querySelector('.book-progress-fill').style.width = pct + '%';
+        dialog.close();
+      });
+    })();
+  </script>
+
+
+</body>
+
+</html>

@@ -1,0 +1,511 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Dom Casmurro - Contracapa</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+    globalThis.tailwind = globalThis.tailwind || {};
+    globalThis.tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          colors: {
+            'light-background': '#F6F7F2',
+            'light-surface': '#FFFFFF',
+            'light-surface-container': '#EEF1E8',
+            'light-on-surface': '#1F2A24',
+            'light-on-surface-muted': '#414943',
+            'light-primary': '#2F5D46',
+            'light-on-primary': '#FFFFFF',
+            'light-primary-container': '#D9E6DC',
+            'light-on-primary-container': '#131E18',
+            'light-accent': '#C4622D',
+            'light-accent-surface': '#FFEDE6',
+            'light-on-accent-surface': '#561F00',
+            'light-outline': '#87948B',
+            'light-outline-variant': '#DCE5DD',
+            'light-error': '#BA1A1A',
+            'light-on-error': '#FFFFFF',
+            'dark-background': '#111713',
+            'dark-surface': '#1A231D',
+            'dark-surface-container': '#222D26',
+            'dark-on-surface': '#E6EDE7',
+            'dark-on-surface-muted': '#A5ADA6',
+            'dark-primary': '#7FBF9A',
+            'dark-on-primary': '#111713',
+            'dark-primary-container': '#214F39',
+            'dark-on-primary-container': '#E6EDE7',
+            'dark-accent': '#E8935F',
+            'dark-accent-surface': '#351000',
+            'dark-on-accent-surface': '#FFDBCC',
+            'dark-outline': '#55615A',
+            'dark-outline-variant': '#2B322D',
+            'dark-error': '#FFB4AB',
+            'dark-on-error': '#690004',
+          },
+          borderRadius: {
+            'sm': '6px',
+            'DEFAULT': '10px',
+            'md': '12px',
+            'lg': '16px',
+            'xl': '20px',
+            'full': '9999px',
+          },
+          spacing: {
+            'gutter-xs': '4px',
+            'gutter-sm': '8px',
+            'gutter-md': '16px',
+            'gutter-lg': '24px',
+            'gutter-xl': '32px',
+            'section': '40px',
+            'page-margin': '20px',
+          },
+          fontFamily: {
+            'display': ['"Alegreya"', 'sans-serif'],
+            'headline': ['"Alegreya"', 'sans-serif'],
+            'title': ['"Alegreya"', 'sans-serif'],
+            'body': ['"Lato"', 'sans-serif'],
+            'label': ['"Lato"', 'sans-serif'],
+            'mono': ['"Source Code Pro"', 'monospace'],
+          },
+          fontSize: {
+            'display-lg': ['36px', { lineHeight: '44px', letterSpacing: '-0.5px', fontWeight: '700' }],
+            'display-lg-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.25px', fontWeight: '700' }],
+            'headline-lg': ['28px', { lineHeight: '34px', letterSpacing: '-0.25px', fontWeight: '700' }],
+            'headline-md': ['22px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '700' }],
+            'title-md': ['18px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '700' }],
+            'body-lg': ['17px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '400' }],
+            'body-md': ['15px', { lineHeight: '23px', letterSpacing: '0.1px', fontWeight: '400' }],
+            'label-lg': ['15px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '700' }],
+            'label-md': ['13px', { lineHeight: '18px', letterSpacing: '0.2px', fontWeight: '700' }],
+            'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '700' }],
+            'mono-sm': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '600' }],
+          },
+          transitionDuration: {
+            'state-change': '120ms',
+            'surface-enter': '220ms',
+            'surface-exit': '150ms',
+          },
+          transitionDelay: {
+            'state-change': '0ms',
+            'surface-enter': '0ms',
+            'surface-exit': '0ms',
+          },
+          transitionTimingFunction: {
+            'state-change': 'ease-out',
+            'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+            'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+          },
+        },
+      },
+    };
+    if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+  </script>
+  <link href="https://fonts.googleapis.com/css2?family=Alegreya:wght@700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Lato:wght@400;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Source+Code+Pro:wght@600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+
+    [hidden] {
+      display: none !important;
+    }
+
+    dialog::backdrop {
+      background-color: rgba(17, 23, 19, 0.55);
+    }
+  </style>
+</head>
+
+<body class="bg-light-background dark:bg-dark-background text-light-on-surface dark:text-dark-on-surface font-body antialiased">
+  <div class="min-h-[884px] flex flex-col" data-stitch-vh="min-h-[884px]===min-h-screen">
+    <!-- App Shell Header -->
+    <header class="sticky top-0 z-20 bg-light-surface dark:bg-dark-surface border-b border-light-outline-variant dark:border-dark-outline-variant">
+      <div class="max-w-5xl mx-auto px-page-margin md:px-gutter-lg py-gutter-sm flex items-center justify-between gap-gutter-md">
+        <a href="../estante/MinhaEstante.html" class="inline-flex items-center gap-gutter-xs min-h-[44px] text-light-primary dark:text-dark-primary font-label text-label-lg hover:underline" data-design-text-token="label-lg">
+          <span class="material-symbols-outlined text-[20px]" aria-hidden="true">arrow_back</span>
+          <span>Minha estante</span>
+        </a>
+
+        <div class="flex items-center gap-gutter-xs">
+          <button id="theme-toggle" type="button" aria-label="Alternar tema claro e escuro" class="inline-flex items-center justify-center w-[44px] h-[44px] rounded-full text-light-on-surface dark:text-dark-on-surface hover:bg-light-surface-container dark:hover:bg-dark-surface-container transition-colors duration-state-change">
+            <span id="theme-icon" class="material-symbols-outlined text-[22px]" aria-hidden="true">dark_mode</span>
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <main class="flex-1 max-w-3xl w-full mx-auto px-page-margin md:px-gutter-lg py-gutter-lg md:py-gutter-xl flex flex-col gap-gutter-xl">
+      <!-- Cabeçalho do livro e meu progresso -->
+      <section class="relative bg-light-surface dark:bg-dark-surface border border-light-outline-variant dark:border-dark-outline-variant rounded-lg p-gutter-lg flex flex-col gap-gutter-lg">
+        <!-- Referência sutil a marcador de página -->
+        <div class="absolute top-0 right-gutter-lg w-5 h-7 bg-light-accent dark:bg-dark-accent rounded-b-sm" aria-hidden="true"></div>
+
+        <div class="flex flex-col sm:flex-row gap-gutter-lg">
+          <img src="images/image_1.png" alt="Capa do livro Dom Casmurro" class="w-24 h-36 sm:w-28 sm:h-40 rounded-sm object-cover shrink-0 border border-light-outline-variant dark:border-dark-outline-variant">
+          <div class="flex flex-col justify-between flex-1 gap-gutter-md pr-gutter-lg">
+            <div>
+              <h1 class="font-display text-display-lg-mobile md:text-display-lg text-light-on-surface dark:text-dark-on-surface text-balance" data-design-text-token="display-lg">Dom Casmurro</h1>
+              <p class="font-body text-body-lg text-light-on-surface-muted dark:text-dark-on-surface-muted" data-design-text-token="body-lg">Machado de Assis</p>
+            </div>
+
+            <div class="flex flex-col gap-gutter-xs">
+              <div class="flex items-center justify-between gap-gutter-sm">
+                <span id="hero-page-label" class="font-mono text-mono-sm text-light-on-surface dark:text-dark-on-surface tabular-nums" data-design-text-token="mono-sm">Meu progresso: pág. 142 de 256</span>
+                <span id="hero-percent-label" class="font-mono text-mono-sm text-light-on-surface-muted dark:text-dark-on-surface-muted tabular-nums" data-design-text-token="mono-sm">55%</span>
+              </div>
+              <div id="hero-progress-track" class="w-full h-2.5 rounded-full bg-light-surface-container dark:bg-dark-surface-container overflow-hidden" role="progressbar" aria-label="Seu progresso em Dom Casmurro" aria-valuenow="55" aria-valuemin="0" aria-valuemax="100">
+                <div id="hero-progress-fill" class="h-full bg-light-accent dark:bg-dark-accent rounded-full" style="width: 55%"></div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="flex flex-wrap items-center gap-gutter-sm pt-gutter-md border-t border-light-outline-variant dark:border-dark-outline-variant">
+          <button id="open-progress-btn" type="button" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" class="inline-flex items-center justify-center gap-gutter-xs min-h-[44px] px-gutter-lg py-gutter-sm rounded bg-light-primary dark:bg-dark-primary text-light-on-primary dark:text-dark-on-primary font-label text-label-lg hover:opacity-90 transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">bookmark</span>
+            <span data-design-text-token="label-lg">Atualizar progresso</span>
+          </button>
+
+          <button id="open-comment-btn" type="button" data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" class="inline-flex items-center justify-center gap-gutter-xs min-h-[44px] px-gutter-lg py-gutter-sm rounded border border-light-primary dark:border-dark-primary text-light-primary dark:text-dark-primary bg-light-surface dark:bg-dark-surface font-label text-label-lg hover:bg-light-primary-container dark:hover:bg-dark-primary-container transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">edit_note</span>
+            <span data-design-text-token="label-lg">Novo comentário</span>
+          </button>
+        </div>
+      </section>
+
+      <!-- Aviso de denúncia registrada -->
+      <div id="report-toast" hidden role="status" class="p-gutter-md rounded-md bg-light-primary-container dark:bg-dark-primary-container text-light-on-primary-container dark:text-dark-on-primary-container flex items-center gap-gutter-sm">
+        <span class="material-symbols-outlined text-[20px]" aria-hidden="true">check_circle</span>
+        <span class="font-label text-label-md" data-design-text-token="label-md">Denúncia registrada. O comentário foi encaminhado para revisão de spoiler.</span>
+      </div>
+
+      <!-- Comentários do clube -->
+      <section aria-label="Comentários do clube" class="flex flex-col gap-gutter-md">
+        <div class="flex flex-wrap items-baseline justify-between gap-gutter-sm">
+          <h2 class="font-headline text-headline-md text-light-on-surface dark:text-dark-on-surface" data-design-text-token="headline-md">Discussões da leitura</h2>
+          <span id="comments-summary" class="font-body text-label-md text-light-on-surface-muted dark:text-dark-on-surface-muted tabular-nums" data-design-text-token="label-md">3 liberados · 2 bloqueados</span>
+        </div>
+
+        <div id="comments-list" class="flex flex-col gap-gutter-md"></div>
+      </section>
+    </main>
+
+    <!-- Modal 5: Atualizar progresso -->
+    <dialog id="progress-dialog" data-component-id="modal-standard" data-component-type="modal" data-component-variant="standard" aria-labelledby="progress-dialog-title" class="w-[calc(100%-32px)] max-w-md m-auto p-gutter-lg rounded-lg bg-light-surface dark:bg-dark-surface border border-light-outline-variant dark:border-dark-outline-variant text-light-on-surface dark:text-dark-on-surface">
+      <header class="flex items-start justify-between gap-gutter-md mb-gutter-md">
+        <div>
+          <h2 id="progress-dialog-title" class="font-headline text-headline-md" data-design-text-token="headline-md">Atualizar progresso</h2>
+          <p class="font-body text-body-md text-light-on-surface-muted dark:text-dark-on-surface-muted" data-design-text-token="body-md">Dom Casmurro · edição de 256 páginas</p>
+        </div>
+        <button id="close-progress-dialog" type="button" aria-label="Fechar janela" class="inline-flex items-center justify-center w-[44px] h-[44px] rounded-full text-light-on-surface dark:text-dark-on-surface hover:bg-light-surface-container dark:hover:bg-dark-surface-container">
+          <span class="material-symbols-outlined text-[22px]" aria-hidden="true">close</span>
+        </button>
+      </header>
+
+      <form id="progress-form" class="flex flex-col gap-gutter-md">
+        <label class="flex flex-col gap-gutter-xs">
+          <span class="font-label text-label-md text-light-on-surface dark:text-dark-on-surface" data-design-text-token="label-md">Página atual</span>
+          <input id="progress-input" type="number" inputmode="numeric" min="1" max="256" value="142" class="w-full min-h-[44px] px-gutter-md py-gutter-sm rounded bg-light-surface dark:bg-dark-surface border border-light-outline dark:border-dark-outline text-light-on-surface dark:text-dark-on-surface font-mono text-mono-sm tabular-nums">
+          <span class="font-body text-label-sm text-light-on-surface-muted dark:text-dark-on-surface-muted" data-design-text-token="label-sm">Ao avançar, comentários até a nova página são liberados automaticamente.</span>
+        </label>
+        <p id="progress-error" role="alert" hidden class="font-body text-label-md text-light-error dark:text-dark-error"></p>
+
+        <footer class="flex items-center justify-end gap-gutter-sm pt-gutter-sm">
+          <button id="cancel-progress-dialog" type="button" class="inline-flex items-center justify-center min-h-[44px] px-gutter-md rounded border border-light-outline dark:border-dark-outline text-light-on-surface dark:text-dark-on-surface font-label text-label-lg">
+            <span data-design-text-token="label-lg">Cancelar</span>
+          </button>
+          <button type="submit" class="inline-flex items-center justify-center min-h-[44px] px-gutter-lg rounded bg-light-primary dark:bg-dark-primary text-light-on-primary dark:text-dark-on-primary font-label text-label-lg">
+            <span data-design-text-token="label-lg">Salvar página</span>
+          </button>
+        </footer>
+      </form>
+    </dialog>
+
+    <!-- Modal 6: Novo comentário -->
+    <dialog id="comment-dialog" data-component-id="modal-standard" data-component-type="modal" data-component-variant="standard" aria-labelledby="comment-dialog-title" class="w-[calc(100%-32px)] max-w-lg m-auto p-gutter-lg rounded-lg bg-light-surface dark:bg-dark-surface border border-light-outline-variant dark:border-dark-outline-variant text-light-on-surface dark:text-dark-on-surface">
+      <header class="flex items-start justify-between gap-gutter-md mb-gutter-md">
+        <div>
+          <h2 id="comment-dialog-title" class="font-headline text-headline-md" data-design-text-token="headline-md">Novo comentário</h2>
+          <p class="font-body text-body-md text-light-on-surface-muted dark:text-dark-on-surface-muted" data-design-text-token="body-md">Seu comentário só aparecerá para quem já chegou à página indicada.</p>
+        </div>
+        <button id="close-comment-dialog" type="button" aria-label="Fechar janela" class="inline-flex items-center justify-center w-[44px] h-[44px] rounded-full text-light-on-surface dark:text-dark-on-surface hover:bg-light-surface-container dark:hover:bg-dark-surface-container">
+          <span class="material-symbols-outlined text-[22px]" aria-hidden="true">close</span>
+        </button>
+      </header>
+
+      <form id="comment-form" class="flex flex-col gap-gutter-md">
+        <label class="flex flex-col gap-gutter-xs">
+          <span class="font-label text-label-md text-light-on-surface dark:text-dark-on-surface" data-design-text-token="label-md">Página de referência</span>
+          <input id="comment-page-input" type="number" inputmode="numeric" min="1" max="256" value="142" class="w-36 min-h-[44px] px-gutter-md py-gutter-sm rounded bg-light-surface dark:bg-dark-surface border border-light-outline dark:border-dark-outline text-light-on-surface dark:text-dark-on-surface font-mono text-mono-sm tabular-nums">
+          <span class="font-body text-label-sm text-light-on-surface-muted dark:text-dark-on-surface-muted" data-design-text-token="label-sm">Preenchido com sua página atual; ajuste se quiser comentar um trecho anterior.</span>
+        </label>
+
+        <label class="flex flex-col gap-gutter-xs">
+          <span class="font-label text-label-md text-light-on-surface dark:text-dark-on-surface" data-design-text-token="label-md">Comentário</span>
+          <textarea id="comment-text-input" rows="4" placeholder="Escreva suas impressões sobre este momento da leitura..." class="w-full p-gutter-md rounded bg-light-surface dark:bg-dark-surface border border-light-outline dark:border-dark-outline text-light-on-surface dark:text-dark-on-surface placeholder:text-light-on-surface-muted dark:placeholder:text-dark-on-surface-muted font-body text-body-md"></textarea>
+        </label>
+
+        <p id="comment-error" role="alert" hidden class="font-body text-label-md text-light-error dark:text-dark-error"></p>
+
+        <footer class="flex items-center justify-end gap-gutter-sm pt-gutter-sm">
+          <button id="cancel-comment-dialog" type="button" class="inline-flex items-center justify-center min-h-[44px] px-gutter-md rounded border border-light-outline dark:border-dark-outline text-light-on-surface dark:text-dark-on-surface font-label text-label-lg">
+            <span data-design-text-token="label-lg">Cancelar</span>
+          </button>
+          <button type="submit" class="inline-flex items-center justify-center min-h-[44px] px-gutter-lg rounded bg-light-primary dark:bg-dark-primary text-light-on-primary dark:text-dark-on-primary font-label text-label-lg">
+            <span data-design-text-token="label-lg">Publicar comentário</span>
+          </button>
+        </footer>
+      </form>
+    </dialog>
+
+    <!-- Modal 7: Denunciar spoiler (confirmação) -->
+    <dialog id="report-dialog" role="alertdialog" data-component-id="modal-alert" data-component-type="modal" data-component-variant="alert" aria-labelledby="report-dialog-title" aria-describedby="report-dialog-desc" class="w-[calc(100%-32px)] max-w-md m-auto p-gutter-lg rounded-lg bg-light-surface dark:bg-dark-surface border border-light-outline-variant dark:border-dark-outline-variant text-light-on-surface dark:text-dark-on-surface">
+      <header class="mb-gutter-sm">
+        <h2 id="report-dialog-title" class="font-headline text-headline-md" data-design-text-token="headline-md">Denunciar spoiler?</h2>
+      </header>
+      <p id="report-dialog-desc" class="font-body text-body-md text-light-on-surface-muted dark:text-dark-on-surface-muted mb-gutter-lg" data-design-text-token="body-md">
+        Este comentário será ocultado temporariamente para revisão caso revele acontecimentos de páginas posteriores à indicada.
+      </p>
+      <footer class="flex items-center justify-end gap-gutter-sm">
+        <button id="cancel-report-dialog" type="button" class="inline-flex items-center justify-center min-h-[44px] px-gutter-md rounded border border-light-outline dark:border-dark-outline text-light-on-surface dark:text-dark-on-surface font-label text-label-lg">
+          <span data-design-text-token="label-lg">Cancelar</span>
+        </button>
+        <button id="confirm-report-btn" type="button" class="inline-flex items-center justify-center min-h-[44px] px-gutter-lg rounded bg-light-error dark:bg-dark-error text-light-on-error dark:text-dark-on-error font-label text-label-lg">
+          <span data-design-text-token="label-lg">Confirmar denúncia</span>
+        </button>
+      </footer>
+    </dialog>
+  </div>
+
+  <script>
+    (function () {
+      const root = document.documentElement;
+      const themeToggle = document.getElementById('theme-toggle');
+      const themeIcon = document.getElementById('theme-icon');
+      function applyTheme(isDark) {
+        root.classList.toggle('dark', isDark);
+        themeIcon.textContent = isDark ? 'light_mode' : 'dark_mode';
+        try { localStorage.setItem('contracapa-theme', isDark ? 'dark' : 'light'); } catch (e) { }
+      }
+      try {
+        if (localStorage.getItem('contracapa-theme') === 'dark') applyTheme(true);
+      } catch (e) { }
+      themeToggle.addEventListener('click', function () { applyTheme(!root.classList.contains('dark')); });
+
+      const TOTAL_PAGES = 256;
+      let currentPage = 142;
+
+      const comments = [
+        {
+          id: 1,
+          author: 'Rafael Nogueira',
+          page: 34,
+          date: '12 out. 2026',
+          text: 'A conversa inicial de José Dias com Dona Glória já mostra como o agregado mede cada palavra para manter seu lugar na casa.'
+        },
+        {
+          id: 2,
+          author: 'Helena Vasconcelos',
+          page: 98,
+          date: '18 out. 2026',
+          text: 'A forma como Bentinho descreve os olhos de ressaca de Capitu deixa no ar uma dúvida que parece nascer muito mais da memória dele do que dos fatos.'
+        },
+        {
+          id: 3,
+          author: 'Beatriz Alencar',
+          page: 136,
+          date: '22 out. 2026',
+          text: 'No seminário, a amizade entre Bentinho e Escobar cresce num ritmo sereno, quase como um refúgio diante das promessas antigas.'
+        },
+        {
+          id: 4,
+          author: 'Lucas Ferraz',
+          page: 178,
+          date: '25 out. 2026',
+          text: 'Depois da saída do seminário, a mudança de tom da narrativa fica evidente: a pressa de Bentinho contrasta com a calma calculada de Capitu.'
+        },
+        {
+          id: 5,
+          author: 'Marina Prado',
+          page: 226,
+          date: '29 out. 2026',
+          text: 'Nos capítulos finais, a solidão do narrador na casa do Engenho Novo transforma cada lembrança em acusação silenciosa.'
+        }
+      ];
+
+      const commentsList = document.getElementById('comments-list');
+      const commentsSummary = document.getElementById('comments-summary');
+      const reportDialog = document.getElementById('report-dialog');
+      const reportToast = document.getElementById('report-toast');
+      let reportingId = null;
+
+      function renderComments() {
+        commentsList.innerHTML = '';
+        let unlockedCount = 0;
+        let lockedCount = 0;
+
+        comments.forEach(function (c) {
+          const isUnlocked = c.page <= currentPage;
+          if (isUnlocked) {
+            unlockedCount++;
+            const pct = Math.round((c.page / TOTAL_PAGES) * 100);
+            const article = document.createElement('article');
+            article.setAttribute('data-component-id', 'card-elevated');
+            article.setAttribute('data-component-type', 'card');
+            article.setAttribute('data-component-variant', 'elevated');
+            article.className = 'bg-light-surface dark:bg-dark-surface border border-light-outline-variant dark:border-dark-outline-variant rounded-md p-gutter-lg flex flex-col gap-gutter-sm';
+            article.innerHTML =
+              '<header class="flex items-start justify-between gap-gutter-md">' +
+              '<div class="flex flex-wrap items-baseline gap-x-gutter-sm gap-y-gutter-xs">' +
+              '<h3 class="font-title text-title-md text-light-on-surface dark:text-dark-on-surface" data-design-text-token="title-md"></h3>' +
+              '<span class="font-mono text-mono-sm text-light-primary dark:text-dark-primary tabular-nums" data-design-text-token="mono-sm"></span>' +
+              '<span class="font-body text-label-sm text-light-on-surface-muted dark:text-dark-on-surface-muted" data-design-text-token="label-sm"></span>' +
+              '</div>' +
+              '<button type="button" class="report-btn inline-flex items-center gap-gutter-xs min-h-[36px] px-gutter-sm rounded text-light-on-surface-muted dark:text-dark-on-surface-muted hover:text-light-error dark:hover:text-dark-error transition-colors duration-state-change" aria-label="Denunciar spoiler">' +
+              '<span class="material-symbols-outlined text-[18px]" aria-hidden="true">flag</span>' +
+              '<span class="font-label text-label-sm" data-design-text-token="label-sm">Denunciar</span>' +
+              '</button>' +
+              '</header>' +
+              '<p class="font-body text-body-md text-light-on-surface dark:text-dark-on-surface max-w-prose text-pretty" data-design-text-token="body-md"></p>';
+
+            article.querySelector('h3').textContent = c.author;
+            const spans = article.querySelectorAll('header span[data-design-text-token]');
+            spans[0].textContent = pct + '% do livro';
+            spans[1].textContent = c.date;
+            article.querySelector('p').textContent = c.text;
+
+            article.querySelector('.report-btn').addEventListener('click', function () {
+              reportingId = c.id;
+              reportDialog.showModal();
+            });
+            commentsList.appendChild(article);
+          } else {
+            lockedCount++;
+            const locked = document.createElement('article');
+            locked.setAttribute('data-component-id', 'card-filled');
+            locked.setAttribute('data-component-type', 'card');
+            locked.setAttribute('data-component-variant', 'filled');
+            locked.className = 'bg-light-surface-container dark:bg-dark-surface-container border border-dashed border-light-outline dark:border-dark-outline rounded-md p-gutter-lg flex items-center gap-gutter-md';
+            locked.innerHTML =
+              '<div class="w-11 h-11 rounded-full bg-light-accent-surface dark:bg-dark-accent-surface flex items-center justify-center shrink-0">' +
+              '<span class="material-symbols-outlined text-[22px] text-light-accent dark:text-dark-accent" style="font-variation-settings: \'FILL\' 1;" aria-hidden="true">lock</span>' +
+              '</div>' +
+              '<div class="flex flex-col gap-gutter-xs">' +
+              '<p class="font-label text-label-lg text-light-on-surface dark:text-dark-on-surface" data-design-text-token="label-lg">Continue lendo para liberar</p>' +
+              '<p class="font-body text-body-md text-light-on-surface-muted dark:text-dark-on-surface-muted" data-design-text-token="body-md">Comentário protegido contra spoilers.</p>' +
+              '</div>';
+            commentsList.appendChild(locked);
+          }
+        });
+
+        commentsSummary.textContent = unlockedCount + ' liberados · ' + lockedCount + ' bloqueados';
+      }
+
+      function updateHeroProgress() {
+        const pct = Math.round((currentPage / TOTAL_PAGES) * 100);
+        document.getElementById('hero-page-label').textContent = 'Meu progresso: pág. ' + currentPage + ' de ' + TOTAL_PAGES;
+        document.getElementById('hero-percent-label').textContent = pct + '%';
+        document.getElementById('hero-progress-track').setAttribute('aria-valuenow', String(pct));
+        document.getElementById('hero-progress-fill').style.width = pct + '%';
+      }
+
+      renderComments();
+
+      // Modal Atualizar Progresso
+      const progressDialog = document.getElementById('progress-dialog');
+      const progressInput = document.getElementById('progress-input');
+      const progressError = document.getElementById('progress-error');
+
+      document.getElementById('open-progress-btn').addEventListener('click', function () {
+        progressInput.value = currentPage;
+        progressError.hidden = true;
+        progressDialog.showModal();
+      });
+      document.getElementById('close-progress-dialog').addEventListener('click', function () { progressDialog.close(); });
+      document.getElementById('cancel-progress-dialog').addEventListener('click', function () { progressDialog.close(); });
+
+      document.getElementById('progress-form').addEventListener('submit', function (e) {
+        e.preventDefault();
+        const val = Number(progressInput.value);
+        if (!Number.isInteger(val) || val < 1 || val > TOTAL_PAGES) {
+          progressError.textContent = 'Informe uma página válida entre 1 e ' + TOTAL_PAGES + '.';
+          progressError.hidden = false;
+          return;
+        }
+        currentPage = val;
+        updateHeroProgress();
+        renderComments();
+        progressDialog.close();
+      });
+
+      // Modal Novo Comentário
+      const commentDialog = document.getElementById('comment-dialog');
+      const commentPageInput = document.getElementById('comment-page-input');
+      const commentTextInput = document.getElementById('comment-text-input');
+      const commentError = document.getElementById('comment-error');
+
+      document.getElementById('open-comment-btn').addEventListener('click', function () {
+        commentPageInput.value = currentPage;
+        commentTextInput.value = '';
+        commentError.hidden = true;
+        commentDialog.showModal();
+      });
+      document.getElementById('close-comment-dialog').addEventListener('click', function () { commentDialog.close(); });
+      document.getElementById('cancel-comment-dialog').addEventListener('click', function () { commentDialog.close(); });
+
+      document.getElementById('comment-form').addEventListener('submit', function (e) {
+        e.preventDefault();
+        const pageVal = Number(commentPageInput.value);
+        const textVal = commentTextInput.value.trim();
+        if (!Number.isInteger(pageVal) || pageVal < 1 || pageVal > TOTAL_PAGES) {
+          commentError.textContent = 'Informe uma página válida entre 1 e ' + TOTAL_PAGES + '.';
+          commentError.hidden = false;
+          return;
+        }
+        if (!textVal) {
+          commentError.textContent = 'Escreva seu comentário antes de publicar.';
+          commentError.hidden = false;
+          return;
+        }
+        comments.unshift({
+          id: Date.now(),
+          author: 'Clara Mendes',
+          page: pageVal,
+          date: 'Agora',
+          text: textVal
+        });
+        renderComments();
+        commentDialog.close();
+      });
+
+      // Modal Denunciar Spoiler
+      document.getElementById('cancel-report-dialog').addEventListener('click', function () { reportDialog.close(); });
+      document.getElementById('confirm-report-btn').addEventListener('click', function () {
+        const idx = comments.findIndex(function (c) { return c.id === reportingId; });
+        if (idx !== -1) comments.splice(idx, 1);
+        renderComments();
+        reportDialog.close();
+        reportToast.hidden = false;
+      });
+    })();
+  </script>
+
+
+</body>
+
+</html>
