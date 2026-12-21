@@ -1,0 +1,15 @@
+node_modules/
+dist/
+coverage/
+
+# Local settings
+.env
+.env.*
+!.env.example
+
+# Logs and editor files
+*.log
+.DS_Store
+.idea/
+.vscode/*
+!.vscode/extensions.json
