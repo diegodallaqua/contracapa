@@ -1,0 +1,229 @@
+@import 'tailwindcss';
+
+/* The basic Latin files come last: that makes them the main ones and spares the other downloads. */
+@import '@fontsource/alegreya/latin-ext-700.css';
+@import '@fontsource/alegreya/latin-700.css';
+@import '@fontsource/lato/latin-ext-400.css';
+@import '@fontsource/lato/latin-400.css';
+@import '@fontsource/lato/latin-ext-700.css';
+@import '@fontsource/lato/latin-700.css';
+@import '@fontsource/source-code-pro/latin-ext-600.css';
+@import '@fontsource/source-code-pro/latin-600.css';
+
+/* Marca-página palette. Components only use the semantic names, which change with the theme. */
+:root {
+  color-scheme: light;
+
+  --background: #f6f7f2;
+  --surface: #ffffff;
+  --surface-container: #eef1e8;
+  --on-surface: #1f2a24;
+  --on-surface-muted: #414943;
+  --placeholder: #6b7280;
+  --primary: #2f5d46;
+  --on-primary: #ffffff;
+  --primary-container: #d9e6dc;
+  --on-primary-container: #131e18;
+  --accent: #c4622d;
+  --accent-surface: #ffede6;
+  --outline: #87948b;
+  --outline-variant: #dce5dd;
+  --error: #ba1a1a;
+  --on-error: #ffffff;
+}
+
+/*
+ * Two colors are slightly different from DESIGN.md to reach the contrast of WCAG AA:
+ * --primary-container (#214f39 there) under links, and --outline (#55615a there) around fields.
+ */
+.dark {
+  color-scheme: dark;
+
+  --background: #111713;
+  --surface: #1a231d;
+  --surface-container: #222d26;
+  --on-surface: #e6ede7;
+  --on-surface-muted: #a5ada6;
+  --placeholder: #a5ada6;
+  --primary: #7fbf9a;
+  --on-primary: #111713;
+  --primary-container: #204c37;
+  --on-primary-container: #e6ede7;
+  --accent: #e8935f;
+  --accent-surface: #351000;
+  --outline: #66736b;
+  --outline-variant: #2b322d;
+  --error: #ffb4ab;
+  --on-error: #690004;
+}
+
+@theme inline {
+  --color-*: initial;
+  --color-background: var(--background);
+  --color-surface: var(--surface);
+  --color-surface-container: var(--surface-container);
+  --color-on-surface: var(--on-surface);
+  --color-on-surface-muted: var(--on-surface-muted);
+  --color-placeholder: var(--placeholder);
+  --color-primary: var(--primary);
+  --color-on-primary: var(--on-primary);
+  --color-primary-container: var(--primary-container);
+  --color-on-primary-container: var(--on-primary-container);
+  --color-accent: var(--accent);
+  --color-accent-surface: var(--accent-surface);
+  --color-outline: var(--outline);
+  --color-outline-variant: var(--outline-variant);
+  --color-error: var(--error);
+  --color-on-error: var(--on-error);
+}
+
+@theme {
+  --font-sans: 'Lato', sans-serif;
+  --font-display: 'Alegreya', serif;
+  --font-mono: 'Source Code Pro', monospace;
+
+  --radius-*: initial;
+  --radius: 10px;
+  --radius-sm: 6px;
+  --radius-md: 12px;
+  --radius-lg: 16px;
+
+  --text-*: initial;
+  --text-display-lg: 2.25rem;
+  --text-display-lg--line-height: 2.75rem;
+  --text-display-lg--letter-spacing: -0.5px;
+  --text-display-lg--font-weight: 700;
+  --text-headline-lg: 1.75rem;
+  --text-headline-lg--line-height: 2.125rem;
+  --text-headline-lg--letter-spacing: -0.25px;
+  --text-headline-lg--font-weight: 700;
+  --text-headline-md: 1.375rem;
+  --text-headline-md--line-height: 1.75rem;
+  --text-headline-md--letter-spacing: 0px;
+  --text-headline-md--font-weight: 700;
+  --text-title-md: 1.125rem;
+  --text-title-md--line-height: 1.5rem;
+  --text-title-md--letter-spacing: 0px;
+  --text-title-md--font-weight: 700;
+  --text-body-lg: 1.0625rem;
+  --text-body-lg--line-height: 1.625rem;
+  --text-body-lg--letter-spacing: 0px;
+  --text-body-lg--font-weight: 400;
+  --text-body-md: 0.9375rem;
+  --text-body-md--line-height: 1.4375rem;
+  --text-body-md--letter-spacing: 0.1px;
+  --text-body-md--font-weight: 400;
+  --text-label-lg: 0.9375rem;
+  --text-label-lg--line-height: 1.25rem;
+  --text-label-lg--letter-spacing: 0.1px;
+  --text-label-lg--font-weight: 700;
+  --text-label-md: 0.8125rem;
+  --text-label-md--line-height: 1.125rem;
+  --text-label-md--letter-spacing: 0.2px;
+  --text-label-md--font-weight: 700;
+  --text-label-sm: 0.75rem;
+  --text-label-sm--line-height: 1rem;
+  --text-label-sm--letter-spacing: 0.2px;
+  --text-label-sm--font-weight: 700;
+  --text-mono-sm: 0.8125rem;
+  --text-mono-sm--line-height: 1.125rem;
+  --text-mono-sm--letter-spacing: 0px;
+  --text-mono-sm--font-weight: 600;
+
+  --default-transition-duration: 120ms;
+  --default-transition-timing-function: ease-out;
+}
+
+@layer base {
+  body {
+    @apply bg-background text-body-md text-on-surface antialiased;
+  }
+
+  button {
+    cursor: pointer;
+  }
+
+  /* Safari on the iPhone zooms the page when a field has letters smaller than 16px. */
+  @supports (-webkit-touch-callout: none) {
+    input,
+    select,
+    textarea {
+      font-size: 1rem !important;
+    }
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--primary);
+    outline-offset: 2px;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    *,
+    ::before,
+    ::after,
+    ::backdrop {
+      animation-duration: 1ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 1ms !important;
+    }
+  }
+}
+
+/* Extends the area that answers to touch to 44px without changing how the control looks. */
+@utility touch-target {
+  position: relative;
+
+  &::after {
+    content: '';
+    position: absolute;
+    inset: 50% auto auto 50%;
+    width: max(100%, 44px);
+    height: max(100%, 44px);
+    translate: -50% -50%;
+  }
+}
+
+/* Entering slows down gently; leaving is faster. */
+@utility modal {
+  overscroll-behavior: contain;
+  opacity: 0;
+  translate: 0 12px;
+  transition:
+    opacity 150ms cubic-bezier(0.3, 0, 1, 1),
+    translate 150ms cubic-bezier(0.3, 0, 1, 1),
+    overlay 150ms allow-discrete,
+    display 150ms allow-discrete;
+
+  /* As a container that does not scroll, the backdrop keeps the page behind it still. */
+  &::backdrop {
+    overflow: hidden;
+    overscroll-behavior: contain;
+    background: rgb(17 23 19 / 0%);
+    transition:
+      background-color 150ms,
+      overlay 150ms allow-discrete,
+      display 150ms allow-discrete;
+  }
+
+  &[open] {
+    opacity: 1;
+    translate: 0 0;
+    transition-duration: 220ms;
+    transition-timing-function: cubic-bezier(0.2, 0, 0, 1);
+
+    &::backdrop {
+      background: rgb(17 23 19 / 40%);
+    }
+  }
+
+  @starting-style {
+    &[open] {
+      opacity: 0;
+      translate: 0 12px;
+    }
+
+    &[open]::backdrop {
+      background: rgb(17 23 19 / 0%);
+    }
+  }
+}
