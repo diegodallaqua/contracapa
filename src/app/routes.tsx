@@ -1,6 +1,7 @@
 import { Navigate, type RouteObject } from 'react-router';
 import { AuthPage } from '@/modules/auth/auth-page';
 import { RequireAuth, RequireGuest } from '@/modules/auth/route-guards';
+import { ShelfPage } from '@/modules/readings/shelf-page';
 import { AppLayout } from './app-layout';
 import { CrashPage, NotFoundPage } from './message-pages';
 import { RootLayout } from './root-layout';
@@ -17,7 +18,7 @@ export const routes: RouteObject[] = [
         children: [
           {
             element: <AppLayout />,
-            children: [{ path: 'estante' }],
+            children: [{ path: 'estante', element: <ShelfPage /> }],
           },
         ],
       },
