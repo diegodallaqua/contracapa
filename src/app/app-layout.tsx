@@ -7,7 +7,10 @@ import { Brand } from '@/shared/components/brand';
 import { HeaderBar } from '@/shared/components/header-bar';
 import { ThemeToggle } from '@/shared/components/theme-toggle';
 
-const LINKS = [{ to: '/estante', label: 'Minha estante' }];
+const LINKS = [
+  { to: '/estante', label: 'Minha estante' },
+  { to: '/adicionar-livro', label: 'Adicionar livro' },
+];
 
 /** Header and navigation around the screens of the club. */
 export function AppLayout() {
