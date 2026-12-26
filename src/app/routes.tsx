@@ -2,6 +2,7 @@ import { Navigate, type RouteObject } from 'react-router';
 import { AuthPage } from '@/modules/auth/auth-page';
 import { RequireAuth, RequireGuest } from '@/modules/auth/route-guards';
 import { AddBookPage } from '@/modules/books/add-book-page';
+import { ReadingPage } from '@/modules/readings/reading-page';
 import { ShelfPage } from '@/modules/readings/shelf-page';
 import { AppLayout } from './app-layout';
 import { CrashPage, NotFoundPage } from './message-pages';
@@ -24,6 +25,7 @@ export const routes: RouteObject[] = [
               { path: 'adicionar-livro', element: <AddBookPage /> },
             ],
           },
+          { path: 'estante/:readingId', element: <ReadingPage /> },
         ],
       },
       { path: '*', element: <NotFoundPage /> },
