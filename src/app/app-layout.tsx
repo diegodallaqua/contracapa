@@ -11,10 +11,12 @@ const LINKS = [
   { to: '/estante', label: 'Minha estante' },
   { to: '/adicionar-livro', label: 'Adicionar livro' },
 ];
+const ADMIN_LINK = { to: '/painel', label: 'Painel' };
 
 /** Header, navigation and footer around the screens of the club. */
 export function AppLayout() {
   const user = useCurrentUser();
+  const links = user.type === 'admin' ? [...LINKS, ADMIN_LINK] : LINKS;
 
   return (
     <div className="flex min-h-dvh flex-col">
@@ -24,7 +26,7 @@ export function AppLayout() {
             aria-label="Navegação principal móvel"
             className="grid auto-cols-fr grid-flow-col border-t border-outline-variant md:hidden"
           >
-            {LINKS.map(({ to, label }) => (
+            {links.map(({ to, label }) => (
               <NavLink
                 key={to}
                 to={to}
@@ -44,7 +46,7 @@ export function AppLayout() {
           <Brand />
         </Link>
         <nav aria-label="Navegação principal" className="hidden items-center gap-2 md:flex">
-          {LINKS.map(({ to, label }) => (
+          {links.map(({ to, label }) => (
             <NavLink
               key={to}
               to={to}
