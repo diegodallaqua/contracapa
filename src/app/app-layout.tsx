@@ -70,17 +70,19 @@ export function AppLayout() {
 
       <Outlet />
 
-      <footer className="border-t border-outline-variant">
-        <div className="mx-auto flex max-w-6xl items-center justify-between gap-4 px-5 py-2 text-label-md text-on-surface-muted md:px-6">
-          <span className="min-w-0 truncate">Conectado como {user.name}</span>
-          <Link
-            to="/conta"
-            className="inline-flex min-h-11 shrink-0 items-center text-primary hover:underline"
-          >
-            Minha conta
-          </Link>
-        </div>
-      </footer>
+      {user.type !== 'demo' && (
+        <footer className="border-t border-outline-variant">
+          <div className="mx-auto flex max-w-6xl items-center justify-between gap-4 px-5 py-2 text-label-md text-on-surface-muted md:px-6">
+            <span className="min-w-0 truncate">Conectado como {user.name}</span>
+            <Link
+              to="/conta"
+              className="inline-flex min-h-11 shrink-0 items-center text-primary hover:underline"
+            >
+              Minha conta
+            </Link>
+          </div>
+        </footer>
+      )}
     </div>
   );
 }

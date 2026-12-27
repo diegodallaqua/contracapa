@@ -9,6 +9,7 @@ import { useIsDesktop } from '@/shared/hooks/use-media-query';
 import { useAuth } from './auth-context';
 import { AuthForm, type AuthMode } from './components/auth-form';
 import { AuthTabs } from './components/auth-tabs';
+import { DemoButton } from './components/demo-button';
 
 export function AuthPage() {
   const isDesktop = useIsDesktop();
@@ -45,6 +46,10 @@ export function AuthPage() {
           <AuthTabs mode={mode} onChange={setMode}>
             <AuthForm mode={mode} />
           </AuthTabs>
+
+          <div className="mt-6 border-t border-outline-variant pt-4 text-center">
+            <DemoButton />
+          </div>
         </article>
       </Page>
 

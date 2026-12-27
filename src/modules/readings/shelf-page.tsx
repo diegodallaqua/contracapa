@@ -1,5 +1,6 @@
 import { useState } from 'react';
-import { ButtonLink } from '@/shared/components/button';
+import { useCurrentUser } from '@/modules/auth/auth-context';
+import { Button, ButtonLink } from '@/shared/components/button';
 import { EmptyState, ErrorState, Loading } from '@/shared/components/feedback';
 import { Page, PageHeading } from '@/shared/components/page';
 import { useResource } from '@/shared/hooks/use-resource';
@@ -11,7 +12,9 @@ import { listReadings, type Reading } from './readings.api';
 const GRID = 'grid grid-cols-1 items-stretch gap-6 md:grid-cols-2 lg:grid-cols-3';
 
 export function ShelfPage() {
+  const isDemo = useCurrentUser().type === 'demo';
   const { data: readings, error, reload, setData } = useResource('readings', listReadings);
+  const [isSimulatingEmpty, setIsSimulatingEmpty] = useState(false);
   const [updating, setUpdating] = useState<Reading | null>(null);
   const [saved, setSaved] = useState<Reading | null>(null);
 
@@ -23,7 +26,7 @@ export function ShelfPage() {
   function renderShelf() {
     if (error) return <ErrorState message={error} onRetry={reload} />;
     if (!readings) return <ShelfLoading />;
-    if (readings.length === 0) return <EmptyShelf />;
+    if (readings.length === 0 || isSimulatingEmpty) return <EmptyShelf />;
 
     return (
       <section aria-label="Livros em leitura" className={GRID}>
@@ -45,9 +48,20 @@ export function ShelfPage() {
           title="Minha estante"
           description="Livros que você está lendo agora, com discussões protegidas por página."
         />
-        <ButtonLink to="/adicionar-livro" icon="add" className="lg:px-6">
-          Adicionar livro
-        </ButtonLink>
+        <div className="flex items-center gap-2">
+          {isDemo && (
+            <Button
+              variant="neutral"
+              size="small"
+              onClick={() => setIsSimulatingEmpty(!isSimulatingEmpty)}
+            >
+              {isSimulatingEmpty ? 'Ver livros em leitura' : 'Simular estante vazia'}
+            </Button>
+          )}
+          <ButtonLink to="/adicionar-livro" icon="add" className="lg:px-6">
+            Adicionar livro
+          </ButtonLink>
+        </div>
       </div>
 
       {renderShelf()}
