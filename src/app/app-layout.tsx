@@ -1,7 +1,7 @@
 import { useState } from 'react';
 import { Link, NavLink, Outlet } from 'react-router';
 import { logout } from '@/modules/auth/auth.api';
-import { useAuth } from '@/modules/auth/auth-context';
+import { useAuth, useCurrentUser } from '@/modules/auth/auth-context';
 import { messageOf } from '@/shared/api/http-client';
 import { Brand } from '@/shared/components/brand';
 import { HeaderBar } from '@/shared/components/header-bar';
@@ -12,8 +12,10 @@ const LINKS = [
   { to: '/adicionar-livro', label: 'Adicionar livro' },
 ];
 
-/** Header and navigation around the screens of the club. */
+/** Header, navigation and footer around the screens of the club. */
 export function AppLayout() {
+  const user = useCurrentUser();
+
   return (
     <div className="flex min-h-dvh flex-col">
       <HeaderBar
@@ -65,6 +67,18 @@ export function AppLayout() {
       </HeaderBar>
 
       <Outlet />
+
+      <footer className="border-t border-outline-variant">
+        <div className="mx-auto flex max-w-6xl items-center justify-between gap-4 px-5 py-2 text-label-md text-on-surface-muted md:px-6">
+          <span className="min-w-0 truncate">Conectado como {user.name}</span>
+          <Link
+            to="/conta"
+            className="inline-flex min-h-11 shrink-0 items-center text-primary hover:underline"
+          >
+            Minha conta
+          </Link>
+        </div>
+      </footer>
     </div>
   );
 }
