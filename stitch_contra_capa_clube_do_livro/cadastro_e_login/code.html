@@ -1,0 +1,308 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Entrar ou Criar Conta - Contracapa</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+    globalThis.tailwind = globalThis.tailwind || {};
+    globalThis.tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          colors: {
+            'light-background': '#F6F7F2',
+            'light-surface': '#FFFFFF',
+            'light-surface-container': '#EEF1E8',
+            'light-on-surface': '#1F2A24',
+            'light-on-surface-muted': '#414943',
+            'light-primary': '#2F5D46',
+            'light-on-primary': '#FFFFFF',
+            'light-primary-container': '#D9E6DC',
+            'light-on-primary-container': '#131E18',
+            'light-accent': '#C4622D',
+            'light-accent-surface': '#FFEDE6',
+            'light-on-accent-surface': '#561F00',
+            'light-outline': '#87948B',
+            'light-outline-variant': '#DCE5DD',
+            'light-error': '#BA1A1A',
+            'light-on-error': '#FFFFFF',
+            'dark-background': '#111713',
+            'dark-surface': '#1A231D',
+            'dark-surface-container': '#222D26',
+            'dark-on-surface': '#E6EDE7',
+            'dark-on-surface-muted': '#A5ADA6',
+            'dark-primary': '#7FBF9A',
+            'dark-on-primary': '#111713',
+            'dark-primary-container': '#214F39',
+            'dark-on-primary-container': '#E6EDE7',
+            'dark-accent': '#E8935F',
+            'dark-accent-surface': '#351000',
+            'dark-on-accent-surface': '#FFDBCC',
+            'dark-outline': '#55615A',
+            'dark-outline-variant': '#2B322D',
+            'dark-error': '#FFB4AB',
+            'dark-on-error': '#690004',
+          },
+          borderRadius: {
+            'sm': '6px',
+            'DEFAULT': '10px',
+            'md': '12px',
+            'lg': '16px',
+            'xl': '20px',
+            'full': '9999px',
+          },
+          spacing: {
+            'gutter-xs': '4px',
+            'gutter-sm': '8px',
+            'gutter-md': '16px',
+            'gutter-lg': '24px',
+            'gutter-xl': '32px',
+            'section': '40px',
+            'page-margin': '20px',
+          },
+          fontFamily: {
+            'display': ['"Alegreya"', 'sans-serif'],
+            'headline': ['"Alegreya"', 'sans-serif'],
+            'title': ['"Alegreya"', 'sans-serif'],
+            'body': ['"Lato"', 'sans-serif'],
+            'label': ['"Lato"', 'sans-serif'],
+            'mono': ['"Source Code Pro"', 'monospace'],
+          },
+          fontSize: {
+            'display-lg': ['36px', { lineHeight: '44px', letterSpacing: '-0.5px', fontWeight: '700' }],
+            'display-lg-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.25px', fontWeight: '700' }],
+            'headline-lg': ['28px', { lineHeight: '34px', letterSpacing: '-0.25px', fontWeight: '700' }],
+            'headline-md': ['22px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '700' }],
+            'title-md': ['18px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '700' }],
+            'body-lg': ['17px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '400' }],
+            'body-md': ['15px', { lineHeight: '23px', letterSpacing: '0.1px', fontWeight: '400' }],
+            'label-lg': ['15px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '700' }],
+            'label-md': ['13px', { lineHeight: '18px', letterSpacing: '0.2px', fontWeight: '700' }],
+            'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '700' }],
+            'mono-sm': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '600' }],
+          },
+          transitionDuration: {
+            'state-change': '120ms',
+            'surface-enter': '220ms',
+            'surface-exit': '150ms',
+          },
+          transitionDelay: {
+            'state-change': '0ms',
+            'surface-enter': '0ms',
+            'surface-exit': '0ms',
+          },
+          transitionTimingFunction: {
+            'state-change': 'ease-out',
+            'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+            'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+          },
+        },
+      },
+    };
+    if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+  </script>
+  <link href="https://fonts.googleapis.com/css2?family=Alegreya:wght@700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Lato:wght@400;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Source+Code+Pro:wght@600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+
+    [hidden] {
+      display: none !important;
+    }
+  </style>
+</head>
+
+<body class="bg-light-background dark:bg-dark-background text-light-on-surface dark:text-dark-on-surface font-body antialiased">
+  <div class="min-h-[884px] flex flex-col justify-between p-page-margin md:p-gutter-xl" data-stitch-vh="min-h-[884px]===min-h-screen">
+    <header class="w-full max-w-md mx-auto flex items-center justify-end">
+      <button id="theme-toggle" type="button" data-component-id="button-icon" data-component-type="button" data-component-variant="icon" aria-label="Alternar tema claro e escuro" class="inline-flex items-center gap-gutter-xs min-h-[44px] px-gutter-md rounded-full border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface dark:bg-dark-surface text-light-on-surface dark:text-dark-on-surface hover:bg-light-surface-container dark:hover:bg-dark-surface-container transition-colors duration-state-change">
+        <span id="theme-icon" class="material-symbols-outlined text-[20px]" aria-hidden="true">dark_mode</span>
+        <span id="theme-label" class="font-label text-label-md" data-design-text-token="label-md">Tema escuro</span>
+      </button>
+    </header>
+
+    <main class="w-full max-w-md mx-auto my-gutter-lg">
+      <article class="relative bg-light-surface dark:bg-dark-surface border border-light-outline-variant dark:border-dark-outline-variant rounded-lg p-gutter-lg md:p-gutter-xl overflow-hidden">
+        <!-- Referência sutil a marcador de página -->
+        <div class="absolute top-0 right-gutter-lg w-6 h-8 bg-light-accent dark:bg-dark-accent rounded-b-sm flex items-end justify-center pb-1" aria-hidden="true">
+          <span class="w-2 h-2 rounded-full bg-light-surface dark:bg-dark-surface opacity-80"></span>
+        </div>
+
+        <div class="flex flex-col gap-gutter-xs mb-gutter-lg pr-gutter-xl">
+          <div class="flex items-center gap-gutter-sm">
+            <span class="material-symbols-outlined text-[26px] text-light-primary dark:text-dark-primary" aria-hidden="true">auto_stories</span>
+            <h1 class="font-display text-display-lg-mobile md:text-display-lg text-light-on-surface dark:text-dark-on-surface" data-design-text-token="display-lg">Contracapa</h1>
+          </div>
+          <p class="font-body text-body-md text-light-on-surface-muted dark:text-dark-on-surface-muted text-pretty" data-design-text-token="body-md">
+            Clube do livro à prova de spoiler. Leia no seu ritmo e comente até a página em que você está.
+          </p>
+        </div>
+
+        <!-- Alternância Cadastro / Login -->
+        <div role="tablist" aria-label="Modo de acesso" class="grid grid-cols-2 gap-gutter-xs p-gutter-xs rounded bg-light-surface-container dark:bg-dark-surface-container mb-gutter-lg">
+          <button id="tab-signup" type="button" role="tab" aria-selected="true" class="min-h-[44px] rounded-sm font-label text-label-lg bg-light-surface dark:bg-dark-surface text-light-on-surface dark:text-dark-on-surface border border-light-outline-variant dark:border-dark-outline-variant transition-colors duration-state-change">
+            <span data-design-text-token="label-lg">Criar conta</span>
+          </button>
+          <button id="tab-login" type="button" role="tab" aria-selected="false" class="min-h-[44px] rounded-sm font-label text-label-lg text-light-on-surface-muted dark:text-dark-on-surface-muted hover:text-light-on-surface dark:hover:text-dark-on-surface transition-colors duration-state-change">
+            <span data-design-text-token="label-lg">Entrar</span>
+          </button>
+        </div>
+
+        <form id="auth-form" action="../estante/MinhaEstante.html" method="get" class="flex flex-col gap-gutter-md" novalidate>
+          <div id="name-field-group">
+            <label data-component-id="input-field-text" data-component-type="input-field" data-component-variant="text" class="flex flex-col gap-gutter-xs">
+              <span class="font-label text-label-md text-light-on-surface dark:text-dark-on-surface" data-design-text-token="label-md">Nome</span>
+              <input id="input-name" type="text" name="nome" autocomplete="name" placeholder="Ex.: Clara Mendes" class="w-full min-h-[44px] px-gutter-md py-gutter-sm rounded bg-light-surface dark:bg-dark-surface border border-light-outline dark:border-dark-outline text-light-on-surface dark:text-dark-on-surface placeholder:text-light-on-surface-muted dark:placeholder:text-dark-on-surface-muted font-body text-body-md focus:border-light-primary dark:focus:border-dark-primary focus:ring-2 focus:ring-light-primary/20 dark:focus:ring-dark-primary/20">
+            </label>
+          </div>
+
+          <label data-component-id="input-field-text" data-component-type="input-field" data-component-variant="text" class="flex flex-col gap-gutter-xs">
+            <span class="font-label text-label-md text-light-on-surface dark:text-dark-on-surface" data-design-text-token="label-md">E-mail</span>
+            <input id="input-email" type="email" name="email" autocomplete="email" placeholder="clara@exemplo.com.br" class="w-full min-h-[44px] px-gutter-md py-gutter-sm rounded bg-light-surface dark:bg-dark-surface border border-light-outline dark:border-dark-outline text-light-on-surface dark:text-dark-on-surface placeholder:text-light-on-surface-muted dark:placeholder:text-dark-on-surface-muted font-body text-body-md focus:border-light-primary dark:focus:border-dark-primary focus:ring-2 focus:ring-light-primary/20 dark:focus:ring-dark-primary/20">
+          </label>
+
+          <label data-component-id="input-field-text" data-component-type="input-field" data-component-variant="password" class="flex flex-col gap-gutter-xs">
+            <span class="font-label text-label-md text-light-on-surface dark:text-dark-on-surface" data-design-text-token="label-md">Senha</span>
+            <div class="relative flex items-center">
+              <input id="input-password" type="password" name="senha" autocomplete="current-password" placeholder="Mínimo de 8 caracteres" class="w-full min-h-[44px] pl-gutter-md pr-12 py-gutter-sm rounded bg-light-surface dark:bg-dark-surface border border-light-outline dark:border-dark-outline text-light-on-surface dark:text-dark-on-surface placeholder:text-light-on-surface-muted dark:placeholder:text-dark-on-surface-muted font-body text-body-md focus:border-light-primary dark:focus:border-dark-primary focus:ring-2 focus:ring-light-primary/20 dark:focus:ring-dark-primary/20">
+              <button id="toggle-password" type="button" aria-label="Mostrar senha" class="absolute right-1 inline-flex items-center justify-center w-[40px] h-[40px] rounded text-light-on-surface-muted dark:text-dark-on-surface-muted hover:text-light-on-surface dark:hover:text-dark-on-surface">
+                <span id="password-eye-icon" class="material-symbols-outlined text-[20px]" aria-hidden="true">visibility</span>
+              </button>
+            </div>
+          </label>
+
+          <p id="form-error" role="alert" hidden class="font-body text-label-md text-light-error dark:text-dark-error"></p>
+
+          <button id="submit-btn" type="submit" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" class="w-full mt-gutter-xs inline-flex items-center justify-center min-h-[48px] px-gutter-lg py-gutter-sm rounded bg-light-primary dark:bg-dark-primary text-light-on-primary dark:text-dark-on-primary font-label text-label-lg transition-colors duration-state-change hover:opacity-90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary dark:focus-visible:ring-dark-primary">
+            <span id="submit-label" data-design-text-token="label-lg">Criar conta e abrir estante</span>
+          </button>
+        </form>
+
+        <div class="mt-gutter-lg pt-gutter-md border-t border-light-outline-variant dark:border-dark-outline-variant text-center">
+          <a href="../estante/MinhaEstante.html" class="font-label text-label-md text-light-primary dark:text-dark-primary hover:underline py-gutter-xs inline-block" data-design-text-token="label-md">
+            Explorar estante de demonstração
+          </a>
+        </div>
+      </article>
+    </main>
+
+    <footer class="w-full max-w-md mx-auto text-center">
+      <p class="font-body text-label-sm text-light-on-surface-muted dark:text-dark-on-surface-muted" data-design-text-token="label-sm">
+        Leituras em domínio público · Sem algoritmo, sem spoilers
+      </p>
+    </footer>
+  </div>
+
+  <script>
+    (function () {
+      const root = document.documentElement;
+      const themeToggle = document.getElementById('theme-toggle');
+      const themeIcon = document.getElementById('theme-icon');
+      const themeLabel = document.getElementById('theme-label');
+
+      function applyTheme(isDark) {
+        root.classList.toggle('dark', isDark);
+        themeIcon.textContent = isDark ? 'light_mode' : 'dark_mode';
+        themeLabel.textContent = isDark ? 'Tema claro' : 'Tema escuro';
+        try { localStorage.setItem('contracapa-theme', isDark ? 'dark' : 'light'); } catch (e) { }
+      }
+
+      try {
+        if (localStorage.getItem('contracapa-theme') === 'dark') applyTheme(true);
+      } catch (e) { }
+
+      themeToggle.addEventListener('click', function () {
+        applyTheme(!root.classList.contains('dark'));
+      });
+
+      const tabSignup = document.getElementById('tab-signup');
+      const tabLogin = document.getElementById('tab-login');
+      const nameGroup = document.getElementById('name-field-group');
+      const submitLabel = document.getElementById('submit-label');
+      const formError = document.getElementById('form-error');
+      let mode = 'signup';
+
+      function setMode(nextMode) {
+        mode = nextMode;
+        const isSignup = mode === 'signup';
+        tabSignup.setAttribute('aria-selected', String(isSignup));
+        tabLogin.setAttribute('aria-selected', String(!isSignup));
+
+        const activeClasses = ['bg-light-surface', 'dark:bg-dark-surface', 'text-light-on-surface', 'dark:text-dark-on-surface', 'border', 'border-light-outline-variant', 'dark:border-dark-outline-variant'];
+        const inactiveClasses = ['text-light-on-surface-muted', 'dark:text-dark-on-surface-muted'];
+
+        if (isSignup) {
+          tabSignup.classList.add(...activeClasses);
+          tabSignup.classList.remove(...inactiveClasses);
+          tabLogin.classList.remove(...activeClasses);
+          tabLogin.classList.add(...inactiveClasses);
+          nameGroup.hidden = false;
+          submitLabel.textContent = 'Criar conta e abrir estante';
+        } else {
+          tabLogin.classList.add(...activeClasses);
+          tabLogin.classList.remove(...inactiveClasses);
+          tabSignup.classList.remove(...activeClasses);
+          tabSignup.classList.add(...inactiveClasses);
+          nameGroup.hidden = true;
+          submitLabel.textContent = 'Entrar na estante';
+        }
+        formError.hidden = true;
+      }
+
+      tabSignup.addEventListener('click', function () { setMode('signup'); });
+      tabLogin.addEventListener('click', function () { setMode('login'); });
+
+      const togglePassword = document.getElementById('toggle-password');
+      const inputPassword = document.getElementById('input-password');
+      const eyeIcon = document.getElementById('password-eye-icon');
+      togglePassword.addEventListener('click', function () {
+        const isHidden = inputPassword.type === 'password';
+        inputPassword.type = isHidden ? 'text' : 'password';
+        eyeIcon.textContent = isHidden ? 'visibility_off' : 'visibility';
+        togglePassword.setAttribute('aria-label', isHidden ? 'Ocultar senha' : 'Mostrar senha');
+      });
+
+      document.getElementById('auth-form').addEventListener('submit', function (e) {
+        const nome = document.getElementById('input-name').value.trim();
+        const email = document.getElementById('input-email').value.trim();
+        const senha = inputPassword.value.trim();
+        if (mode === 'signup' && !nome) {
+          e.preventDefault();
+          formError.textContent = 'Informe seu nome para aparecer nos comentários.';
+          formError.hidden = false;
+          return;
+        }
+        if (!email || !email.includes('@')) {
+          e.preventDefault();
+          formError.textContent = 'Informe um e-mail válido.';
+          formError.hidden = false;
+          return;
+        }
+        if (senha.length < 6) {
+          e.preventDefault();
+          formError.textContent = 'A senha precisa ter pelo menos 6 caracteres.';
+          formError.hidden = false;
+        }
+      });
+    })();
+  </script>
+
+
+</body>
+
+</html>

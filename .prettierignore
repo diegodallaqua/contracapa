@@ -1,0 +1,7 @@
+dist/
+coverage/
+package-lock.json
+
+# Design references exported from Stitch
+DESIGN.md
+stitch_contra_capa_clube_do_livro/

@@ -1,0 +1,84 @@
+import { screen } from '@testing-library/react';
+import axe from 'axe-core';
+import { describe, expect, it } from 'vitest';
+import { admin, createFakeAdminApi } from '../support/fake-admin-api';
+import { club, comment } from '../support/fake-api';
+import { renderApp } from '../support/render-app';
+import { server } from '../support/server';
+
+/** Names, roles and relations. Colors need a real browser, so they are not checked here. */
+async function findProblems() {
+  const { violations } = await axe.run(document.body, {
+    rules: { 'color-contrast': { enabled: false } },
+  });
+  return violations.map(({ id, nodes }) => `${id}: ${nodes.map(({ html }) => html).join('\n')}`);
+}
+
+// axe draws text to find icon fonts, which the site does not have and jsdom cannot draw.
+HTMLCanvasElement.prototype.getContext = () => null;
+
+const click = async (user: ReturnType<typeof renderApp>['user'], name: string) =>
+  user.click(await screen.findByRole('button', { name }));
+
+describe('accessibility', () => {
+  it('of the first screen', async () => {
+    club.user = null;
+    const { user } = renderApp('/entrar');
+    await click(user, 'Criar conta e abrir estante');
+
+    expect(await findProblems()).toEqual([]);
+  });
+
+  it('of the shelf and its window', async () => {
+    const { user } = renderApp('/estante');
+    await screen.findByRole('heading', { name: 'Dom Casmurro' });
+    expect(await findProblems()).toEqual([]);
+
+    await click(user, 'Atualizar progresso em Dom Casmurro');
+    expect(await findProblems()).toEqual([]);
+  });
+
+  it('of the search for books and the manual form', async () => {
+    const { user } = renderApp('/adicionar-livro');
+    await screen.findByRole('heading', { name: 'Iracema' });
+    await click(user, 'Cadastrar manualmente');
+
+    expect(await findProblems()).toEqual([]);
+  });
+
+  it('of the discussion and its windows', async () => {
+    club.comments.push(comment(10, 'Meu comentário.', { isOwn: true }));
+    const { user } = renderApp('/estante/10');
+    await screen.findByText('Bentinho exagera.');
+    expect(await findProblems()).toEqual([]);
+
+    await click(user, 'Novo comentário');
+    expect(await findProblems()).toEqual([]);
+    await click(user, 'Cancelar');
+
+    await click(user, 'Excluir meu comentário');
+    expect(await findProblems()).toEqual([]);
+  });
+
+  it('of the account', async () => {
+    renderApp('/conta');
+    await screen.findByRole('heading', { name: 'Minha conta' });
+
+    expect(await findProblems()).toEqual([]);
+  });
+
+  it.each([
+    { path: 'livros', create: 'Novo livro' },
+    { path: 'comentarios', create: 'Novo comentário' },
+    { path: 'usuarios', create: 'Novo usuário' },
+  ])('of the $path in the admin panel', async ({ path, create }) => {
+    club.user = admin;
+    server.use(...createFakeAdminApi().handlers);
+    const { user } = renderApp(`/painel/${path}`);
+    await screen.findAllByRole('listitem');
+    expect(await findProblems()).toEqual([]);
+
+    await click(user, create);
+    expect(await findProblems()).toEqual([]);
+  });
+});
