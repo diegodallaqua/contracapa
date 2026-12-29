@@ -4,6 +4,9 @@ Clube do livro à prova de spoiler. Cada leitor informa em que página está e s
 
 Este repositório contém o front end. A API fica no repositório `api-contracapa`.
 
+> [!IMPORTANT]
+> **Este projeto não é open source.** O repositório é público somente para fins de portfólio, e o código é propriedade intelectual do autor. Veja [Direitos autorais](#direitos-autorais).
+
 ## Tecnologias
 
 React 19, TypeScript em modo strict, Vite, React Router, Tailwind CSS e Zod. Testes com Vitest, React Testing Library e Mock Service Worker (MSW).
@@ -91,3 +94,11 @@ A API decide o que cada leitor pode ver. O navegador recebe somente os comentár
 ## Integração contínua
 
 O workflow [`ci.yml`](.github/workflows/ci.yml) roda a cada pull request e a cada push na `main`: ESLint, Prettier, tipos, testes unitários, testes de integração e build. Para impedir a incorporação de um pull request com falhas, exija a verificação **Checks** nas regras de proteção da branch `main`, no GitHub.
+
+## Direitos autorais
+
+Copyright © 2026 Diego Dallaqua. Todos os direitos reservados.
+
+Este repositório é público somente para fins de portfólio. **O código não é open source** e continua sendo propriedade intelectual do autor. Ele não pode ser usado, copiado, modificado, distribuído ou vendido, no todo ou em parte, sem autorização prévia e por escrito.
+
+As únicas permissões são as previstas nos [Termos de Serviço do GitHub](https://docs.github.com/pt/site-policy/github-terms/github-terms-of-service) para repositórios públicos: ver o código e criar um fork dentro da plataforma. As bibliotecas, as fontes e os ícones de terceiros mantêm as próprias licenças.
