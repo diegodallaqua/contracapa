@@ -16,7 +16,8 @@
     "format:check": "prettier --check .",
     "typecheck": "tsc",
     "test": "vitest run",
-    "test:unit": "vitest run --project unit"
+    "test:unit": "vitest run --project unit",
+    "test:integration": "vitest run --project integration"
   },
   "dependencies": {
     "@fontsource/alegreya": "6.0.1",

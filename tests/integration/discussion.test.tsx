@@ -1,0 +1,200 @@
+import { screen, within } from '@testing-library/react';
+import { delay, http, HttpResponse } from 'msw';
+import { describe, expect, it } from 'vitest';
+import { apiError, club, comment } from '../support/fake-api';
+import { renderApp } from '../support/render-app';
+import { server } from '../support/server';
+
+const LOCKED = 'Continue lendo para liberar';
+const BOOK = '/estante/10';
+
+const discussion = () => screen.findByRole('region', { name: 'Comentários do clube' });
+const button = (name: string) => screen.findByRole('button', { name });
+
+describe('the discussion of a book', () => {
+  it('shows only the comments up to the page of the reader', async () => {
+    renderApp(BOOK);
+
+    expect(await screen.findByText('Bentinho exagera.')).toBeVisible();
+    expect(screen.getByText('Exatamente na página em que estou.')).toBeVisible();
+    expect(screen.getByText('2 liberados · 1 bloqueado')).toBeVisible();
+    expect(screen.getAllByText(LOCKED)).toHaveLength(1);
+    expect(document.body).not.toHaveTextContent('Leitor da página 101');
+    expect(document.body).not.toHaveTextContent('Segredo da página seguinte.');
+  });
+
+  it('unlocks comments as the reader advances', async () => {
+    const { user } = renderApp(BOOK);
+
+    await user.click(await button('Atualizar progresso'));
+    await user.clear(screen.getByLabelText('Página atual'));
+    await user.type(screen.getByLabelText('Página atual'), '101');
+    await user.click(await button('Salvar página'));
+
+    expect(await screen.findByText('Segredo da página seguinte.')).toBeVisible();
+    expect(screen.queryByText(LOCKED)).not.toBeInTheDocument();
+    expect(screen.getByText('Meu progresso: pág. 101 de 200')).toBeVisible();
+  });
+
+  it('summarizes a long list of locked comments', async () => {
+    club.comments = Array.from({ length: 8 }, (_, index) => comment(150 + index, 'Segredo'));
+    renderApp(BOOK);
+
+    expect(await screen.findAllByText(LOCKED)).toHaveLength(5);
+    expect(screen.getByText('E mais 3 comentários bloqueados.')).toBeVisible();
+  });
+
+  it('invites to write when nobody has commented', async () => {
+    club.comments = [];
+    renderApp(BOOK);
+
+    expect(await screen.findByText('Ninguém comentou este livro ainda')).toBeVisible();
+  });
+
+  it('says that it is loading', async () => {
+    server.use(http.get('/api/readings/:id/comments', () => delay('infinite')));
+    renderApp(BOOK);
+
+    expect(await screen.findByText('Carregando os comentários…')).toBeVisible();
+  });
+
+  it('explains a failure and tries again', async () => {
+    server.use(http.get('/api/readings/:id/comments', () => HttpResponse.error(), { once: true }));
+    const { user } = renderApp(BOOK);
+
+    await user.click(await button('Tentar novamente'));
+
+    expect(await screen.findByText('Bentinho exagera.')).toBeVisible();
+  });
+
+  it('says when the book is not on the shelf', async () => {
+    renderApp('/estante/999');
+
+    expect(await screen.findByRole('alert')).toHaveTextContent(
+      'Este livro não está na sua estante.',
+    );
+  });
+});
+
+describe('publishing a comment', () => {
+  it('starts at the current page and shows the comment right away', async () => {
+    const { user } = renderApp(BOOK);
+
+    await user.click(await button('Novo comentário'));
+    expect(screen.getByLabelText('Página de referência')).toHaveValue(100);
+    await user.type(screen.getByLabelText('Comentário'), 'Capitu merecia ser ouvida.');
+    await user.click(await button('Publicar comentário'));
+
+    expect(await screen.findByText('Comentário publicado.')).toBeVisible();
+    const region = within(await discussion());
+    expect(await region.findByText('Capitu merecia ser ouvida.')).toBeVisible();
+    expect(region.getByRole('heading', { name: 'Ana Souza' })).toBeVisible();
+    expect(region.getByText('Agora')).toBeVisible();
+
+    await user.click(await button('Novo comentário'));
+    expect(screen.queryByText('Comentário publicado.')).not.toBeInTheDocument();
+  });
+
+  it('needs a text and a page of the edition', async () => {
+    const { user } = renderApp(BOOK);
+
+    await user.click(await button('Novo comentário'));
+    await user.type(screen.getByLabelText('Comentário'), '   ');
+    await user.click(await button('Publicar comentário'));
+    expect(screen.getByRole('alert')).toHaveTextContent('Escreva seu comentário');
+
+    await user.type(screen.getByLabelText('Página de referência'), '0');
+    await user.click(await button('Publicar comentário'));
+    expect(screen.getByRole('alert')).toHaveTextContent('Informe uma página válida entre 1 e 200.');
+    expect(club.comments).toHaveLength(3);
+  });
+
+  it('keeps the text when the server refuses it', async () => {
+    server.use(
+      http.post('/api/readings/:id/comments', () =>
+        apiError(400, 'VALIDATION_ERROR', 'Confira os dados.', { text: 'Texto inválido.' }),
+      ),
+    );
+    const { user } = renderApp(BOOK);
+
+    await user.click(await button('Novo comentário'));
+    await user.type(screen.getByLabelText('Comentário'), 'Meu texto');
+    await user.click(await button('Publicar comentário'));
+
+    expect(await screen.findByRole('alert')).toHaveTextContent('Texto inválido.');
+    expect(screen.getByLabelText('Comentário')).toHaveValue('Meu texto');
+    expect(screen.getByLabelText('Comentário')).toHaveFocus();
+  });
+});
+
+describe('the comments of the reader', () => {
+  it('can be edited', async () => {
+    club.comments = [comment(20, 'Primeira versão.', { isOwn: true, authorName: 'Ana Souza' })];
+    const { user } = renderApp(BOOK);
+
+    await user.click(await button('Editar meu comentário'));
+    expect(screen.getByLabelText('Página de referência')).toHaveValue(20);
+    await user.clear(screen.getByLabelText('Comentário'));
+    await user.type(screen.getByLabelText('Comentário'), 'Segunda versão.');
+    await user.click(await button('Salvar comentário'));
+
+    expect(await screen.findByText('Comentário atualizado.')).toBeVisible();
+    expect(await screen.findByText('Segunda versão.')).toBeVisible();
+    expect(screen.queryByText('Primeira versão.')).not.toBeInTheDocument();
+  });
+
+  it('are deleted only after a confirmation', async () => {
+    club.comments = [comment(20, 'Mudei de ideia.', { isOwn: true })];
+    const { user } = renderApp(BOOK);
+
+    await user.click(await button('Excluir meu comentário'));
+    await user.click(await button('Cancelar'));
+    expect(club.comments).toHaveLength(1);
+
+    await user.click(await button('Excluir meu comentário'));
+    await user.click(await button('Excluir comentário'));
+
+    expect(await screen.findByText('Comentário excluído.')).toBeVisible();
+    expect(await screen.findByText('Ninguém comentou este livro ainda')).toBeVisible();
+  });
+
+  it('are the only ones that can be changed', async () => {
+    renderApp(BOOK);
+    await screen.findByText('Bentinho exagera.');
+
+    expect(screen.queryByRole('button', { name: /Editar|Excluir/ })).not.toBeInTheDocument();
+  });
+});
+
+describe('reporting a spoiler', () => {
+  const report = () => button('Denunciar spoiler no comentário de Leitor da página 50');
+
+  it('hides the comment after a confirmation', async () => {
+    const { user } = renderApp(BOOK);
+
+    await user.click(await report());
+    expect(screen.getByRole('alertdialog', { name: 'Denunciar spoiler?' })).toBeVisible();
+    await user.click(await button('Confirmar denúncia'));
+
+    expect(await screen.findByText(/^Denúncia registrada\./)).toBeVisible();
+    expect(await screen.findByText('1 liberado · 1 bloqueado')).toBeVisible();
+    expect(screen.queryByText('Bentinho exagera.')).not.toBeInTheDocument();
+  });
+
+  it('explains why it was not accepted', async () => {
+    server.use(
+      http.post('/api/comments/:id/reports', () =>
+        apiError(409, 'ALREADY_REPORTED', 'Você já denunciou este comentário.'),
+      ),
+    );
+    const { user } = renderApp(BOOK);
+
+    await user.click(await report());
+    await user.click(await button('Confirmar denúncia'));
+
+    expect(await screen.findByRole('alert')).toHaveTextContent(
+      'Você já denunciou este comentário.',
+    );
+    expect(screen.getByText('Bentinho exagera.')).toBeVisible();
+  });
+});

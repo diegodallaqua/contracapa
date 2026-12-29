@@ -15,7 +15,17 @@ export default defineConfig(({ mode }) => {
     test: {
       environment: 'jsdom',
       setupFiles: ['tests/support/setup.ts'],
-      projects: [{ extends: true, test: { name: 'unit', include: ['src/**/*.test.{ts,tsx}'] } }],
+      projects: [
+        { extends: true, test: { name: 'unit', include: ['src/**/*.test.{ts,tsx}'] } },
+        {
+          extends: true,
+          test: {
+            name: 'integration',
+            include: ['tests/integration/**/*.test.tsx'],
+            setupFiles: ['tests/support/server.ts'],
+          },
+        },
+      ],
     },
   };
 });

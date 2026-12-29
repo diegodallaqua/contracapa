@@ -1,7 +1,10 @@
 import '@testing-library/jest-dom/vitest';
-import { cleanup } from '@testing-library/react';
+import { cleanup, configure } from '@testing-library/react';
 import { afterEach, beforeEach } from 'vitest';
 import { setScreen } from './screen-size';
+
+// The search waits for the reader to stop typing, which takes most of the default second.
+configure({ asyncUtilTimeout: 3_000 });
 
 // Parts of the browser that jsdom does not have.
 HTMLDialogElement.prototype.showModal = function () {
