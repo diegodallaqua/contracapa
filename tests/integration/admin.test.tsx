@@ -2,7 +2,7 @@ import { screen, waitFor, within } from '@testing-library/react';
 import { http } from 'msw';
 import { beforeEach, describe, expect, it } from 'vitest';
 import { admin, createFakeAdminApi } from '../support/fake-admin-api';
-import { apiError, club, domCasmurro, reader } from '../support/fake-api';
+import { apiError, club, domCasmurro, reader, UPLOADED_COVER } from '../support/fake-api';
 import { renderApp } from '../support/render-app';
 import { server } from '../support/server';
 
@@ -103,6 +103,27 @@ describe('managing books', () => {
 
     expect(await screen.findByText('144 páginas')).toBeVisible();
     expect(panel.books[1]).toMatchObject({ title: 'Iracema', suggestedNumberOfPages: 144 });
+  });
+
+  it('keeps, replaces or removes the cover of one', async () => {
+    const { user } = renderApp('/painel/livros');
+    const saved = () => panel.books[0]?.coverUrl;
+
+    await user.click(await button('Editar Dom Casmurro'));
+    await user.click(await button('Salvar livro'));
+    expect(await screen.findByText('"Dom Casmurro" foi atualizado.')).toBeVisible();
+    expect(saved()).toBe(domCasmurro.coverUrl);
+
+    await user.click(await button('Editar Dom Casmurro'));
+    const image = new File(['capa'], 'capa.png', { type: 'image/png' });
+    await user.upload(screen.getByLabelText(/^Capa/), image);
+    await user.click(await button('Salvar livro'));
+    await waitFor(() => expect(saved()).toBe(UPLOADED_COVER));
+
+    await user.click(await button('Editar Dom Casmurro'));
+    await user.click(await button('Remover capa'));
+    await user.click(await button('Salvar livro'));
+    await waitFor(() => expect(saved()).toBeNull());
   });
 
   it('deletes one after a confirmation', async () => {

@@ -26,8 +26,26 @@ export const searchCatalog = (search: string, signal: AbortSignal) =>
 export const searchOpenLibrary = (search: string, signal: AbortSignal) =>
   http.get<BookResult[]>('/books/open-library', { query: { search }, signal });
 
-export const createBook = (book: { title: string; author: string; numberOfPages: number }) =>
-  http.post<CatalogBook>('/books', book);
+interface ChosenCover {
+  cover: File | null;
+  coverUrl: string | null;
+}
+
+/** Uploads the chosen image, if there is one, and returns the address that the book must keep. */
+export async function saveCover({ cover, coverUrl }: ChosenCover): Promise<string | null> {
+  if (!cover) return coverUrl;
+  const uploaded = await http.post<{ coverUrl: string }>('/books/covers', cover);
+  return uploaded.coverUrl;
+}
+
+interface NewBook {
+  title: string;
+  author: string;
+  numberOfPages: number;
+  coverUrl: string | null;
+}
+
+export const createBook = (book: NewBook) => http.post<CatalogBook>('/books', book);
 
 export const importBook = (openLibraryId: string) =>
   http.post<CatalogBook>('/books/open-library', { openLibraryId });

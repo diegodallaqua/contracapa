@@ -42,7 +42,7 @@ Tudo que começa com `VITE_` fica visível no navegador. Não coloque segredos n
 | `npm run test:unit`        | Testa componentes e funções isoladas                |
 | `npm run test:integration` | Testa os fluxos do site com uma API simulada no MSW |
 
-Os testes não precisam da API nem de banco de dados.
+Os testes não precisam da API nem de banco de dados. O jsdom está fixado na versão 31.2.0 porque, com a 31.3.0, o Vitest 5.1.2 não consegue enviar arquivos.
 
 ## Organização
 
@@ -77,6 +77,12 @@ As telas seguem os esboços de `stitch_contra_capa_clube_do_livro/` e as regras 
 A fonte Lato está fixada na versão 5.3.1 do pacote `@fontsource/lato`, que traz os mesmos arquivos usados nos esboços. A versão 6 tem letras um pouco mais largas, o que mudaria quebras de linha.
 
 O tema escolhido fica salvo no navegador e é aplicado por `public/apply-theme.js` antes da primeira pintura da página.
+
+### Capas
+
+No cadastro manual e no painel administrativo, a capa é uma imagem escolhida nos arquivos do computador ou na galeria do celular, em JPEG, PNG ou WebP de até 10 MB. O site envia a imagem à API, recebe o endereço dela e o usa ao salvar o livro.
+
+O envio só funciona com as variáveis `R2_*` da API preenchidas. O README do repositório `api-contracapa` explica como. Sem elas, os livros podem ser cadastrados sem capa.
 
 ### Spoilers
 

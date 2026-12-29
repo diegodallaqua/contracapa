@@ -1,4 +1,5 @@
-import type { CatalogBook } from '@/modules/books/books.api';
+import { saveCover, type CatalogBook } from '@/modules/books/books.api';
+import { CoverField } from '@/modules/books/components/cover-field';
 import { TextField } from '@/shared/components/fields';
 import { Form, FormActions } from '@/shared/components/form';
 import { Modal } from '@/shared/components/modal';
@@ -18,9 +19,10 @@ export function BookDialog({ book, onSaved, onClose }: BookDialogProps) {
       {(close) => (
         <Form
           schema={bookSchema}
-          onSubmit={async (values) => {
-            await (book ? updateBook(book.id, values) : createBook(values));
-            onSaved(`"${values.title}" foi ${book ? 'atualizado' : 'criado'}.`);
+          onSubmit={async ({ cover, coverUrl, ...values }) => {
+            const data = { ...values, coverUrl: await saveCover({ cover, coverUrl }) };
+            await (book ? updateBook(book.id, data) : createBook(data));
+            onSaved(`"${data.title}" foi ${book ? 'atualizado' : 'criado'}.`);
             close();
           }}
         >
@@ -41,13 +43,7 @@ export function BookDialog({ book, onSaved, onClose }: BookDialogProps) {
             hint="Cada leitor confirma o total da própria edição ao adicionar o livro."
             required={false}
           />
-          <TextField
-            label="Endereço da capa (opcional)"
-            name="coverUrl"
-            defaultValue={book?.coverUrl ?? ''}
-            hint="Imagem em um endereço que comece com https://."
-            required={false}
-          />
+          <CoverField savedCover={book?.coverUrl} />
           <TextField
             label="Identificador na Open Library (opcional)"
             name="openLibraryId"

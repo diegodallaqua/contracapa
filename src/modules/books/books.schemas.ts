@@ -11,10 +11,28 @@ export const numberOfPages = z.coerce
 
 export const bookTitle = z.string().trim().min(1, 'Informe o título do livro.');
 
+export const COVER_TYPES = ['image/jpeg', 'image/png', 'image/webp'];
+const MAX_COVER_SIZE = 10 * 1024 * 1024;
+
+/** The chosen image, or the address of the cover that the book already has. */
+export const coverFields = {
+  // Without a choice, browsers send an empty file.
+  cover: z.preprocess(
+    (file) => (file instanceof File && file.size > 0 ? file : null),
+    z
+      .file()
+      .mime(COVER_TYPES, 'Escolha uma imagem JPEG, PNG ou WebP.')
+      .max(MAX_COVER_SIZE, 'Escolha uma imagem de até 10 MB.')
+      .nullable(),
+  ),
+  coverUrl: z.string().transform((address) => address || null),
+};
+
 export const editionSchema = z.object({ numberOfPages });
 
 export const manualBookSchema = z.object({
   title: bookTitle,
   author: z.string().trim().min(1, 'Informe o autor do livro.'),
   numberOfPages,
+  ...coverFields,
 });

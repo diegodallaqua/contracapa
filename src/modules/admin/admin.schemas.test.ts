@@ -6,7 +6,7 @@ describe('bookSchema', () => {
     title: ' Iracema ',
     author: '',
     suggestedNumberOfPages: '',
-    coverUrl: '  ',
+    coverUrl: '',
     openLibraryId: '',
   };
 
@@ -15,6 +15,7 @@ describe('bookSchema', () => {
       title: 'Iracema',
       author: null,
       suggestedNumberOfPages: null,
+      cover: null,
       coverUrl: null,
       openLibraryId: null,
     });

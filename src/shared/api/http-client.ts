@@ -43,14 +43,15 @@ async function send<Result>(
   { body, query, signal }: RequestOptions = {},
 ): Promise<Result> {
   const headers = new Headers({ Accept: 'application/json' });
-  if (body !== undefined) headers.set('Content-Type', 'application/json');
+  const isFile = body instanceof Blob;
+  if (body !== undefined) headers.set('Content-Type', isFile ? body.type : 'application/json');
   if (csrfToken && method !== 'GET') headers.set('X-CSRF-Token', csrfToken);
 
   const response = await connect(buildUrl(path, query), {
     method,
     headers,
     signal,
-    body: JSON.stringify(body),
+    body: isFile ? body : JSON.stringify(body),
     credentials: 'include',
   });
 

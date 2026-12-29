@@ -1,7 +1,7 @@
 import { screen, waitFor, within } from '@testing-library/react';
 import { delay, http } from 'msw';
 import { describe, expect, it } from 'vitest';
-import { apiError, club } from '../support/fake-api';
+import { apiError, club, UPLOADED_COVER } from '../support/fake-api';
 import { renderApp } from '../support/render-app';
 import { setScreen } from '../support/screen-size';
 import { server } from '../support/server';
@@ -111,6 +111,8 @@ describe('searching', () => {
 });
 
 describe('registering a book manually', () => {
+  const photo = new File(['capa'], 'capa.jpg', { type: 'image/jpeg' });
+
   async function fillForm(user: ReturnType<typeof renderApp>['user']) {
     await user.type(await screen.findByLabelText('Título do livro'), 'Úrsula');
     await user.type(screen.getByLabelText('Autor'), 'Maria Firmina dos Reis');
@@ -141,6 +143,41 @@ describe('registering a book manually', () => {
     expect(await screen.findByText(/"Úrsula" \(220 págs\.\) adicionado/)).toBeVisible();
     expect(screen.getByLabelText('Título do livro')).toHaveValue('');
     expect(titles()).toEqual(['Dom Casmurro', 'Úrsula']);
+  });
+
+  it('sends the chosen cover together with the book', async () => {
+    setScreen('desktop');
+    const { user } = renderApp('/adicionar-livro');
+
+    await fillForm(user);
+    await user.upload(screen.getByLabelText(/^Capa/), photo);
+    await user.click(screen.getByRole('button', { name: 'Cadastrar e adicionar' }));
+
+    expect(await screen.findByText(/"Úrsula" \(220 págs\.\) adicionado/)).toBeVisible();
+    expect(club.books.at(-1)).toMatchObject({ title: 'Úrsula', coverUrl: UPLOADED_COVER });
+    expect(screen.getByText('Escolher imagem')).toBeVisible();
+  });
+
+  it('keeps the data when the cover cannot be saved, so the book can go without it', async () => {
+    server.use(
+      http.post('/api/books/covers', () =>
+        apiError(503, 'COVER_STORAGE_UNAVAILABLE', 'Não foi possível guardar a capa agora.'),
+      ),
+    );
+    setScreen('desktop');
+    const { user } = renderApp('/adicionar-livro');
+
+    await fillForm(user);
+    await user.upload(screen.getByLabelText(/^Capa/), photo);
+    await user.click(screen.getByRole('button', { name: 'Cadastrar e adicionar' }));
+    expect(await screen.findByRole('alert')).toHaveTextContent('Não foi possível guardar a capa');
+    expect(titles()).toEqual(['Dom Casmurro']);
+
+    await user.click(screen.getByRole('button', { name: 'Remover capa' }));
+    await user.click(screen.getByRole('button', { name: 'Cadastrar e adicionar' }));
+
+    expect(await screen.findByText(/"Úrsula" \(220 págs\.\) adicionado/)).toBeVisible();
+    expect(club.books.at(-1)).toMatchObject({ coverUrl: null });
   });
 
   it('asks for the missing data', async () => {

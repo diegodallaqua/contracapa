@@ -5,6 +5,7 @@ import type { Comment, CommentInput } from '@/modules/comments/comments.api';
 import type { Reading } from '@/modules/readings/readings.api';
 
 export const PASSWORD = 'uma senha boa';
+export const UPLOADED_COVER = 'https://capas.example.com/covers/1.webp';
 const CSRF_TOKEN = 'csrf-token';
 
 interface StoredComment extends Comment {
@@ -157,7 +158,7 @@ export const handlers = [
     const search = new URL(request.url).searchParams.get('search');
     return HttpResponse.json(club.books.filter(({ title }) => matches(title, search)));
   }),
-  http.post<never, { title: string; author: string; numberOfPages: number }>(
+  http.post<never, Omit<CatalogBook, 'id'> & { numberOfPages: number }>(
     '/api/books',
     async ({ request }) => {
       const { numberOfPages, ...data } = await request.json();
@@ -165,6 +166,11 @@ export const handlers = [
       club.books.push(book);
       return HttpResponse.json(book, { status: 201 });
     },
+  ),
+  http.post('/api/books/covers', ({ request }) =>
+    request.headers.get('Content-Type')?.startsWith('image/')
+      ? HttpResponse.json({ coverUrl: UPLOADED_COVER }, { status: 201 })
+      : apiError(400, 'INVALID_COVER', 'Não conseguimos ler esta imagem.'),
   ),
   http.get('/api/books/open-library', ({ request }) => {
     const search = new URL(request.url).searchParams.get('search');

@@ -17,6 +17,18 @@ HTMLDialogElement.prototype.close = function () {
 Element.prototype.getAnimations = () => [];
 Element.prototype.scrollIntoView = () => undefined;
 window.scrollTo = () => undefined;
+URL.createObjectURL = (file) => `blob:${(file as File).name}`;
+URL.revokeObjectURL = () => undefined;
+
+/** The files chosen in a test are on the page, but the form data of jsdom does not see them. */
+window.FormData = class extends FormData {
+  constructor(form?: HTMLFormElement) {
+    super(form);
+    for (const input of form?.querySelectorAll<HTMLInputElement>('input[type=file]') ?? []) {
+      if (input.files?.[0]) this.set(input.name, input.files[0]);
+    }
+  }
+};
 
 beforeEach(() => setScreen('phone'));
 

@@ -1,33 +1,14 @@
-import { useId, useState, type ComponentProps, type ReactNode } from 'react';
+import { useState, type ComponentProps, type ReactNode } from 'react';
 import { CONTROL_CLASSES } from './control-classes';
-import { useFormState } from './form-context';
+import { useControl, type ControlOptions } from './form-context';
 import { Icon } from './icon';
 
-/** Connects a control to its label, to its hint and to the error of the form it belongs to. */
-function useControl({ name, hint, required = true }: Omit<FieldProps, 'label'>) {
-  const { error, errorId } = useFormState();
-  const id = useId();
-  const isInvalid = error?.field === name;
-  const descriptions = [hint && `${id}-hint`, isInvalid && errorId].filter(Boolean);
-
-  return {
-    id,
-    name,
-    required,
-    'aria-invalid': isInvalid || undefined,
-    'aria-describedby': descriptions.join(' ') || undefined,
-  };
-}
-
-interface FieldProps {
+interface FieldProps extends ControlOptions {
   label: string;
-  name: string;
-  hint?: string;
-  /** Most fields are, so only the optional ones say something about it. */
-  required?: boolean;
 }
 
-function FieldLayout({
+/** Label above and hint below the control that receives the `id`. */
+export function FieldLayout({
   id,
   label,
   hint,

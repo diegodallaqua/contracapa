@@ -1,6 +1,6 @@
 import { z } from 'zod';
 import { accountEmail, accountName, newPassword } from '@/modules/auth/auth.schemas';
-import { bookTitle, numberOfPages } from '@/modules/books/books.schemas';
+import { bookTitle, coverFields, numberOfPages } from '@/modules/books/books.schemas';
 import { commentText } from '@/modules/comments/comments.schemas';
 
 const isBlank = (value: unknown) => typeof value === 'string' && value.trim() === '';
@@ -13,8 +13,8 @@ export const bookSchema = z.object({
   title: bookTitle,
   author: optional(z.string().trim()),
   suggestedNumberOfPages: optional(numberOfPages),
-  coverUrl: optional(z.string().trim()),
   openLibraryId: optional(z.string().trim()),
+  ...coverFields,
 });
 
 const userType = z.enum(['admin', 'reader']);

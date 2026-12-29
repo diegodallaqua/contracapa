@@ -1,8 +1,9 @@
 import { createReading, type Reading } from '@/modules/readings/readings.api';
 import { TextField } from '@/shared/components/fields';
 import { Form, FormActions, FormErrorMessage, SubmitButton } from '@/shared/components/form';
-import { createBook } from '../books.api';
+import { createBook, saveCover } from '../books.api';
 import { manualBookSchema } from '../books.schemas';
+import { CoverField } from './cover-field';
 
 interface ManualBookFormProps {
   onAdded: (reading: Reading) => void;
@@ -16,9 +17,10 @@ export function ManualBookForm({ onAdded, onCancel }: ManualBookFormProps) {
   return (
     <Form
       schema={manualBookSchema}
-      onSubmit={async (values) => {
-        const { id } = await createBook(values);
-        onAdded(await createReading({ bookId: id, numberOfPages: values.numberOfPages }));
+      onSubmit={async ({ title, author, numberOfPages, ...cover }) => {
+        const coverUrl = await saveCover(cover);
+        const { id } = await createBook({ title, author, numberOfPages, coverUrl });
+        onAdded(await createReading({ bookId: id, numberOfPages }));
       }}
     >
       <TextField
@@ -46,6 +48,7 @@ export function ManualBookForm({ onAdded, onCancel }: ManualBookFormProps) {
           className={PLACEHOLDER}
         />
       </div>
+      <CoverField />
       {onCancel ? (
         <FormActions submitLabel="Adicionar à estante" onCancel={onCancel} className="pt-1" />
       ) : (
