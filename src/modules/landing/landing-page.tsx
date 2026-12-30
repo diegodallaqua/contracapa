@@ -5,6 +5,7 @@ import { PublicLayout } from '@/shared/components/public-layout';
 import { CoverWall } from './components/cover-wall';
 import { CommentedPagePreview, SearchPreview, ShelfPreview } from './components/previews';
 import { Feature } from './components/scene';
+import { SpoilerDemo } from './components/spoiler-demo';
 
 export function LandingPage() {
   return (
@@ -45,6 +46,7 @@ export function LandingPage() {
         >
           <CommentedPagePreview />
         </Feature>
+        <SpoilerDemo />
       </Page>
     </PublicLayout>
   );

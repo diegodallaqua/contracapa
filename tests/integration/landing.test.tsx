@@ -1,4 +1,4 @@
-import { cleanup, screen } from '@testing-library/react';
+import { cleanup, fireEvent, screen, within } from '@testing-library/react';
 import { delay, http, HttpResponse } from 'msw';
 import { beforeEach, describe, expect, it } from 'vitest';
 import { club, PASSWORD, reader } from '../support/fake-api';
@@ -104,5 +104,25 @@ describe('the wall of covers', () => {
     scrollPast(column);
 
     expect(column.style.animationPlayState).toBe('paused');
+  });
+});
+
+describe('the book to try', () => {
+  it('opens the discussion as the visitor goes through it', async () => {
+    renderApp();
+    const slider = await screen.findByRole('slider', { name: 'Página atual' });
+    const comments = within(screen.getByRole('list', { name: 'Comentários de exemplo' }));
+    const locked = () => comments.queryAllByText('Continue lendo para liberar');
+
+    expect(comments.getByText('Rafael')).toBeVisible();
+    expect(comments.queryByText('Beatriz')).not.toBeInTheDocument();
+    expect(locked()).toHaveLength(2);
+
+    fireEvent.change(slider, { target: { value: '148' } });
+    expect(comments.getByText('Beatriz')).toBeVisible();
+    expect(screen.getByRole('status')).toHaveTextContent('3 liberados · 1 bloqueado');
+
+    fireEvent.change(slider, { target: { value: '1' } });
+    expect(locked()).toHaveLength(4);
   });
 });
