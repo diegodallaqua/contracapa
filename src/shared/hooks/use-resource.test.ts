@@ -60,6 +60,55 @@ describe('useResource', () => {
     expect(result.current).toMatchObject({ data: 'learned', isLoading: false });
   });
 
+  it('refreshes without the screen noticing', async () => {
+    const { load, answer } = createLoad();
+    const { result, rerender } = renderHook(({ version }) => useResource('a', load(version)), {
+      initialProps: { version: 'first' },
+    });
+    await answer('first');
+
+    rerender({ version: 'second' });
+    act(() => result.current.refresh());
+    expect(result.current).toMatchObject({ data: 'data of first', isLoading: false });
+
+    await answer('second');
+    expect(result.current).toMatchObject({ data: 'data of second', isLoading: false });
+  });
+
+  it('keeps the data when a refresh fails', async () => {
+    const load = vi
+      .fn<() => Promise<string>>()
+      .mockResolvedValueOnce('data')
+      .mockRejectedValueOnce(new ApiError('ANY', 'O servidor falhou.'));
+    const { result } = renderHook(() => useResource('a', load));
+    await waitFor(() => expect(result.current.data).toBe('data'));
+
+    await act(async () => {
+      result.current.refresh();
+      await Promise.resolve();
+    });
+
+    expect(load).toHaveBeenCalledTimes(2);
+    expect(result.current).toMatchObject({ data: 'data', error: undefined, isLoading: false });
+  });
+
+  it('ignores a refresh that is older than the last load', async () => {
+    const { load, answer } = createLoad();
+    const { result, rerender } = renderHook(({ version }) => useResource('a', load(version)), {
+      initialProps: { version: 'first' },
+    });
+    await answer('first');
+    rerender({ version: 'refresh' });
+    act(() => result.current.refresh());
+
+    rerender({ version: 'reload' });
+    act(() => result.current.reload());
+    await answer('reload');
+    await answer('refresh');
+
+    expect(result.current).toMatchObject({ data: 'data of reload', isLoading: false });
+  });
+
   it('loads nothing without a key', () => {
     const load = vi.fn(() => Promise.resolve('data'));
     const { result } = renderHook(() => useResource(null, load));
