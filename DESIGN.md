@@ -13,9 +13,10 @@ O estilo visual combina **minimalismo editorial** com **referências sutis a mar
 
 A paleta une tons botânicos e terrosos que garantem conforto em leituras longas nos temas claro e escuro.
 
-- **Fundo e Superfície:** Papel claro quente (`#F6F7F2`) com cartões brancos (`#FFFFFF`) no tema claro; verde-musgo profundo (`#111713`) com superfícies elevadas (`#1A231D`) no tema escuro.
+- **Fundo e Superfície:** Papel claro quente (`#F6F7F2`) com cartões brancos (`#FFFFFF`) no tema claro; verde-musgo profundo (`#111713`) com superfícies elevadas (`#1A231D`) no tema escuro. Abaixo da parede de capas, a página inicial inteira usa a cor de fundo, sem faixas nem bordas entre as seções.
 - **Principal:** Verde floresta (`#2F5D46` no claro; `#7FBF9A` no escuro) para botões principais, links e ações de confirmação. No tema escuro, o texto dos botões principais usa exatamente a cor de fundo (`#111713`).
 - **Destaque:** Terracota (`#C4622D` no claro; `#E8935F` no escuro) reservado exclusivamente para barra de progresso, ícone de cadeado, marcador de página e pequenos detalhes visuais - nunca em texto pequeno.
+- **Capa de tecido:** Verde encadernação (`#2F5D46` no claro; `#204C37` no escuro) com ramos dourados nos cantos. É a capa do livro que conta a história do projeto: fechado no fim da página inicial, aberto na página da história.
 - **Acessibilidade:** Nunca depender apenas de cor; toda informação crítica (como comentário bloqueado, progresso ou erro) combina ícone, rótulo visível e texto claro.
 
 ```yaml
@@ -37,6 +38,8 @@ colors:
     outline-variant: "#DCE5DD"
     error: "#BA1A1A"
     on-error: "#FFFFFF"
+    cover: "#2F5D46"
+    on-cover: "#FFFFFF"
   dark:
     background: "#111713"
     surface: "#1A231D"
@@ -54,14 +57,28 @@ colors:
     outline-variant: "#2B322D"
     error: "#FFB4AB"
     on-error: "#690004"
+    cover: "#204C37"
+    on-cover: "#E6EDE7"
 ```
 
 ## Typography
 
-A tipografia combina **Alegreya** (serifada humanista literária) para títulos de livros, cabeçalhos de página e marca, com **Lato** (sem serifa aberta e confortável) para textos de interface, comentários e formulários, e **Source Code Pro** para números de página e contadores tabulares.
+A tipografia combina **Alegreya** (serifada humanista literária) para títulos de livros, cabeçalhos de página e marca, com **Lato** (sem serifa aberta e confortável) para textos de interface, comentários e formulários, e **Source Code Pro** para números de página e contadores tabulares. Os dois tamanhos maiores e o texto corrido em Alegreya (`story`) existem para as páginas públicas, lidas como as páginas de um livro. No livro da história, as letras acompanham a largura da página: títulos de 28 a 44px e texto de 17 a 22px.
 
 ```yaml
 typography:
+  display-2xl:
+    fontFamily: "Alegreya"
+    fontSize: 60px
+    fontWeight: 700
+    lineHeight: 64px
+    letterSpacing: -1px
+  display-xl:
+    fontFamily: "Alegreya"
+    fontSize: 44px
+    fontWeight: 700
+    lineHeight: 50px
+    letterSpacing: -0.75px
   display-lg:
     fontFamily: "Alegreya"
     fontSize: 36px
@@ -91,6 +108,12 @@ typography:
     fontSize: 18px
     fontWeight: 700
     lineHeight: 24px
+    letterSpacing: 0px
+  story:
+    fontFamily: "Alegreya"
+    fontSize: 22px
+    fontWeight: 400
+    lineHeight: 33px
     letterSpacing: 0px
   body-lg:
     fontFamily: "Lato"
@@ -149,6 +172,8 @@ spacing:
 
 A hierarquia visual usa **camadas tonais** e **contornos sutis de baixo contraste** (`outline-variant`), sem sombras pesadas ou efeitos de vidro fosco (`backdrop-blur`). Cartões de livros e comentários pousam sobre o fundo de papel com bordas suaves de 1px; o cartão de comentário bloqueado usa `surface-container` com borda tracejada sutil para comunicar conteúdo trancado sem revelar texto ou autor.
 
+A exceção é o livro da história, que pousa sobre a página com uma sombra larga e baixa. A luz muda na folha que vira: ela escurece perto da lombada e, no tema escuro, clareia na borda, para se destacar da página de baixo.
+
 ## Shapes
 
 Cantos levemente arredondados evocam páginas aparadas e marcadores de livro. Referências sutis a marcadores de página aparecem como pequenas fitas verticais ou chanfros discretos no topo de cartões de leitura.
@@ -167,6 +192,13 @@ rounded:
 
 Transições são calmas e breves. Mudanças de estado em botões e abas ocorrem em 120ms; abertura de janelas modais (atualizar progresso, novo comentário, confirmação de denúncia) desacelera suavemente em 220ms. Respeita `prefers-reduced-motion` e anima apenas `transform`, `opacity` e cores.
 
+As páginas públicas têm um efeito forte por seção, e o resto fica quieto:
+
+- **Parede de capas:** Inclinada em -10°, com colunas que alternam entre subir e descer em voltas de 46, 55 e 64 segundos. As mais rápidas são maiores e mais nítidas, o que dá profundidade. O título fica no centro, e as capas somem em volta dele, na medida do texto. Ela descansa quando sai da tela, quando o visitante pede ou quando o sistema pede menos movimento.
+- **Cenas sobre um fundo parado:** Abaixo da parede de capas, o fundo não se move. Títulos, textos, livros e cartões entram por baixo, um depois do outro, param no lugar e saem por cima, no ritmo da rolagem. No celular e em telas baixas, a página rola normalmente, e cada elemento chega e sai com um movimento curto. Para quem prefere menos movimento, nada se anima.
+- **Livro que se folheia:** Na história, cada gesto da roda do mouse vira uma folha em 900ms, em torno da lombada. No toque, a folha acompanha o dedo e a rolagem só para com o livro assentado. Telas largas mostram duas páginas, e as estreitas, uma. Em telas baixas ou com menos movimento, as páginas ficam uma abaixo da outra.
+- **Livro que chega:** O livro fechado do fim da página inicial cresce até virar o da história em 420ms.
+
 ```yaml
 motion:
   state-change:
@@ -181,6 +213,10 @@ motion:
     duration: 150ms
     delay: 0ms
     timingFunction: cubic-bezier(0.3, 0, 1, 1)
+  page-turn:
+    duration: 900ms
+    delay: 0ms
+    timingFunction: ease-out
 ```
 
 ## Voice & Content Strategy
