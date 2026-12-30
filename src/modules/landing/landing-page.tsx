@@ -2,6 +2,7 @@ import { DemoButton } from '@/modules/auth/components/demo-button';
 import { EntryLinks } from '@/modules/auth/components/entry-links';
 import { Page } from '@/shared/components/page';
 import { PublicLayout } from '@/shared/components/public-layout';
+import { ClosingBook } from './components/closing-book';
 import { CoverWall } from './components/cover-wall';
 import { CommentedPagePreview, SearchPreview, ShelfPreview } from './components/previews';
 import { Feature } from './components/scene';
@@ -47,6 +48,7 @@ export function LandingPage() {
           <CommentedPagePreview />
         </Feature>
         <SpoilerDemo />
+        <ClosingBook />
       </Page>
     </PublicLayout>
   );

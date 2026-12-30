@@ -10,6 +10,17 @@ beforeEach(() => {
 });
 
 describe('the story of the club', () => {
+  it('opens at the end of the first page', async () => {
+    const { user, router } = renderApp();
+
+    await user.click(await screen.findByRole('link', { name: 'Entenda o porquê' }));
+
+    expect(
+      await screen.findByRole('heading', { level: 1, name: 'A história por trás do Contracapa' }),
+    ).toBeVisible();
+    expect(router.state.location.pathname).toBe('/historia');
+  });
+
   it('is told in five numbered pages', async () => {
     renderApp('/historia');
 

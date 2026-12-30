@@ -230,11 +230,25 @@
     }
   }
 
+  /* The closed book at the end of the first page grows into the one of the story. */
+  ::view-transition-group(front-cover) {
+    animation-duration: 420ms;
+    animation-timing-function: cubic-bezier(0.2, 0, 0, 1);
+  }
+
+  /* Until the cover arrives, there is nothing over the rest of the book. */
+  :active-view-transition .open-book > :not(:has(h1)) {
+    visibility: hidden;
+  }
+
   @media (prefers-reduced-motion: reduce) {
     *,
     ::before,
     ::after,
-    ::backdrop {
+    ::backdrop,
+    ::view-transition-group(*),
+    ::view-transition-old(*),
+    ::view-transition-new(*) {
       animation-duration: 1ms !important;
       animation-iteration-count: 1 !important;
       transition-duration: 1ms !important;
