@@ -100,6 +100,8 @@ export const http = {
   post: <Result>(path: string, body?: unknown) => send<Result>('POST', path, { body }),
   patch: <Result>(path: string, body: unknown) => send<Result>('PATCH', path, { body }),
   delete: (path: string) => send<void>('DELETE', path),
+  /** Keeps a connection open, so that the server can speak whenever it has something to say. */
+  listen: (path: string) => new EventSource(buildUrl(path), { withCredentials: true }),
 };
 
 /** Text for any failure, including the ones that did not come from the API. */

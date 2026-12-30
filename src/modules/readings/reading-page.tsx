@@ -8,6 +8,7 @@ import {
 } from '@/modules/comments/comments.api';
 import { CommentDialog } from '@/modules/comments/components/comment-dialog';
 import { Discussion } from '@/modules/comments/components/discussion';
+import { useDiscussionUpdates } from '@/modules/comments/use-discussion-updates';
 import { ErrorState, Loading } from '@/shared/components/feedback';
 import { HeaderBar } from '@/shared/components/header-bar';
 import { Icon } from '@/shared/components/icon';
@@ -78,6 +79,7 @@ function ReadingDetails({ reading, onChange }: ReadingDetailsProps) {
   const discussion = useResource(`discussion:${reading.id}`, (signal) =>
     getDiscussion(reading.id, signal),
   );
+  useDiscussionUpdates(reading.id, discussion.refresh);
   const [dialog, setDialog] = useState<OpenDialog | null>(null);
   const [message, setMessage] = useState('');
   const closeDialog = () => setDialog(null);
