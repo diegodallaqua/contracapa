@@ -14,7 +14,7 @@ Um clube do livro à prova de spoiler: você informa em que página está<br />e
 
 **[Acessar o site](https://clubecontracapa.vercel.app)** · **[Repositório da API](https://github.com/diegodallaqua/api-contracapa)** · **[Documentação da API](https://api-contracapa.onrender.com/docs/)**
 
-<img src="docs/images/liberando-comentarios.gif" width="820" alt="Na página de Dom Casmurro, o leitor avança da página 142 para a 180 e um comentário antes bloqueado é liberado." />
+<img src="docs/images/liberando-comentarios.gif" width="820" alt="Na página de Dom Casmurro, o leitor arrasta o marcador da página 142 para a 180, o cadeado de um comentário bloqueado se abre e o texto aparece." />
 
 </div>
 
@@ -68,14 +68,14 @@ As imagens acompanham o tema do seu GitHub.
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="docs/images/estante-escuro.webp" />
-  <img src="docs/images/estante-claro.webp" width="820" alt="Estante com três livros e a barra de progresso de cada um." />
+  <img src="docs/images/estante-claro.webp" width="820" alt="Estante de madeira com quatro livros de pé e, abaixo de cada um, a barra de progresso." />
 </picture>
 
 <br /><br />
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="docs/images/celular-estante-escuro.webp" />
-  <img src="docs/images/celular-estante-claro.webp" width="270" alt="Estante no celular." />
+  <img src="docs/images/celular-estante-claro.webp" width="270" alt="Estante no celular, com dois livros lado a lado." />
 </picture>
 &nbsp;&nbsp;&nbsp;
 <picture>
