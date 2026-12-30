@@ -1,28 +1,103 @@
+<div align="center">
+
 # Contracapa
 
-Clube do livro à prova de spoiler. Cada leitor informa em que página está e só vê os comentários feitos até o ponto do livro que já alcançou.
+### Converse sobre o livro sem medo da próxima página.
 
-Este repositório contém o front end. A API fica no repositório `api-contracapa`.
+Um clube do livro à prova de spoiler: você informa em que página está<br />e só vê os comentários feitos até esse ponto da história.
 
-> [!IMPORTANT]
-> **Este projeto não é open source.** O repositório é público somente para fins de portfólio, e o código é propriedade intelectual do autor. Veja [Direitos autorais](#direitos-autorais).
+[![CI](https://github.com/diegodallaqua/contracapa/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/diegodallaqua/contracapa/actions/workflows/ci.yml)
+![React 19](https://img.shields.io/badge/React-19-2F5D46?logo=react&logoColor=white)
+![TypeScript strict](https://img.shields.io/badge/TypeScript-strict-2F5D46?logo=typescript&logoColor=white)
+![Tailwind CSS 4](https://img.shields.io/badge/Tailwind_CSS-4-2F5D46?logo=tailwindcss&logoColor=white)
+![Acessibilidade WCAG AA](https://img.shields.io/badge/meta-WCAG_AA-C4622D)
+
+**[Acessar o site](https://clubecontracapa.vercel.app)** · **[Repositório da API](https://github.com/diegodallaqua/api-contracapa)** · **[Documentação da API](https://api-contracapa.onrender.com/docs/)**
+
+<img src="docs/images/liberando-comentarios.gif" width="820" alt="Na página de Dom Casmurro, o leitor avança da página 142 para a 180 e um comentário antes bloqueado é liberado." />
+
+</div>
+
+> [!TIP]
+> Para conhecer o site sem criar conta, clique em **Explorar estante de demonstração** na tela de entrada. A API usa um plano gratuito, por isso o primeiro acesso pode demorar cerca de um minuto.
+
+**Este projeto não é open source.** O repositório é público somente para fins de portfólio. Veja [Direitos autorais](#direitos-autorais).
+
+## O problema
+
+Conversar sobre um livro enquanto se lê é ótimo, até alguém contar o que acontece no capítulo seguinte. E combinar o ritmo não resolve: cada pessoa lê no seu tempo, em edições com números de página diferentes.
+
+O Contracapa compara leitores e comentários pela **posição no livro**, em porcentagem. Conforme você avança, a conversa se abre.
+
+## O que dá para fazer
+
+- **Acompanhar a leitura** em uma estante com o progresso de cada livro.
+- **Comentar por página** e ler só o que outros leitores escreveram até onde você chegou.
+- **Encontrar livros** na Open Library ou cadastrá-los manualmente, com foto de capa do computador ou do celular.
+- **Denunciar spoilers**, que somem na hora para quem denunciou.
+- **Administrar** usuários, livros e comentários em um painel próprio.
+- **Ler com conforto** no celular ou no computador, em tema claro ou escuro.
+
+## Telas
+
+As imagens acompanham o tema do seu GitHub.
+
+<div align="center">
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="docs/images/estante-escuro.webp" />
+  <img src="docs/images/estante-claro.webp" width="820" alt="Estante com três livros e a barra de progresso de cada um." />
+</picture>
+
+<br /><br />
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="docs/images/celular-estante-escuro.webp" />
+  <img src="docs/images/celular-estante-claro.webp" width="270" alt="Estante no celular." />
+</picture>
+&nbsp;&nbsp;&nbsp;
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="docs/images/celular-livro-escuro.webp" />
+  <img src="docs/images/celular-livro-claro.webp" width="270" alt="Página do livro no celular, com progresso e discussão." />
+</picture>
+
+</div>
+
+## Decisões de projeto
+
+- **O spoiler nunca chega ao navegador.** A API decide o que cada leitor pode ver e envia apenas os comentários liberados e a quantidade dos bloqueados. Não há texto, autor ou página escondidos no HTML ou na resposta da rede.
+- **Cores com nomes de função.** Os componentes usam nomes como `surface` e `primary`, que mudam de valor no tema escuro. Nenhum componente precisa conhecer o tema.
+- **Tema sem piscar.** A preferência é aplicada por `public/apply-theme.js` antes da primeira pintura da página.
+- **Acessibilidade desde o início.** Navegação por teclado, rótulos visíveis, áreas de toque de 44 px e informação que não depende só de cor.
+- **Testes do ponto de vista do usuário.** Mais de 120 testes verificam o que a pessoa vê e faz, com a API simulada pelo MSW.
 
 ## Tecnologias
 
-React 19, TypeScript em modo strict, Vite, React Router, Tailwind CSS e Zod. Testes com Vitest, React Testing Library e Mock Service Worker (MSW).
+| Área           | Ferramentas                                          |
+| -------------- | ---------------------------------------------------- |
+| Interface      | React 19, React Router, Tailwind CSS 4               |
+| Linguagem      | TypeScript em modo strict, Zod nos formulários       |
+| Testes         | Vitest, React Testing Library, Mock Service Worker   |
+| Qualidade      | ESLint, Prettier, GitHub Actions a cada pull request |
+| Build e deploy | Vite, Vercel                                         |
 
 ## Como rodar
 
-Requisitos: Node.js 24 ou mais recente e a API em execução na porta 3333. O README do repositório `api-contracapa` explica como iniciá-la.
+Requisitos: Node.js 24 ou mais recente e a API em execução na porta 3333. O [README da API](https://github.com/diegodallaqua/api-contracapa#como-rodar) explica como iniciá-la.
 
 ```bash
 npm ci
 npm run dev
 ```
 
-O site abre em `http://localhost:5173`. Para conhecer o clube sem criar uma conta, use o link **Explorar estante de demonstração**.
+O site abre em `http://localhost:5173`. O servidor de desenvolvimento encaminha as chamadas a `/api` para a API, então nenhuma configuração é necessária.
 
-O servidor de desenvolvimento encaminha as chamadas a `/api` para a API, então nenhuma configuração é necessária. Se a API estiver em outro endereço, copie `.env.example` para `.env` e ajuste os valores.
+<details>
+<summary><strong>Variáveis de ambiente</strong></summary>
+
+<br />
+
+Se a API estiver em outro endereço, copie `.env.example` para `.env` e ajuste os valores.
 
 | Variável           | O que define                                            | Padrão                  |
 | ------------------ | ------------------------------------------------------- | ----------------------- |
@@ -31,7 +106,14 @@ O servidor de desenvolvimento encaminha as chamadas a `/api` para a API, então 
 
 Tudo que começa com `VITE_` fica visível no navegador. Não coloque segredos nessas variáveis.
 
-## Scripts
+O envio de capas só funciona com as variáveis `R2_*` da API preenchidas. Sem elas, os livros podem ser cadastrados sem capa.
+
+</details>
+
+<details>
+<summary><strong>Scripts</strong></summary>
+
+<br />
 
 | Comando                    | O que faz                                           |
 | -------------------------- | --------------------------------------------------- |
@@ -47,7 +129,9 @@ Tudo que começa com `VITE_` fica visível no navegador. Não coloque segredos n
 
 Os testes não precisam da API nem de banco de dados. O jsdom está fixado na versão 31.2.0 porque, com a 31.3.0, o Vitest 5.1.2 não consegue enviar arquivos.
 
-## Organização
+</details>
+
+## Organização do código
 
 ```text
 src/
@@ -67,38 +151,17 @@ tests/
 └── support/              API simulada e recursos que faltam ao jsdom
 ```
 
-Em cada módulo:
+Em cada módulo, `*.api.ts` reúne as chamadas à API e os tipos das respostas, `*.schemas.ts` valida os formulários, `*-page.tsx` são as telas e `components/`, as partes delas. Componentes não usam `fetch` diretamente.
 
-- `*.api.ts` reúne as chamadas à API e os tipos das respostas. Componentes não usam `fetch` diretamente.
-- `*.schemas.ts` valida os formulários com Zod.
-- `*-page.tsx` são as telas, e `components/`, as partes delas.
-
-### Interface
-
-As telas seguem os esboços de `stitch_contra_capa_clube_do_livro/` e as regras de [`DESIGN.md`](DESIGN.md). As cores ficam em [`src/styles/index.css`](src/styles/index.css) com nomes semânticos, como `surface` e `primary`, que mudam de valor no tema escuro. Por isso, os componentes não precisam conhecer o tema.
-
-A fonte Lato está fixada na versão 5.3.1 do pacote `@fontsource/lato`, que traz os mesmos arquivos usados nos esboços. A versão 6 tem letras um pouco mais largas, o que mudaria quebras de linha.
-
-O tema escolhido fica salvo no navegador e é aplicado por `public/apply-theme.js` antes da primeira pintura da página.
-
-### Capas
-
-No cadastro manual e no painel administrativo, a capa é uma imagem escolhida nos arquivos do computador ou na galeria do celular, em JPEG, PNG ou WebP de até 10 MB. O site envia a imagem à API, recebe o endereço dela e o usa ao salvar o livro.
-
-O envio só funciona com as variáveis `R2_*` da API preenchidas. O README do repositório `api-contracapa` explica como. Sem elas, os livros podem ser cadastrados sem capa.
-
-### Spoilers
-
-A API decide o que cada leitor pode ver. O navegador recebe somente os comentários liberados e a quantidade dos bloqueados, sem autor, texto ou página. Ao salvar o progresso, a discussão é consultada de novo.
-
-## Integração contínua
-
-O workflow [`ci.yml`](.github/workflows/ci.yml) roda a cada pull request e a cada push na `main`: ESLint, Prettier, tipos, testes unitários, testes de integração e build. Para impedir a incorporação de um pull request com falhas, exija a verificação **Checks** nas regras de proteção da branch `main`, no GitHub.
+As telas seguem os esboços de `stitch_contra_capa_clube_do_livro/` e as regras de [`DESIGN.md`](DESIGN.md). A fonte Lato está fixada na versão 5.3.1 do pacote `@fontsource/lato`, a mesma dos esboços, porque as letras da versão 6 são um pouco mais largas e mudariam quebras de linha.
 
 ## Direitos autorais
 
+> [!IMPORTANT]
+> **Este projeto não é open source.** O repositório é público somente para fins de portfólio, e o código é propriedade intelectual do autor.
+
 Copyright © 2026 Diego Dallaqua. Todos os direitos reservados.
 
-Este repositório é público somente para fins de portfólio. **O código não é open source** e continua sendo propriedade intelectual do autor. Ele não pode ser usado, copiado, modificado, distribuído ou vendido, no todo ou em parte, sem autorização prévia e por escrito.
+O código não pode ser usado, copiado, modificado, distribuído ou vendido, no todo ou em parte, sem autorização prévia e por escrito.
 
 As únicas permissões são as previstas nos [Termos de Serviço do GitHub](https://docs.github.com/pt/site-policy/github-terms/github-terms-of-service) para repositórios públicos: ver o código e criar um fork dentro da plataforma. As bibliotecas, as fontes e os ícones de terceiros mantêm as próprias licenças.
