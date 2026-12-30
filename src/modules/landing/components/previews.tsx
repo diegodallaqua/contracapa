@@ -3,7 +3,6 @@ import { BookResultCard } from '@/modules/books/components/book-result-card';
 import { ProgressBar } from '@/modules/readings/components/progress-bar';
 import { Bookmark } from '@/shared/components/bookmark';
 import { SearchField } from '@/shared/components/search-field';
-import shelfBoard from '../images/shelf-board.webp';
 import { coverOf } from '../wall-covers';
 
 /** Parts of the club that are only here to be seen: nothing in them answers to the visitor. */
@@ -91,10 +90,7 @@ export function ShelfPreview() {
           ))}
         </div>
         <div className="piece [--order:5]">
-          <div
-            style={{ backgroundImage: `url(${shelfBoard})` }}
-            className="-mx-5 h-9 bg-size-[auto_100%] md:mx-0"
-          />
+          <div className="-mx-5 wood md:mx-0" />
           <div className={`mt-4 ${SHELF_COLUMNS}`}>
             {SHELF.map(({ cover, page, pages }) => (
               <ProgressBar

@@ -1,4 +1,4 @@
-import { screen } from '@testing-library/react';
+import { screen, within } from '@testing-library/react';
 import { delay, http, HttpResponse } from 'msw';
 import { describe, expect, it } from 'vitest';
 import { apiError, club } from '../support/fake-api';
@@ -22,6 +22,14 @@ describe('the shelf', () => {
     );
   });
 
+  it('leads to the discussions of each book', async () => {
+    const { user, router } = renderApp('/estante');
+
+    await user.click(await screen.findByRole('link', { name: 'Abrir discussões de Dom Casmurro' }));
+
+    expect(router.state.location.pathname).toBe('/estante/10');
+  });
+
   it('says that it is loading', async () => {
     server.use(http.get('/api/readings', () => delay('infinite')));
     renderApp('/estante');
@@ -32,8 +40,10 @@ describe('the shelf', () => {
   it('invites to add the first book when it is empty', async () => {
     club.readings = [];
     const { user, router } = renderApp('/estante');
+    const invitation = await screen.findByRole('link', { name: 'Escolher meu primeiro livro' });
+    expect(within(screen.getByRole('main')).getAllByRole('link')).toEqual([invitation]);
 
-    await user.click(await screen.findByRole('link', { name: 'Escolher meu primeiro livro' }));
+    await user.click(invitation);
 
     expect(router.state.location.pathname).toBe('/adicionar-livro');
   });

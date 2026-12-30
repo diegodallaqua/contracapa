@@ -399,6 +399,79 @@
   }
 }
 
+/* Board of a shelf. It goes up a little, because its edge is irregular and the books touch it. */
+@utility wood {
+  height: 2.25rem;
+  margin-top: -4px;
+  background: url('../shared/images/shelf-board.webp') 0 0 / auto 100%;
+}
+
+/*
+ * Books standing side by side. The first one of each row draws the board under all of them, so the
+ * wood goes on where there are no more books. On phones, it reaches the edges of the screen.
+ */
+@utility shelf {
+  --columns: 2;
+  --space: 1.25rem;
+  --overhang: 1.25rem;
+
+  display: grid;
+  grid-template-columns: repeat(var(--columns), minmax(0, 1fr));
+  gap: 2.5rem var(--space);
+  isolation: isolate;
+
+  @variant max-sm {
+    & > :nth-child(2n + 1) {
+      --starts-row: 1;
+    }
+  }
+
+  @variant sm {
+    --columns: 3;
+
+    @variant max-lg {
+      & > :nth-child(3n + 1) {
+        --starts-row: 1;
+      }
+    }
+  }
+
+  @variant md {
+    --space: 2.5rem;
+    --overhang: 1.5rem;
+
+    padding-inline: var(--overhang);
+  }
+
+  @variant lg {
+    --columns: 4;
+
+    @variant max-xl {
+      & > :nth-child(4n + 1) {
+        --starts-row: 1;
+      }
+    }
+  }
+
+  @variant xl {
+    --columns: 5;
+
+    & > :nth-child(5n + 1) {
+      --starts-row: 1;
+    }
+  }
+}
+
+@utility shelf-board {
+  --row: calc((100% + var(--space)) * var(--columns) - var(--space));
+
+  @apply wood;
+  position: relative;
+  z-index: -1;
+  width: calc((var(--row) + var(--overhang) * 2) * var(--starts-row, 0));
+  margin-left: calc(var(--overhang) * -1);
+}
+
 /* Ribbon with the ends cut, as the ones that come out of a bound book. */
 @utility ribbon {
   clip-path: polygon(0 0, 100% 0, 100% 100%, 50% calc(100% - 0.6rem), 0 100%);

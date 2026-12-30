@@ -21,7 +21,7 @@ export function ProgressBar({
 
   return (
     <div className={`flex flex-col gap-1 ${className}`}>
-      <div className="flex items-center justify-between gap-2 font-mono text-mono-sm tabular-nums">
+      <div className="flex flex-wrap items-center justify-between gap-x-2 font-mono text-mono-sm tabular-nums">
         <span>{`${pageLabel} ${currentPage} de ${numberOfPages}`}</span>
         <span className="text-on-surface-muted">{percent}%</span>
       </div>
