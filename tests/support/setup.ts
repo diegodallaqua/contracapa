@@ -1,6 +1,7 @@
 import '@testing-library/jest-dom/vitest';
 import { cleanup, configure } from '@testing-library/react';
 import { afterEach, beforeEach } from 'vitest';
+import { FakeEventSource } from './event-source';
 import { setScreen } from './screen-size';
 import { FakeIntersectionObserver } from './scroll';
 
@@ -19,6 +20,7 @@ Element.prototype.getAnimations = () => [];
 Element.prototype.scrollIntoView = () => undefined;
 window.scrollTo = () => undefined;
 window.IntersectionObserver = FakeIntersectionObserver as unknown as typeof IntersectionObserver;
+window.EventSource = FakeEventSource as unknown as typeof EventSource;
 URL.createObjectURL = (file) => `blob:${(file as File).name}`;
 URL.revokeObjectURL = () => undefined;
 

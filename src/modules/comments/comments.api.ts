@@ -24,6 +24,9 @@ export interface CommentInput {
 export const getDiscussion = (readingId: number, signal: AbortSignal) =>
   http.get<Discussion>(`/readings/${readingId}/comments`, { signal });
 
+export const followDiscussion = (readingId: number) =>
+  http.listen(`/readings/${readingId}/comments/events`);
+
 export const publishComment = (readingId: number, comment: CommentInput) =>
   http.post<Comment>(`/readings/${readingId}/comments`, comment);
 

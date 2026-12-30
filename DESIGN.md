@@ -190,7 +190,7 @@ rounded:
 
 ## Motion & Micro-interaction
 
-Transições são calmas e breves. Mudanças de estado em botões e abas ocorrem em 120ms; abertura de janelas modais (atualizar progresso, novo comentário, confirmação de denúncia) desacelera suavemente em 220ms. Respeita `prefers-reduced-motion` e anima apenas `transform`, `opacity` e cores.
+Transições são calmas e breves. Mudanças de estado em botões e abas ocorrem em 120ms; abertura de janelas modais (atualizar progresso, novo comentário, confirmação de denúncia) desacelera suavemente em 220ms, assim como a chegada de um comentário à discussão. Respeita `prefers-reduced-motion` e anima apenas `transform`, `opacity` e cores.
 
 As páginas públicas têm um efeito forte por seção, e o resto fica quieto:
 

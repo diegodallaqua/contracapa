@@ -1,6 +1,7 @@
-import { screen, within } from '@testing-library/react';
+import { screen, waitFor, within } from '@testing-library/react';
 import { delay, http, HttpResponse } from 'msw';
 import { describe, expect, it } from 'vitest';
+import { connectionFails, openConnections, serverSays } from '../support/event-source';
 import { apiError, club, comment } from '../support/fake-api';
 import { renderApp } from '../support/render-app';
 import { server } from '../support/server';
@@ -73,6 +74,75 @@ describe('the discussion of a book', () => {
     expect(await screen.findByRole('alert')).toHaveTextContent(
       'Este livro não está na sua estante.',
     );
+  });
+});
+
+describe('real time', () => {
+  /** Somebody else changes the discussion, and the API tells who has the book open. */
+  function changeElsewhere(change: () => void) {
+    change();
+    serverSays('changed');
+  }
+
+  it('shows what another reader has just written, without any action', async () => {
+    renderApp(BOOK);
+    await screen.findByText('Bentinho exagera.');
+
+    changeElsewhere(() => club.comments.splice(1, 0, comment(80, 'Escrito agora mesmo.')));
+
+    expect(await screen.findByText('Escrito agora mesmo.')).toBeVisible();
+    expect(screen.getByText('3 liberados · 1 bloqueado')).toBeVisible();
+  });
+
+  it('only counts what is ahead of the reader', async () => {
+    renderApp(BOOK);
+    await screen.findByText('Bentinho exagera.');
+
+    changeElsewhere(() => club.comments.push(comment(150, 'Segredo do fim.')));
+
+    expect(await screen.findByText('2 liberados · 2 bloqueados')).toBeVisible();
+    expect(document.body).not.toHaveTextContent('Segredo do fim.');
+    expect(document.body).not.toHaveTextContent('Leitor da página 150');
+  });
+
+  it('takes out what has been deleted', async () => {
+    renderApp(BOOK);
+    await screen.findByText('Bentinho exagera.');
+
+    changeElsewhere(() => club.comments.shift());
+
+    expect(await screen.findByText('1 liberado · 1 bloqueado')).toBeVisible();
+    expect(screen.queryByText('Bentinho exagera.')).not.toBeInTheDocument();
+  });
+
+  it('keeps the discussion and what is being written when the update fails', async () => {
+    const { user } = renderApp(BOOK);
+    await user.click(await button('Novo comentário'));
+    await user.type(screen.getByLabelText('Comentário'), 'Ainda escrevendo');
+    let attempts = 0;
+    server.use(
+      http.get('/api/readings/:id/comments', () => {
+        attempts += 1;
+        return HttpResponse.error();
+      }),
+    );
+
+    serverSays('changed');
+
+    await waitFor(() => expect(attempts).toBe(1));
+    expect(screen.getByText('Bentinho exagera.')).toBeInTheDocument();
+    expect(screen.getByLabelText('Comentário')).toHaveValue('Ainda escrevendo');
+  });
+
+  it('asks to sign in again when the session has ended', async () => {
+    renderApp(BOOK);
+    await screen.findByText('Bentinho exagera.');
+
+    club.user = null;
+    connectionFails();
+
+    expect(await screen.findByRole('alert')).toHaveTextContent('Sua sessão expirou.');
+    expect(openConnections()).toHaveLength(0);
   });
 });
 

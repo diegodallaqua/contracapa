@@ -13,6 +13,8 @@ export interface Resource<Data> {
   error: string | undefined;
   isLoading: boolean;
   reload: () => void;
+  /** Loads again without the screen noticing: if it fails, what is already there stays. */
+  refresh: () => void;
   setData: (data: Data) => void;
 }
 
@@ -29,6 +31,7 @@ export function useResource<Data>(
   const [isReloading, setIsReloading] = useState(false);
   const loadLatest = useEffectEvent(load);
   const pending = useRef<AbortController>(null);
+  const refreshing = useRef<AbortController>(null);
 
   useEffect(() => {
     if (key === null) return;
@@ -46,8 +49,33 @@ export function useResource<Data>(
       (error: unknown) => settle({ key, error: messageOf(error) }),
     );
 
-    return () => controller.abort();
+    return () => {
+      controller.abort();
+      refreshing.current?.abort();
+    };
   }, [key, attempt]);
+
+  function setData(data: Data) {
+    if (key === null) return;
+    // What the screen has just learned is newer than an answer that is still on its way.
+    pending.current?.abort();
+    refreshing.current?.abort();
+    setSettled({ key, data });
+    setIsReloading(false);
+  }
+
+  function refresh() {
+    refreshing.current?.abort();
+    const controller = new AbortController();
+    refreshing.current = controller;
+
+    load(controller.signal).then(
+      (data) => {
+        if (!controller.signal.aborted) setData(data);
+      },
+      () => undefined,
+    );
+  }
 
   const isCurrent = settled?.key === key;
 
@@ -59,12 +87,7 @@ export function useResource<Data>(
       setIsReloading(true);
       setAttempt((current) => current + 1);
     },
-    setData: (data) => {
-      if (key === null) return;
-      // What the screen has just learned is newer than an answer that is still on its way.
-      pending.current?.abort();
-      setSettled({ key, data });
-      setIsReloading(false);
-    },
+    refresh,
+    setData,
   };
 }
