@@ -2,7 +2,11 @@ import { createContext, use } from 'react';
 import type { User } from './auth.api';
 
 export interface Auth {
-  user: User | null;
+  /** Undefined until the server says who is signed in. */
+  user: User | null | undefined;
+  /** Why the server could not say it. */
+  error: string | undefined;
+  retry: () => void;
   /** Why there is no user anymore, when there was one. */
   endReason: 'signedOut' | 'expired' | null;
   signIn: (user: User) => void;
