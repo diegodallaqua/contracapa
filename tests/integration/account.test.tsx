@@ -27,7 +27,7 @@ describe('the account of the reader', () => {
     expect(club.user).not.toBeNull();
     await user.click(await button('Excluir minha conta'));
 
-    expect(await button('Criar conta e abrir estante')).toBeVisible();
+    expect(await button('Entrar na estante')).toBeVisible();
     expect(club.user).toBeNull();
   });
 

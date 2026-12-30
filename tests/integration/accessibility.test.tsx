@@ -21,10 +21,10 @@ const click = async (user: ReturnType<typeof renderApp>['user'], name: string) =
   user.click(await screen.findByRole('button', { name }));
 
 describe('accessibility', () => {
-  it('of the first screen', async () => {
+  it('of the login and its errors', async () => {
     club.user = null;
     const { user } = renderApp('/entrar');
-    await click(user, 'Criar conta e abrir estante');
+    await click(user, 'Entrar na estante');
 
     expect(await findProblems()).toEqual([]);
   });

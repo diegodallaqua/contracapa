@@ -1,5 +1,6 @@
 import { useState } from 'react';
 import { messageOf } from '@/shared/api/http-client';
+import { Button } from '@/shared/components/button';
 import { startDemo } from '../auth.api';
 import { useAuth } from '../auth-context';
 
@@ -22,20 +23,15 @@ export function DemoButton() {
   }
 
   return (
-    <>
-      <button
-        type="button"
-        onClick={openDemo}
-        aria-disabled={isOpening || undefined}
-        className="touch-target inline-block py-1 text-label-md text-primary hover:underline"
-      >
+    <div className="flex flex-col gap-2">
+      <Button variant="secondary" size="extraLarge" isLoading={isOpening} onClick={openDemo}>
         {isOpening ? 'Abrindo a demonstração…' : 'Explorar estante de demonstração'}
-      </button>
+      </Button>
       {error && (
-        <p role="alert" className="mt-2 text-label-md text-error">
+        <p role="alert" className="rounded bg-surface p-2 text-label-md text-error">
           {error}
         </p>
       )}
-    </>
+    </div>
   );
 }
