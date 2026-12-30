@@ -3,6 +3,8 @@
 /* The basic Latin files come last: that makes them the main ones and spares the other downloads. */
 @import '@fontsource/alegreya/latin-ext-400.css';
 @import '@fontsource/alegreya/latin-400.css';
+@import '@fontsource/alegreya/latin-ext-400-italic.css';
+@import '@fontsource/alegreya/latin-400-italic.css';
 @import '@fontsource/alegreya/latin-ext-700.css';
 @import '@fontsource/alegreya/latin-700.css';
 @import '@fontsource/lato/latin-ext-400.css';
@@ -32,7 +34,11 @@
   --outline-variant: #dce5dd;
   --error: #ba1a1a;
   --on-error: #ffffff;
+  --cover: #2f5d46;
+  --on-cover: #ffffff;
   --wall-opacity: 1;
+  --leaf-spine: rgb(17 23 19 / 40%);
+  --leaf-edge: rgb(17 23 19 / 10%);
 }
 
 /*
@@ -58,7 +64,11 @@
   --outline-variant: #2b322d;
   --error: #ffb4ab;
   --on-error: #690004;
+  --cover: #204c37;
+  --on-cover: #e6ede7;
   --wall-opacity: 0.75;
+  --leaf-spine: rgb(0 0 0 / 50%);
+  --leaf-edge: rgb(255 255 255 / 9%);
 }
 
 @theme inline {
@@ -79,6 +89,8 @@
   --color-outline-variant: var(--outline-variant);
   --color-error: var(--error);
   --color-on-error: var(--on-error);
+  --color-cover: var(--cover);
+  --color-on-cover: var(--on-cover);
 
   /* The list of covers is written twice, so half of its height is one whole turn. */
   --animate-climb: climb var(--turn) linear infinite;
@@ -179,6 +191,14 @@
   }
 }
 
+/*
+ * The story is a book that opens on screens where a whole page fits, for readers who accept the
+ * movement. It shows two pages when they fit side by side. The others see one page after another.
+ */
+@custom-variant book (@media ((min-height: 34rem) and (min-width: 22rem) and (prefers-reduced-motion: no-preference)));
+@custom-variant single (@media ((min-height: 34rem) and (min-width: 22rem) and (prefers-reduced-motion: no-preference)) and (not ((min-width: 60rem) and (min-aspect-ratio: 6/5))));
+@custom-variant spread (@media ((min-height: 34rem) and (min-width: 22rem) and (prefers-reduced-motion: no-preference) and (min-width: 60rem) and (min-aspect-ratio: 6/5)));
+
 @layer base {
   body {
     @apply bg-background text-body-md text-on-surface antialiased;
@@ -200,6 +220,14 @@
   :focus-visible {
     outline: 2px solid var(--primary);
     outline-offset: 2px;
+  }
+
+  /* The scroll of the story only stops when the book is flat. */
+  html:has(.open-book) {
+    @variant book {
+      scroll-padding-top: calc(3.75rem + 1px);
+      scroll-snap-type: y mandatory;
+    }
   }
 
   @media (prefers-reduced-motion: reduce) {
@@ -379,6 +407,146 @@
     background: var(--accent);
     clip-path: polygon(0 0, 100% 0, 100% 100%, 50% 78%, 0 100%);
   }
+}
+
+/* Page where the book of the story is open. With a type, the browser can go from one to another. */
+@property --page {
+  syntax: '<number>';
+  inherits: true;
+  initial-value: 0;
+}
+
+/* Room that the book of the story takes: one page or, when it is open on wide screens, two. */
+@utility open-book {
+  @variant book {
+    --page-height: min(100svh - 5.5rem, 60rem);
+    --page-width: min(100vw - 1.75rem, var(--page-height) * 0.75);
+
+    width: var(--page-width);
+    height: var(--page-height);
+
+    /* Under a finger, the leaf follows the scroll. With a mouse, it turns at its own pace. */
+    @variant pointer-fine {
+      transition: --page 900ms ease-out;
+    }
+  }
+
+  @variant spread {
+    --page-height: min(100svh - 9.25rem, (100vw - 6rem) / 1.44, 50rem);
+    --page-width: calc(var(--page-height) * 0.72);
+
+    /* Closed, the book is only one of the halves, which goes to the middle of the screen. */
+    --opened: clamp(0, var(--page), 1);
+    --closed: clamp(0, var(--page) - var(--turns) + 1, 1);
+
+    width: calc(var(--page-width) * 2);
+    translate: calc((var(--opened) + var(--closed) - 1) * 25%);
+  }
+}
+
+/*
+ * One side of a leaf of the book. It turns around the spine while `--page`, which follows the
+ * scroll, goes from the `--index` of the leaf to the next one. The front leaves the right side, and
+ * the back arrives on the left.
+ */
+@utility leaf {
+  --moved: clamp(0, var(--away), 1);
+  --turned: calc(var(--moved) * var(--moved) * (3 - 2 * var(--moved)) * 180deg);
+
+  position: absolute;
+  transform: perspective(calc(var(--page-width) * 9)) rotateY(calc(var(--turned) * var(--side)))
+    skewY(calc(sin(var(--turned)) * 1.5deg * var(--side)));
+  transform-origin: var(--spine);
+  /*
+   * The other side, the shadow and the light are drawn with the page, before they can be seen, or
+   * the first leaf would stop for a moment while the browser prepares them.
+   */
+  --unseen: 0.004;
+  will-change: transform;
+  backface-visibility: hidden;
+  box-shadow: 0 0 2.5rem rgb(0 0 0 / calc(sin(var(--turned)) * 0.6 + var(--unseen)));
+
+  /* The light changes on a leaf that moves and on the one that it covers. */
+  &::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    background: linear-gradient(to var(--edge), var(--leaf-spine), var(--leaf-edge));
+    opacity: clamp(var(--unseen), max(var(--away) * 2, var(--away) * -1), 1);
+    pointer-events: none;
+  }
+
+  /* What is printed on the leaf turns with it, so it does not have to be calculated again. */
+  & > * {
+    --page: 0;
+    --away: 0;
+    --moved: 0;
+    --turned: 0deg;
+  }
+}
+
+@utility recto {
+  --away: calc(var(--page) - var(--index));
+  --side: -1;
+  --spine: left;
+  --edge: right;
+
+  @apply leaf;
+  z-index: calc(var(--turns) - var(--index) + 1);
+}
+
+@utility verso {
+  --away: calc(var(--index) - var(--page));
+  --side: 1;
+  --spine: right;
+  --edge: left;
+
+  @apply leaf;
+  z-index: var(--index);
+}
+
+/* Page of the book, with a line on the edges that show in the pile and darker near the spine. */
+@utility paper {
+  background:
+    linear-gradient(to var(--spine, left), var(--outline-variant) 1px, transparent 0),
+    linear-gradient(to top, var(--outline-variant) 1px, transparent 0),
+    linear-gradient(
+      to var(--edge, right),
+      rgb(17 23 19 / 16%),
+      rgb(17 23 19 / 5%) 5%,
+      transparent 16%
+    ),
+    var(--surface);
+}
+
+/* Cover of the book, with the groove where it folds. */
+@utility cloth {
+  background:
+    linear-gradient(
+      to var(--edge, right),
+      rgb(17 23 19 / 34%),
+      rgb(17 23 19 / 5%) 2.5%,
+      rgb(255 255 255 / 7%) 3.5%,
+      rgb(17 23 19 / 28%) 5.5%,
+      transparent 8%
+    ),
+    var(--cover);
+}
+
+@utility book-shadow {
+  box-shadow: 0 2rem 3.5rem -1.25rem rgb(17 23 19 / 45%);
+}
+
+/* Text of the story, which follows the width of the page as in a book printed in several sizes. */
+@utility story-title {
+  font-size: clamp(var(--text-headline-lg), 9.9cqw, var(--text-display-xl));
+  line-height: 1.15;
+}
+
+@utility story-text {
+  font-size: clamp(var(--text-body-lg), 4.9cqw, var(--text-story));
+  line-height: 1.5;
 }
 
 /* Entering slows down gently; leaving is faster. */
