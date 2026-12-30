@@ -33,6 +33,7 @@ export function AddBookPage() {
       action={
         <Link
           to="/estante"
+          viewTransition
           className="touch-target shrink-0 text-label-md text-primary hover:underline"
         >
           Ver estante

@@ -58,7 +58,7 @@ export function ShelfPage() {
               {isSimulatingEmpty ? 'Ver livros em leitura' : 'Simular estante vazia'}
             </Button>
           )}
-          <ButtonLink to="/adicionar-livro" icon="add" className="lg:px-6">
+          <ButtonLink to="/adicionar-livro" viewTransition icon="add" className="lg:px-6">
             Adicionar livro
           </ButtonLink>
         </div>
@@ -89,7 +89,7 @@ function EmptyShelf() {
       icon="menu_book"
       title="Sua estante ainda está vazia"
       action={
-        <ButtonLink to="/adicionar-livro" icon="add" size="extraLarge">
+        <ButtonLink to="/adicionar-livro" viewTransition icon="add" size="extraLarge">
           Escolher meu primeiro livro
         </ButtonLink>
       }

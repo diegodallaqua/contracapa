@@ -30,6 +30,7 @@ export function AppLayout() {
               <NavLink
                 key={to}
                 to={to}
+                viewTransition
                 className={({ isActive }) =>
                   `flex min-h-11 items-center justify-center text-label-md ${
                     isActive ? 'border-b-2 border-primary text-primary' : 'text-on-surface-muted'
@@ -42,7 +43,7 @@ export function AppLayout() {
           </nav>
         }
       >
-        <Link to="/estante" className="flex min-h-11 items-center gap-2">
+        <Link to="/estante" viewTransition className="flex min-h-11 items-center gap-2">
           <Brand />
         </Link>
         <nav aria-label="Navegação principal" className="hidden items-center gap-2 md:flex">
@@ -50,6 +51,7 @@ export function AppLayout() {
             <NavLink
               key={to}
               to={to}
+              viewTransition
               className={({ isActive }) =>
                 `inline-flex min-h-11 items-center rounded px-4 text-label-lg ${
                   isActive
@@ -76,6 +78,7 @@ export function AppLayout() {
             <span className="min-w-0 truncate">Conectado como {user.name}</span>
             <Link
               to="/conta"
+              viewTransition
               className="inline-flex min-h-11 shrink-0 items-center text-primary hover:underline"
             >
               Minha conta

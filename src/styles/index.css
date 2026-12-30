@@ -240,6 +240,11 @@
     }
   }
 
+  /* From one screen to another only the content changes, because the header has its own name. */
+  ::view-transition-group(*) {
+    animation-duration: 180ms;
+  }
+
   /* The closed book at the end of the first page grows into the one of the story. */
   ::view-transition-group(front-cover) {
     animation-duration: 420ms;

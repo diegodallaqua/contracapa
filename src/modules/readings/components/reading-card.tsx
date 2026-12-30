@@ -34,6 +34,7 @@ export function ReadingCard({ reading, onUpdateProgress }: ReadingCardProps) {
       <footer className="flex items-center justify-between gap-2 border-t border-outline-variant pt-2">
         <Link
           to={`/estante/${id}`}
+          viewTransition
           aria-label={`Abrir discussões de ${book.title}`}
           className="inline-flex min-h-11 items-center text-label-lg text-primary hover:underline lg:text-label-md"
         >

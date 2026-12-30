@@ -40,6 +40,7 @@ export function ReadingPage() {
       <HeaderBar>
         <Link
           to="/estante"
+          viewTransition
           className="inline-flex min-h-11 items-center gap-1 text-label-lg text-primary hover:underline"
         >
           <Icon name="arrow_back" />
