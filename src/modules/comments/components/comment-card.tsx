@@ -13,7 +13,7 @@ export function CommentCard({ comment, onEdit, onDelete, onReport }: CommentCard
   const { authorName, isOwn, position, createdAt, text } = comment;
 
   return (
-    <article className="flex flex-col gap-2 rounded-md border border-outline-variant bg-surface p-6">
+    <article className="flex animate-enter flex-col gap-2 rounded-md border border-outline-variant bg-surface p-6">
       <header className="flex items-start justify-between gap-4">
         <div className="flex min-w-0 flex-wrap items-baseline gap-x-2 gap-y-1">
           <h3 className="font-display text-title-md wrap-anywhere">{authorName}</h3>
