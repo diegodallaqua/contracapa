@@ -135,6 +135,7 @@ function ReadingDetails({ reading, onChange }: ReadingDetailsProps) {
         currentPage={reading.currentPage}
         unlocked={unlocked}
         message={message}
+        onComment={() => openDialog({ type: 'comment' })}
         onEdit={(comment) => openDialog({ type: 'comment', comment })}
         onDelete={(comment) => openDialog({ type: 'delete', comment })}
         onReport={(comment) => openDialog({ type: 'report', comment })}

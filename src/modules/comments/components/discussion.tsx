@@ -1,5 +1,5 @@
 import { Fragment } from 'react';
-import { EmptyState, ErrorState, Loading, StatusMessage } from '@/shared/components/feedback';
+import { ErrorState, Loading, StatusMessage } from '@/shared/components/feedback';
 import type { Resource } from '@/shared/hooks/use-resource';
 import { pluralize } from '@/shared/lib/format';
 import type { Comment, Discussion as DiscussionData } from '../comments.api';
@@ -7,6 +7,7 @@ import { ArrivingComment } from './arriving-comment';
 import { CommentCard } from './comment-card';
 import { ReaderMark, UnlockedMark } from './discussion-marks';
 import { DiscussionSkeleton } from './discussion-skeleton';
+import { EmptyDiscussion } from './empty-discussion';
 import { LockedCard } from './locked-card';
 
 const MAX_LOCKED_CARDS = 5;
@@ -19,6 +20,7 @@ interface DiscussionProps {
   unlocked: ReadonlySet<number>;
   /** Result of the last action, such as a comment that has just been published. */
   message: string;
+  onComment: () => void;
   onEdit: (comment: Comment) => void;
   onDelete: (comment: Comment) => void;
   onReport: (comment: Comment) => void;
@@ -29,6 +31,7 @@ export function Discussion({
   currentPage,
   unlocked,
   message,
+  onComment,
   onEdit,
   onDelete,
   onReport,
@@ -46,7 +49,7 @@ export function Discussion({
     }
 
     const { comments, lockedCount } = data;
-    if (comments.length + lockedCount === 0) return <EmptyDiscussion />;
+    if (comments.length + lockedCount === 0) return <EmptyDiscussion onComment={onComment} />;
 
     const hiddenCards = lockedCount - MAX_LOCKED_CARDS;
     const justUnlocked = comments.filter(({ id }) => unlocked.has(id));
@@ -111,14 +114,5 @@ export function Discussion({
       </div>
       {renderComments()}
     </section>
-  );
-}
-
-function EmptyDiscussion() {
-  return (
-    <EmptyState icon="edit_note" title="Ninguém comentou este livro ainda">
-      Que tal registrar a primeira impressão? Seu comentário só aparece para quem já chegou à página
-      que você indicar.
-    </EmptyState>
   );
 }

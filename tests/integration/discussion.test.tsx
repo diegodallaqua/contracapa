@@ -84,9 +84,11 @@ describe('the discussion of a book', () => {
 
   it('invites to write when nobody has commented', async () => {
     club.comments = [];
-    renderApp(BOOK);
+    const { user } = renderApp(BOOK);
 
     expect(await screen.findByText('Ninguém comentou este livro ainda')).toBeVisible();
+    await user.click(await button('Escrever o primeiro comentário'));
+    expect(screen.getByRole('dialog', { name: 'Novo comentário' })).toBeVisible();
   });
 
   it('says that it is loading', async () => {
