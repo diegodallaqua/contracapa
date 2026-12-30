@@ -2,6 +2,7 @@ import '@testing-library/jest-dom/vitest';
 import { cleanup, configure } from '@testing-library/react';
 import { afterEach, beforeEach } from 'vitest';
 import { setScreen } from './screen-size';
+import { FakeIntersectionObserver } from './scroll';
 
 // The search waits for the reader to stop typing, which takes most of the default second.
 configure({ asyncUtilTimeout: 3_000 });
@@ -17,6 +18,7 @@ HTMLDialogElement.prototype.close = function () {
 Element.prototype.getAnimations = () => [];
 Element.prototype.scrollIntoView = () => undefined;
 window.scrollTo = () => undefined;
+window.IntersectionObserver = FakeIntersectionObserver as unknown as typeof IntersectionObserver;
 URL.createObjectURL = (file) => `blob:${(file as File).name}`;
 URL.revokeObjectURL = () => undefined;
 

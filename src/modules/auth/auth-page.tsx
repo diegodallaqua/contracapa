@@ -1,15 +1,18 @@
 import { useState } from 'react';
+import { useLocation } from 'react-router';
 import { Bookmark } from '@/shared/components/bookmark';
 import { Page } from '@/shared/components/page';
 import { PublicLayout } from '@/shared/components/public-layout';
 import { useAuth } from './auth-context';
-import { AuthForm, type AuthMode } from './components/auth-form';
+import { AuthForm } from './components/auth-form';
 import { AuthTabs } from './components/auth-tabs';
 import { DemoButton } from './components/demo-button';
+import type { EntryState } from './route-guards';
 
 export function AuthPage() {
   const { endReason } = useAuth();
-  const [mode, setMode] = useState<AuthMode>('login');
+  const { mode: initialMode = 'login' } = (useLocation().state ?? {}) as EntryState;
+  const [mode, setMode] = useState(initialMode);
 
   return (
     <PublicLayout>

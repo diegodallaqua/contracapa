@@ -4,15 +4,24 @@ import { Brand } from './brand';
 import { HeaderBar } from './header-bar';
 import { ThemeToggle } from './theme-toggle';
 
+interface PublicLayoutProps {
+  /** Shown in the header, before the button of the theme. */
+  actions?: ReactNode;
+  children: ReactNode;
+}
+
 /** Header and footer of the pages that open without an account. */
-export function PublicLayout({ children }: { children: ReactNode }) {
+export function PublicLayout({ actions, children }: PublicLayoutProps) {
   return (
     <div className="flex min-h-dvh flex-col">
       <HeaderBar>
         <Link to="/" className="flex min-h-11 items-center gap-2">
-          <Brand />
+          <Brand isCompactOnPhones={Boolean(actions)} />
         </Link>
-        <ThemeToggle isCompactOnPhones />
+        <div className="flex items-center gap-1 sm:gap-2">
+          {actions}
+          <ThemeToggle isCompactOnPhones />
+        </div>
       </HeaderBar>
 
       {children}
