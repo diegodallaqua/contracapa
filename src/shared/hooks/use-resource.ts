@@ -1,4 +1,4 @@
-import { useEffect, useEffectEvent, useState } from 'react';
+import { useEffect, useEffectEvent, useRef, useState } from 'react';
 import { messageOf } from '../api/http-client';
 
 interface Settled<Data> {
@@ -28,10 +28,12 @@ export function useResource<Data>(
   const [attempt, setAttempt] = useState(0);
   const [isReloading, setIsReloading] = useState(false);
   const loadLatest = useEffectEvent(load);
+  const pending = useRef<AbortController>(null);
 
   useEffect(() => {
     if (key === null) return;
     const controller = new AbortController();
+    pending.current = controller;
 
     const settle = (result: Settled<Data>) => {
       if (controller.signal.aborted) return;
@@ -58,7 +60,11 @@ export function useResource<Data>(
       setAttempt((current) => current + 1);
     },
     setData: (data) => {
-      if (key !== null) setSettled({ key, data });
+      if (key === null) return;
+      // What the screen has just learned is newer than an answer that is still on its way.
+      pending.current?.abort();
+      setSettled({ key, data });
+      setIsReloading(false);
     },
   };
 }

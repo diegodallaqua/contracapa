@@ -50,6 +50,16 @@ describe('useResource', () => {
     expect(result.current).toMatchObject({ data: 'data of first', isLoading: true });
   });
 
+  it('keeps what the screen has just learned when an older answer arrives', async () => {
+    const { load, answer } = createLoad();
+    const { result } = renderHook(() => useResource('a', load('a')));
+
+    act(() => result.current.setData('learned'));
+    await answer('a');
+
+    expect(result.current).toMatchObject({ data: 'learned', isLoading: false });
+  });
+
   it('loads nothing without a key', () => {
     const load = vi.fn(() => Promise.resolve('data'));
     const { result } = renderHook(() => useResource(null, load));

@@ -239,6 +239,6 @@ describe('managing users', () => {
     expect(screen.getByRole('alertdialog', { name: 'Excluir sua conta?' })).toBeVisible();
     await user.click(await button('Excluir usuário'));
 
-    expect(await button('Criar conta e abrir estante')).toBeVisible();
+    expect(await button('Entrar na estante')).toBeVisible();
   });
 });

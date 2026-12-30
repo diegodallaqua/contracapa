@@ -19,7 +19,7 @@ Um clube do livro à prova de spoiler: você informa em que página está<br />e
 </div>
 
 > [!TIP]
-> Para conhecer o site sem criar conta, clique em **Explorar estante de demonstração** na tela de entrada. A API usa um plano gratuito, por isso o primeiro acesso pode demorar cerca de um minuto.
+> Para conhecer o site sem criar conta, clique em **Explorar estante de demonstração** na página inicial. Mais abaixo, na mesma página, dá para arrastar um marcador e ver os comentários se abrirem. A API usa um plano gratuito, por isso o primeiro acesso pode demorar cerca de um minuto.
 
 **Este projeto não é open source.** O repositório é público somente para fins de portfólio. Veja [Direitos autorais](#direitos-autorais).
 
@@ -28,6 +28,8 @@ Um clube do livro à prova de spoiler: você informa em que página está<br />e
 Conversar sobre um livro enquanto se lê é ótimo, até alguém contar o que acontece no capítulo seguinte. E combinar o ritmo não resolve: cada pessoa lê no seu tempo, em edições com números de página diferentes.
 
 O Contracapa compara leitores e comentários pela **posição no livro**, em porcentagem. Conforme você avança, a conversa se abre.
+
+A ideia nasceu de um spoiler. Ela está contada na página [A história por trás do Contracapa](https://clubecontracapa.vercel.app/historia).
 
 ## O que dá para fazer
 
@@ -43,6 +45,13 @@ O Contracapa compara leitores e comentários pela **posição no livro**, em por
 As imagens acompanham o tema do seu GitHub.
 
 <div align="center">
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="docs/images/inicio-escuro.webp" />
+  <img src="docs/images/inicio-claro.webp" width="820" alt="Página inicial, com o título no centro de uma parede inclinada de capas ilustradas de clássicos." />
+</picture>
+
+<br /><br />
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="docs/images/estante-escuro.webp" />
@@ -68,8 +77,10 @@ As imagens acompanham o tema do seu GitHub.
 - **O spoiler nunca chega ao navegador.** A API decide o que cada leitor pode ver e envia apenas os comentários liberados e a quantidade dos bloqueados. Não há texto, autor ou página escondidos no HTML ou na resposta da rede.
 - **Cores com nomes de função.** Os componentes usam nomes como `surface` e `primary`, que mudam de valor no tema escuro. Nenhum componente precisa conhecer o tema.
 - **Tema sem piscar.** A preferência é aplicada por `public/apply-theme.js` antes da primeira pintura da página.
+- **A página inicial não espera a API.** As páginas públicas abrem enquanto o servidor ainda está acordando. Quem já entrou neste navegador vai direto para a estante, sem ver a página inicial piscar.
+- **Movimento com limite.** As capas param quando saem da tela, quando o visitante pede ou quando o sistema pede menos movimento. Abaixo delas, o fundo fica parado, e só os textos, livros e cartões entram e saem com a rolagem, em CSS puro. A história é um livro que se folheia com a rolagem. Em telas baixas, ou para quem prefere menos movimento, as mesmas páginas ficam uma abaixo da outra.
 - **Acessibilidade desde o início.** Navegação por teclado, rótulos visíveis, áreas de toque de 44 px e informação que não depende só de cor.
-- **Testes do ponto de vista do usuário.** Mais de 120 testes verificam o que a pessoa vê e faz, com a API simulada pelo MSW.
+- **Testes do ponto de vista do usuário.** Mais de 150 testes verificam o que a pessoa vê e faz, com a API simulada pelo MSW.
 
 ## Tecnologias
 
@@ -138,6 +149,8 @@ src/
 ├── main.tsx              inicia o site
 ├── app/                  rotas, cabeçalho e páginas de aviso
 ├── modules/              um diretório por domínio
+│   ├── landing/          página inicial e capas ilustradas
+│   ├── story/            história por trás do projeto
 │   ├── auth/             cadastro, login, demonstração e sessão
 │   ├── books/            busca e cadastro de livros
 │   ├── readings/         estante, página do livro e progresso
@@ -153,7 +166,7 @@ tests/
 
 Em cada módulo, `*.api.ts` reúne as chamadas à API e os tipos das respostas, `*.schemas.ts` valida os formulários, `*-page.tsx` são as telas e `components/`, as partes delas. Componentes não usam `fetch` diretamente.
 
-As telas seguem os esboços de `stitch_contra_capa_clube_do_livro/` e as regras de [`DESIGN.md`](DESIGN.md). A fonte Lato está fixada na versão 5.3.1 do pacote `@fontsource/lato`, a mesma dos esboços, porque as letras da versão 6 são um pouco mais largas e mudariam quebras de linha.
+As telas seguem os esboços de `stitch_contra_capa_clube_do_livro/` e as regras de [`DESIGN.md`](DESIGN.md). A página inicial e a da história foram criadas depois, com as mesmas regras. A fonte Lato está fixada na versão 5.3.1 do pacote `@fontsource/lato`, a mesma dos esboços, porque as letras da versão 6 são um pouco mais largas e mudariam quebras de linha.
 
 ## Direitos autorais
 
@@ -163,5 +176,7 @@ As telas seguem os esboços de `stitch_contra_capa_clube_do_livro/` e as regras 
 Copyright © 2026 Diego Dallaqua. Todos os direitos reservados.
 
 O código não pode ser usado, copiado, modificado, distribuído ou vendido, no todo ou em parte, sem autorização prévia e por escrito.
+
+O mesmo vale para as ilustrações. As obras retratadas nas capas estão em domínio público, mas os desenhos foram criados para o Contracapa.
 
 As únicas permissões são as previstas nos [Termos de Serviço do GitHub](https://docs.github.com/pt/site-policy/github-terms/github-terms-of-service) para repositórios públicos: ver o código e criar um fork dentro da plataforma. As bibliotecas, as fontes e os ícones de terceiros mantêm as próprias licenças.

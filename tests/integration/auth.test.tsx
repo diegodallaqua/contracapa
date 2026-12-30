@@ -3,11 +3,16 @@ import { http, HttpResponse } from 'msw';
 import { beforeEach, describe, expect, it } from 'vitest';
 import { club, PASSWORD, resetClub } from '../support/fake-api';
 import { renderApp } from '../support/render-app';
-import { setScreen } from '../support/screen-size';
 import { server } from '../support/server';
 
 const button = (name: string) => screen.findByRole('button', { name });
 const shelf = () => screen.findByRole('heading', { name: 'Minha estante' });
+
+async function openSignUp() {
+  const app = renderApp('/entrar');
+  await app.user.click(await screen.findByRole('tab', { name: 'Criar conta' }));
+  return app;
+}
 
 beforeEach(() => {
   club.user = null;
@@ -15,9 +20,9 @@ beforeEach(() => {
 
 describe('creating an account', () => {
   it('opens an empty shelf', async () => {
-    const { user } = renderApp();
+    const { user } = await openSignUp();
 
-    await user.type(await screen.findByLabelText('Nome'), 'Bia Lima');
+    await user.type(screen.getByLabelText('Nome'), 'Bia Lima');
     await user.type(screen.getByLabelText('E-mail'), 'bia@example.com');
     await user.type(screen.getByLabelText('Senha'), PASSWORD);
     await user.click(await button('Criar conta e abrir estante'));
@@ -28,7 +33,7 @@ describe('creating an account', () => {
   });
 
   it('points out one problem at a time, with the focus on the field', async () => {
-    const { user } = renderApp('/entrar');
+    const { user } = await openSignUp();
 
     await user.click(await button('Criar conta e abrir estante'));
     expect(screen.getByRole('alert')).toHaveTextContent('Informe seu nome');
@@ -53,8 +58,7 @@ describe('logging in', () => {
   it('goes back to the page that asked for a login', async () => {
     const { user, router } = renderApp('/adicionar-livro');
 
-    await user.click(await screen.findByRole('tab', { name: 'Entrar' }));
-    await user.type(screen.getByLabelText('E-mail'), 'ana@example.com');
+    await user.type(await screen.findByLabelText('E-mail'), 'ana@example.com');
     await user.type(screen.getByLabelText('Senha'), PASSWORD);
     await user.click(await button('Entrar na estante'));
 
@@ -63,10 +67,9 @@ describe('logging in', () => {
   });
 
   it('explains when the password is wrong and keeps what was typed', async () => {
-    const { user } = renderApp();
+    const { user } = renderApp('/entrar');
 
-    await user.click(await screen.findByRole('tab', { name: 'Entrar' }));
-    await user.type(screen.getByLabelText('E-mail'), 'ana@example.com');
+    await user.type(await screen.findByLabelText('E-mail'), 'ana@example.com');
     await user.type(screen.getByLabelText('Senha'), 'outra senha');
     await user.click(await button('Entrar na estante'));
 
@@ -75,9 +78,8 @@ describe('logging in', () => {
   });
 
   it('changes tabs with the arrow keys and shows the password when asked', async () => {
-    const { user } = renderApp();
+    const { user } = await openSignUp();
 
-    await user.click(await screen.findByRole('tab', { name: 'Criar conta' }));
     await user.keyboard('{ArrowRight}');
     expect(screen.getByRole('tab', { name: 'Entrar' })).toHaveFocus();
     expect(screen.getByRole('tabpanel', { name: 'Entrar' })).toBeVisible();
@@ -106,16 +108,6 @@ describe('the demonstration', () => {
 
     expect(await screen.findByRole('alert')).toHaveTextContent('Confira sua conexão');
   });
-
-  it('presents the club on the desktop', async () => {
-    setScreen('desktop');
-    renderApp();
-
-    expect(
-      await screen.findByRole('heading', { name: /Converse sobre o livro sem medo/ }),
-    ).toBeVisible();
-    expect(screen.getByRole('heading', { name: 'Acesse sua estante' })).toBeVisible();
-  });
 });
 
 describe('the session', () => {
@@ -126,7 +118,7 @@ describe('the session', () => {
 
     await user.click(await button('Sair da conta'));
 
-    expect(await button('Criar conta e abrir estante')).toBeVisible();
+    expect(await button('Entrar na estante')).toBeVisible();
     expect(screen.queryByRole('alert')).not.toBeInTheDocument();
   });
 
@@ -138,7 +130,7 @@ describe('the session', () => {
     expect(await screen.findByRole('alert')).toHaveTextContent('Você continua conectado.');
 
     await user.click(await button('Sair da conta'));
-    expect(await button('Criar conta e abrir estante')).toBeVisible();
+    expect(await button('Entrar na estante')).toBeVisible();
   });
 
   it('asks for a new login after expiring and continues from the same place', async () => {
@@ -159,7 +151,7 @@ describe('the session', () => {
 
   it('tries again when the server does not answer', async () => {
     server.use(http.get('/api/auth/session', () => HttpResponse.error(), { once: true }));
-    const { user } = renderApp();
+    const { user } = renderApp('/estante');
 
     await user.click(await button('Tentar novamente'));
 

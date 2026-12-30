@@ -21,10 +21,21 @@ const click = async (user: ReturnType<typeof renderApp>['user'], name: string) =
   user.click(await screen.findByRole('button', { name }));
 
 describe('accessibility', () => {
-  it('of the first screen', async () => {
+  it.each([
+    { name: 'first page', path: '/', heading: /Converse sobre o livro/ },
+    { name: 'story', path: '/historia', heading: 'A história por trás do Contracapa' },
+  ])('of the $name', async ({ path, heading }) => {
+    club.user = null;
+    renderApp(path);
+    await screen.findByRole('heading', { level: 1, name: heading });
+
+    expect(await findProblems()).toEqual([]);
+  });
+
+  it('of the login and its errors', async () => {
     club.user = null;
     const { user } = renderApp('/entrar');
-    await click(user, 'Criar conta e abrir estante');
+    await click(user, 'Entrar na estante');
 
     expect(await findProblems()).toEqual([]);
   });

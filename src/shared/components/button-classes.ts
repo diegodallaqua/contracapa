@@ -3,6 +3,8 @@ const VARIANTS = {
   secondary: 'border border-primary bg-surface text-primary hover:bg-primary-container',
   neutral: 'border border-outline bg-surface text-on-surface hover:bg-surface-container',
   danger: 'bg-error text-on-error hover:opacity-90',
+  /** For the green cloth, where the green of the other ones would disappear. */
+  onCover: 'border border-on-cover/60 text-on-cover hover:bg-on-cover/10',
 };
 
 const SIZES = {
