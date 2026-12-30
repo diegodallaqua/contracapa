@@ -3,6 +3,8 @@ import { EntryLinks } from '@/modules/auth/components/entry-links';
 import { Page } from '@/shared/components/page';
 import { PublicLayout } from '@/shared/components/public-layout';
 import { CoverWall } from './components/cover-wall';
+import { CommentedPagePreview, SearchPreview, ShelfPreview } from './components/previews';
+import { Feature } from './components/scene';
 
 export function LandingPage() {
   return (
@@ -23,6 +25,26 @@ export function LandingPage() {
             </div>
           </div>
         </section>
+
+        <Feature
+          title="Encontre o livro que está na sua cabeceira"
+          description="Procure pelo título ou pelo autor no catálogo do clube e na Open Library, uma biblioteca aberta na internet. Se o livro não aparecer, cadastre você, com a foto da capa."
+        >
+          <SearchPreview />
+        </Feature>
+        <Feature
+          isWide
+          title="Monte a estante com a edição que você tem"
+          description="Informe quantas páginas tem o seu exemplar e em qual você está. O Contracapa compara o ponto da história, não o número da página. Assim, quem lê a edição de bolso conversa com quem lê a de capa dura."
+        >
+          <ShelfPreview />
+        </Feature>
+        <Feature
+          title="Comente no ponto exato da leitura"
+          description="Uma frase mexeu com você? Escreva ali mesmo, com a página ao lado. Quem ainda não chegou fica sabendo que existe um comentário, sem ver o texto nem o nome de quem escreveu."
+        >
+          <CommentedPagePreview />
+        </Feature>
       </Page>
     </PublicLayout>
   );

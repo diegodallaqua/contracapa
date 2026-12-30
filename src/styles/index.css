@@ -1,6 +1,8 @@
 @import 'tailwindcss';
 
 /* The basic Latin files come last: that makes them the main ones and spares the other downloads. */
+@import '@fontsource/alegreya/latin-ext-400.css';
+@import '@fontsource/alegreya/latin-400.css';
 @import '@fontsource/alegreya/latin-ext-700.css';
 @import '@fontsource/alegreya/latin-700.css';
 @import '@fontsource/lato/latin-ext-400.css';
@@ -104,6 +106,10 @@
   --text-display-2xl--line-height: 4rem;
   --text-display-2xl--letter-spacing: -1px;
   --text-display-2xl--font-weight: 700;
+  --text-display-xl: 2.75rem;
+  --text-display-xl--line-height: 3.125rem;
+  --text-display-xl--letter-spacing: -0.75px;
+  --text-display-xl--font-weight: 700;
   --text-display-lg: 2.25rem;
   --text-display-lg--line-height: 2.75rem;
   --text-display-lg--letter-spacing: -0.5px;
@@ -120,6 +126,10 @@
   --text-title-md--line-height: 1.5rem;
   --text-title-md--letter-spacing: 0px;
   --text-title-md--font-weight: 700;
+  --text-story: 1.375rem;
+  --text-story--line-height: 2.0625rem;
+  --text-story--letter-spacing: 0px;
+  --text-story--font-weight: 400;
   --text-body-lg: 1.0625rem;
   --text-body-lg--line-height: 1.625rem;
   --text-body-lg--letter-spacing: 0px;
@@ -147,6 +157,24 @@
 
   --default-transition-duration: 120ms;
   --default-transition-timing-function: ease-out;
+}
+
+/* Browsers that tie an animation to the scroll, for who does not mind the movement. */
+@custom-variant moving {
+  @media (prefers-reduced-motion: no-preference) {
+    @supports (animation-timeline: view()) {
+      @slot;
+    }
+  }
+}
+
+/* Screens where a whole scene of the first page fits. */
+@custom-variant staged {
+  @media (min-width: 64rem) and (min-height: 36rem) and (prefers-reduced-motion: no-preference) {
+    @supports (animation-timeline: view()) {
+      @slot;
+    }
+  }
 }
 
 @layer base {
@@ -213,6 +241,108 @@
       inset-inline: -34%;
     }
   }
+}
+
+/*
+ * Part of the first page. Where it fits, it rests on the screen while the page scrolls, and the next
+ * one starts in the same place while its pieces are still leaving. That way the background stays
+ * still, and only the pieces move. Each moment is how far the page scrolled since the scene stopped.
+ */
+@utility scene {
+  --stage: calc(100svh - 3.75rem);
+
+  overflow-x: clip;
+
+  @variant staged {
+    --arrival: 0svh;
+    --departure: 84svh;
+
+    /* All pieces are gone 55svh after the first one leaves, and the next scene starts after 28svh. */
+    height: calc(var(--stage) + var(--departure) + 55svh);
+    margin-bottom: calc(28svh - 55svh - var(--stage));
+    view-timeline: --scene;
+    view-timeline-inset: 3.75rem 0;
+
+    /* The first one arrives behind the wall of covers. */
+    :not(.scene) + & {
+      --arrival: -80svh;
+      --departure: 15svh;
+    }
+  }
+
+  /* The last one stays, with the footer under it. */
+  &:last-child {
+    --stage: calc(100svh - 7.75rem);
+
+    @variant staged {
+      height: calc(var(--stage) + 65svh);
+      margin-bottom: 0;
+    }
+  }
+}
+
+@utility stage {
+  @variant lg {
+    min-height: var(--stage);
+  }
+
+  @variant staged {
+    position: sticky;
+    top: 3.75rem;
+    height: var(--stage);
+    pointer-events: none;
+  }
+}
+
+/* What arrives from below and leaves through the top on its own, in the order of `--order`. */
+@utility piece {
+  @variant moving {
+    /* The scroll takes the place of the time, but without a duration the build would write 0s. */
+    animation:
+      arrive 1s cubic-bezier(0.2, 0.4, 0.6, 1) both,
+      leave 1s cubic-bezier(0.4, 0, 0.8, 0.6) forwards;
+    animation-timeline: view(3.75rem 0);
+    animation-range:
+      cover 0% cover 25%,
+      cover 85% cover 100%;
+  }
+
+  @variant staged {
+    --travel: 60svh;
+    --in: calc(var(--arrival) + var(--order, 0) * 4svh);
+    --out: calc(var(--departure) + var(--order, 0) * 2svh);
+
+    pointer-events: auto;
+    animation-timeline: --scene;
+    animation-range:
+      contain var(--in) contain calc(var(--in) + 45svh),
+      contain var(--out) contain calc(var(--out) + 40svh);
+  }
+}
+
+@keyframes arrive {
+  from {
+    opacity: 0;
+    translate: 0 var(--travel, 4rem);
+  }
+  50% {
+    opacity: 1;
+  }
+}
+
+@keyframes leave {
+  50% {
+    opacity: 1;
+  }
+  to {
+    opacity: 0;
+    translate: 0 calc(-1 * var(--travel, 4rem));
+  }
+}
+
+/* Ribbon with the ends cut, as the ones that come out of a bound book. */
+@utility ribbon {
+  clip-path: polygon(0 0, 100% 0, 100% 100%, 50% calc(100% - 0.6rem), 0 100%);
 }
 
 /* Entering slows down gently; leaving is faster. */
