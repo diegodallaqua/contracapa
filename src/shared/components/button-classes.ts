@@ -3,6 +3,8 @@ const VARIANTS = {
   secondary: 'border border-primary bg-surface text-primary hover:bg-primary-container',
   neutral: 'border border-outline bg-surface text-on-surface hover:bg-surface-container',
   danger: 'bg-error text-on-error hover:opacity-90',
+  /** For what only asks for the confirmation, which is where the full red belongs. */
+  outlinedDanger: 'border border-error bg-surface text-error hover:bg-error/10',
   /** For the green cloth, where the green of the other ones would disappear. */
   onCover: 'border border-on-cover/60 text-on-cover hover:bg-on-cover/10',
 };
