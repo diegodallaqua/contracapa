@@ -18,6 +18,11 @@ export function ShelfPage() {
   const [saved, setSaved] = useState<Reading | null>(null);
   const isEmpty = readings?.length === 0 || isSimulatingEmpty;
 
+  function openDialog(reading: Reading) {
+    setSaved(null);
+    setUpdating(reading);
+  }
+
   function handleSaved(reading: Reading) {
     setData(readings?.map((other) => (other.id === reading.id ? reading : other)) ?? []);
     setSaved(reading);
@@ -34,7 +39,8 @@ export function ShelfPage() {
           <ReadingCard
             key={reading.id}
             reading={reading}
-            onUpdateProgress={() => setUpdating(reading)}
+            wasSaved={reading.id === saved?.id}
+            onUpdateProgress={() => openDialog(reading)}
           />
         ))}
       </section>

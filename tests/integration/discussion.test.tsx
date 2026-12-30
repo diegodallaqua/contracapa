@@ -35,6 +35,7 @@ describe('the discussion of a book', () => {
     expect(await screen.findByText('Segredo da página seguinte.')).toBeVisible();
     expect(screen.queryByText(LOCKED)).not.toBeInTheDocument();
     expect(screen.getByText('Meu progresso: pág. 101 de 200')).toBeVisible();
+    expect(screen.getByText('Progresso salvo na página 101.')).toBeInTheDocument();
   });
 
   it('summarizes a long list of locked comments', async () => {

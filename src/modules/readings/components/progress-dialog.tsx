@@ -12,6 +12,7 @@ interface ProgressDialogProps {
   reading: Reading;
   description: string;
   hint: string;
+  /** Called after the window has left the screen, so that the reader sees what changes. */
   onSaved: (reading: Reading) => void;
   onClose: () => void;
 }
@@ -32,12 +33,14 @@ export function ProgressDialog({
       initialFocus={isTouchScreen ? 'input[type=range]' : undefined}
       onClose={onClose}
     >
-      {(close) => (
+      {(close, hasLeft) => (
         <Form
           schema={progressSchema(reading.numberOfPages)}
           onSubmit={async ({ currentPage }) => {
-            onSaved(await updateProgress(reading.id, currentPage));
+            const saved = await updateProgress(reading.id, currentPage);
             close();
+            await hasLeft();
+            onSaved(saved);
           }}
         >
           <PageField reading={reading} hint={hint} />

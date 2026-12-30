@@ -11,7 +11,8 @@ interface ModalProps {
   initialFocus?: string;
   /** Called after the window has left the screen. */
   onClose: () => void;
-  children: (close: () => void) => ReactNode;
+  /** After closing it, whoever changes the page behind the window can wait for it to leave. */
+  children: (close: () => void, hasLeft: () => Promise<void>) => ReactNode;
 }
 
 /** Opens a native dialog, which keeps the focus inside it and closes with Esc. */
@@ -26,13 +27,21 @@ function useDialog(onClose: () => void, initialFocus = 'input, select, textarea'
     dialog.querySelector<HTMLElement>(initialFocus)?.focus();
   }, [initialFocus]);
 
-  async function handleClose() {
+  async function hasLeft() {
     const animations = ref.current?.getAnimations() ?? [];
     await Promise.allSettled(animations.map(({ finished }) => finished));
+  }
+
+  async function handleClose() {
+    await hasLeft();
     onClose();
   }
 
-  return { dialogProps: { ref, onClose: handleClose }, close: () => ref.current?.close() };
+  return {
+    dialogProps: { ref, onClose: handleClose },
+    close: () => ref.current?.close(),
+    hasLeft,
+  };
 }
 
 const DIALOG =
@@ -46,7 +55,7 @@ export function Modal({
   onClose,
   children,
 }: ModalProps) {
-  const { dialogProps, close } = useDialog(onClose, initialFocus);
+  const { dialogProps, close, hasLeft } = useDialog(onClose, initialFocus);
   const titleId = useId();
 
   return (
@@ -71,7 +80,7 @@ export function Modal({
           <Icon name="close" className="size-5.5" />
         </button>
       </header>
-      {children(close)}
+      {children(close, hasLeft)}
     </dialog>
   );
 }

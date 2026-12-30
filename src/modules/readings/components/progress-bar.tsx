@@ -35,7 +35,7 @@ export function ProgressBar({
       >
         <div
           style={{ transform: `translateX(${percent - 100}%)` }}
-          className="h-full rounded-full bg-accent transition-transform duration-220"
+          className="h-full rounded-full bg-accent transition-transform duration-500 ease-[cubic-bezier(0.2,0,0,1)]"
         />
       </div>
     </div>

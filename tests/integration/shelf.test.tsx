@@ -91,8 +91,12 @@ describe('updating the progress', () => {
     expect(await screen.findByText('Pág. 150 de 200')).toBeVisible();
     expect(screen.getByRole('progressbar')).toHaveAttribute('aria-valuenow', '75');
     expect(screen.getByRole('status')).toHaveTextContent('progresso salvo na página 150');
+    expect(screen.getByText('Progresso salvo')).toBeVisible();
     expect(screen.queryByRole('dialog')).not.toBeInTheDocument();
     expect(club.readings[0]?.currentPage).toBe(150);
+
+    await user.click(await updateButton());
+    expect(screen.queryByText('Progresso salvo')).not.toBeInTheDocument();
   });
 
   it('can be done by dragging the bookmark', async () => {
@@ -130,6 +134,26 @@ describe('updating the progress', () => {
     await user.click(await updateButton());
 
     expect(pageField()).toHaveFocus();
+  });
+
+  it('shows what was saved even if the window is closed before the answer', async () => {
+    let answer!: () => void;
+    const waiting = new Promise<void>((resolve) => (answer = resolve));
+    server.use(
+      http.patch('/api/readings/:id', async () => {
+        await waiting;
+        return HttpResponse.json({ ...club.readings[0], currentPage: 180 });
+      }),
+    );
+    const { user } = renderApp('/estante');
+
+    await user.click(await updateButton());
+    await user.click(screen.getByRole('button', { name: 'Salvar página' }));
+    await user.click(screen.getByRole('button', { name: 'Cancelar' }));
+    expect(screen.queryByRole('dialog')).not.toBeInTheDocument();
+    answer();
+
+    expect(await screen.findByText('Pág. 180 de 200')).toBeVisible();
   });
 
   it.each(['', '0', '201', '10.5'])('refuses "%s" as a page', async (page) => {

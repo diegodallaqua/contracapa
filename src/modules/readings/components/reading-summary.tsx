@@ -3,15 +3,22 @@ import { Bookmark } from '@/shared/components/bookmark';
 import { Button } from '@/shared/components/button';
 import type { Reading } from '../readings.api';
 import { ProgressBar } from './progress-bar';
+import { UpdateProgressButton } from './update-progress-button';
 
 interface ReadingSummaryProps {
   reading: Reading;
+  wasSaved: boolean;
   onUpdateProgress: () => void;
   onComment: () => void;
 }
 
 /** Stacked on phones, side by side on tablets and in a fixed column on the desktop. */
-export function ReadingSummary({ reading, onUpdateProgress, onComment }: ReadingSummaryProps) {
+export function ReadingSummary({
+  reading,
+  wasSaved,
+  onUpdateProgress,
+  onComment,
+}: ReadingSummaryProps) {
   const { book, currentPage, numberOfPages } = reading;
 
   return (
@@ -42,13 +49,19 @@ export function ReadingSummary({ reading, onUpdateProgress, onComment }: Reading
         />
       </div>
       <div className="mt-6 flex flex-wrap gap-2 border-t border-outline-variant pt-4 lg:flex-col lg:border-t-0 lg:pt-0">
-        <Button size="large" icon="bookmark" onClick={onUpdateProgress}>
-          Atualizar progresso
-        </Button>
+        <UpdateProgressButton
+          size="large"
+          icon="bookmark"
+          wasSaved={wasSaved}
+          onClick={onUpdateProgress}
+        />
         <Button size="large" variant="secondary" icon="edit_note" onClick={onComment}>
           Novo comentário
         </Button>
       </div>
+      <p role="status" className="sr-only">
+        {wasSaved && `Progresso salvo na página ${currentPage}.`}
+      </p>
     </section>
   );
 }

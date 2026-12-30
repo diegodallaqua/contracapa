@@ -1,16 +1,17 @@
 import { Link } from 'react-router';
 import { BookCover } from '@/modules/books/components/book-cover';
-import { Button } from '@/shared/components/button';
 import type { Reading } from '../readings.api';
 import { ProgressBar } from './progress-bar';
+import { UpdateProgressButton } from './update-progress-button';
 
 interface ReadingCardProps {
   reading: Reading;
+  wasSaved: boolean;
   onUpdateProgress: () => void;
 }
 
 /** A book standing on the shelf. All of it opens the discussions, except for the button. */
-export function ReadingCard({ reading, onUpdateProgress }: ReadingCardProps) {
+export function ReadingCard({ reading, wasSaved, onUpdateProgress }: ReadingCardProps) {
   const { id, book, currentPage, numberOfPages } = reading;
 
   return (
@@ -38,15 +39,13 @@ export function ReadingCard({ reading, onUpdateProgress }: ReadingCardProps) {
         numberOfPages={numberOfPages}
         className="mt-1 mb-3"
       />
-      <Button
+      <UpdateProgressButton
         variant="secondary"
         size="small"
+        wasSaved={wasSaved}
         onClick={onUpdateProgress}
         aria-label={`Atualizar progresso em ${book.title}`}
-        className="relative"
-      >
-        Atualizar progresso
-      </Button>
+      />
     </article>
   );
 }

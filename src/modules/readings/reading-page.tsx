@@ -105,10 +105,12 @@ function ReadingDetails({ reading, onChange }: ReadingDetailsProps) {
   useDiscussionUpdates(reading.id, discussion.refresh);
   const [dialog, setDialog] = useState<OpenDialog | null>(null);
   const [message, setMessage] = useState('');
+  const [wasSaved, setWasSaved] = useState(false);
   const closeDialog = () => setDialog(null);
 
   function openDialog(nextDialog: OpenDialog) {
     setMessage('');
+    setWasSaved(false);
     setDialog(nextDialog);
   }
 
@@ -122,6 +124,7 @@ function ReadingDetails({ reading, onChange }: ReadingDetailsProps) {
     <>
       <ReadingSummary
         reading={reading}
+        wasSaved={wasSaved}
         onUpdateProgress={() => openDialog({ type: 'progress' })}
         onComment={() => openDialog({ type: 'comment' })}
       />
@@ -140,6 +143,7 @@ function ReadingDetails({ reading, onChange }: ReadingDetailsProps) {
           hint="Ao avançar, comentários até a nova página são liberados automaticamente."
           onSaved={(saved) => {
             onChange(saved);
+            setWasSaved(true);
             refreshDiscussion();
           }}
           onClose={closeDialog}
