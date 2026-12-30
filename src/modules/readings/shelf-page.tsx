@@ -77,7 +77,7 @@ export function ShelfPage() {
         <ProgressDialog
           reading={updating}
           description={`${updating.book.title} · ${pluralize(updating.numberOfPages, 'página', 'páginas')}`}
-          hint={`Digite um número entre 1 e ${updating.numberOfPages}.`}
+          hint={`Arraste o marcador ou digite um número entre 1 e ${updating.numberOfPages}.`}
           onSaved={handleSaved}
           onClose={() => setUpdating(null)}
         />

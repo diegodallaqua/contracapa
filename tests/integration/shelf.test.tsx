@@ -1,13 +1,15 @@
-import { screen, within } from '@testing-library/react';
+import { fireEvent, screen, within } from '@testing-library/react';
 import { delay, http, HttpResponse } from 'msw';
 import { describe, expect, it } from 'vitest';
 import { apiError, club } from '../support/fake-api';
 import { renderApp } from '../support/render-app';
+import { setScreen } from '../support/screen-size';
 import { server } from '../support/server';
 
 const updateButton = () =>
   screen.findByRole('button', { name: 'Atualizar progresso em Dom Casmurro' });
 const pageField = () => screen.getByLabelText('Página atual');
+const bookmark = () => screen.getByRole('slider', { name: 'Marcador de página' });
 
 describe('the shelf', () => {
   it('shows each book with the progress of the reader', async () => {
@@ -82,7 +84,6 @@ describe('updating the progress', () => {
 
     await user.click(await updateButton());
     expect(screen.getByRole('dialog', { name: 'Atualizar progresso' })).toBeVisible();
-    expect(pageField()).toHaveFocus();
     await user.clear(pageField());
     await user.type(pageField(), '150');
     await user.click(screen.getByRole('button', { name: 'Salvar página' }));
@@ -92,6 +93,43 @@ describe('updating the progress', () => {
     expect(screen.getByRole('status')).toHaveTextContent('progresso salvo na página 150');
     expect(screen.queryByRole('dialog')).not.toBeInTheDocument();
     expect(club.readings[0]?.currentPage).toBe(150);
+  });
+
+  it('can be done by dragging the bookmark', async () => {
+    const { user } = renderApp('/estante');
+
+    await user.click(await updateButton());
+    fireEvent.change(bookmark(), { target: { value: '120' } });
+    expect(pageField()).toHaveValue(120);
+    expect(bookmark()).toHaveAttribute('aria-valuetext', 'Página 120 de 200');
+    await user.click(screen.getByRole('button', { name: 'Salvar página' }));
+
+    expect(await screen.findByText('Pág. 120 de 200')).toBeVisible();
+  });
+
+  it('keeps the bookmark in the book, whatever is typed', async () => {
+    const { user } = renderApp('/estante');
+    await user.click(await updateButton());
+
+    await user.clear(pageField());
+    expect(bookmark()).toHaveValue('1');
+    await user.type(pageField(), '999');
+    expect(bookmark()).toHaveValue('200');
+  });
+
+  it('starts at the bookmark on phones, where a field would bring the keyboard', async () => {
+    const { user } = renderApp('/estante');
+    await user.click(await updateButton());
+
+    expect(bookmark()).toHaveFocus();
+  });
+
+  it('starts at the field on the desktop, where typing is faster', async () => {
+    setScreen('desktop');
+    const { user } = renderApp('/estante');
+    await user.click(await updateButton());
+
+    expect(pageField()).toHaveFocus();
   });
 
   it.each(['', '0', '201', '10.5'])('refuses "%s" as a page', async (page) => {

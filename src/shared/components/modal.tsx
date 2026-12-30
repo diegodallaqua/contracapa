@@ -7,13 +7,15 @@ interface ModalProps {
   title: string;
   description?: ReactNode;
   size?: 'md' | 'lg';
+  /** Selector of what receives the focus at first, when it is not the first field. */
+  initialFocus?: string;
   /** Called after the window has left the screen. */
   onClose: () => void;
   children: (close: () => void) => ReactNode;
 }
 
 /** Opens a native dialog, which keeps the focus inside it and closes with Esc. */
-function useDialog(onClose: () => void) {
+function useDialog(onClose: () => void, initialFocus = 'input, select, textarea') {
   const ref = useRef<HTMLDialogElement>(null);
 
   useEffect(() => {
@@ -21,8 +23,8 @@ function useDialog(onClose: () => void) {
     if (!dialog || dialog.open) return;
 
     dialog.showModal();
-    dialog.querySelector<HTMLElement>('input, select, textarea')?.focus();
-  }, []);
+    dialog.querySelector<HTMLElement>(initialFocus)?.focus();
+  }, [initialFocus]);
 
   async function handleClose() {
     const animations = ref.current?.getAnimations() ?? [];
@@ -36,8 +38,15 @@ function useDialog(onClose: () => void) {
 const DIALOG =
   'modal m-auto w-[calc(100%-2rem)] rounded-lg border border-outline-variant bg-surface p-6 text-on-surface';
 
-export function Modal({ title, description, size = 'md', onClose, children }: ModalProps) {
-  const { dialogProps, close } = useDialog(onClose);
+export function Modal({
+  title,
+  description,
+  size = 'md',
+  initialFocus,
+  onClose,
+  children,
+}: ModalProps) {
+  const { dialogProps, close } = useDialog(onClose, initialFocus);
   const titleId = useId();
 
   return (

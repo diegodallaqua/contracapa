@@ -19,6 +19,21 @@ describe('Modal', () => {
 
     await waitFor(() => expect(onClose).toHaveBeenCalledOnce());
   });
+
+  it('can start at something other than the first field', () => {
+    render(
+      <Modal title="Atualizar progresso" initialFocus="input[type=range]" onClose={vi.fn()}>
+        {() => (
+          <>
+            <input aria-label="Página" />
+            <input type="range" aria-label="Marcador" />
+          </>
+        )}
+      </Modal>,
+    );
+
+    expect(screen.getByLabelText('Marcador')).toHaveFocus();
+  });
 });
 
 describe('ConfirmDialog', () => {

@@ -31,7 +31,7 @@ export function FieldLayout({
 
 type TextFieldProps = FieldProps & Omit<ComponentProps<'input'>, keyof FieldProps | 'id'>;
 
-/** Numbers use the monospaced font reserved for pages. */
+/** Numbers use the monospaced font reserved for pages. The children stay between it and the hint. */
 export function TextField({
   label,
   name,
@@ -39,6 +39,7 @@ export function TextField({
   required,
   type = 'text',
   className = '',
+  children,
   ...props
 }: TextFieldProps) {
   const control = useControl({ name, hint, required });
@@ -53,6 +54,7 @@ export function TextField({
         {...props}
         {...control}
       />
+      {children}
     </FieldLayout>
   );
 }
