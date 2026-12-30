@@ -130,6 +130,7 @@ function ReadingDetails({ reading, onChange }: ReadingDetailsProps) {
       />
       <Discussion
         discussion={discussion}
+        currentPage={reading.currentPage}
         message={message}
         onEdit={(comment) => openDialog({ type: 'comment', comment })}
         onDelete={(comment) => openDialog({ type: 'delete', comment })}

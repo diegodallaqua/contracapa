@@ -12,6 +12,9 @@ const BOOK = '/estante/10';
 const discussion = () => screen.findByRole('region', { name: 'Comentários do clube' });
 const button = (name: string) => screen.findByRole('button', { name });
 
+const isBefore = (first: Element, second: Element) =>
+  Boolean(first.compareDocumentPosition(second) & Node.DOCUMENT_POSITION_FOLLOWING);
+
 describe('the discussion of a book', () => {
   it('shows only the comments up to the page of the reader', async () => {
     renderApp(BOOK);
@@ -36,6 +39,17 @@ describe('the discussion of a book', () => {
     expect(screen.queryByText(LOCKED)).not.toBeInTheDocument();
     expect(screen.getByText('Meu progresso: pág. 101 de 200')).toBeVisible();
     expect(screen.getByText('Progresso salvo na página 101.')).toBeInTheDocument();
+  });
+
+  it('separates what the reader has read from what is ahead', async () => {
+    club.comments.push(comment(150, 'Escrevi antes da hora.', { isOwn: true }));
+    renderApp(BOOK);
+
+    const mark = await screen.findByText('Você está na pág. 100');
+
+    expect(isBefore(screen.getByText('Exatamente na página em que estou.'), mark)).toBe(true);
+    expect(isBefore(mark, screen.getByText('Escrevi antes da hora.'))).toBe(true);
+    expect(isBefore(mark, screen.getByText(LOCKED))).toBe(true);
   });
 
   it('summarizes a long list of locked comments', async () => {
