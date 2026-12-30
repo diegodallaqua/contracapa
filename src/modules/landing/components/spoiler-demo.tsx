@@ -1,6 +1,7 @@
 import { useId, useState, type CSSProperties } from 'react';
 import { BookCover } from '@/modules/books/components/book-cover';
 import { LockedCard } from '@/modules/comments/components/locked-card';
+import { BookmarkSlider } from '@/shared/components/bookmark-slider';
 import { pluralize, toPercent } from '@/shared/lib/format';
 import { coverOf } from '../wall-covers';
 import { Scene } from './scene';
@@ -72,23 +73,12 @@ export function SpoilerDemo() {
               {`Pág. ${currentPage} de ${NUMBER_OF_PAGES} · ${toPercent(progressOf(currentPage))}%`}
             </span>
           </div>
-          <div className="relative flex items-center">
-            <div className="absolute inset-x-0 h-2 overflow-hidden rounded-full bg-outline-variant">
-              <div
-                style={{ width: `${progressOf(currentPage) * 100}%` }}
-                className="h-full bg-accent"
-              />
-            </div>
-            <input
-              id={id}
-              type="range"
-              min={1}
-              max={NUMBER_OF_PAGES}
-              value={currentPage}
-              onChange={(event) => setCurrentPage(Number(event.target.value))}
-              className="relative bookmark-slider w-full"
-            />
-          </div>
+          <BookmarkSlider
+            id={id}
+            page={currentPage}
+            numberOfPages={NUMBER_OF_PAGES}
+            onChange={setCurrentPage}
+          />
           <p role="status" className="text-label-md text-on-surface-muted tabular-nums">
             {pluralize(readCount, 'liberado', 'liberados')} ·{' '}
             {pluralize(COMMENTS.length - readCount, 'bloqueado', 'bloqueados')}

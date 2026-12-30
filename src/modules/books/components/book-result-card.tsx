@@ -25,7 +25,13 @@ export function BookResultCard({ book, onAdd }: BookResultCardProps) {
           </p>
         </div>
       </div>
-      <Button size="small" onClick={onAdd} aria-label={`Adicionar ${title}`} className="shrink-0">
+      <Button
+        variant="secondary"
+        size="small"
+        onClick={onAdd}
+        aria-label={`Adicionar ${title}`}
+        className="shrink-0"
+      >
         Adicionar
       </Button>
     </article>

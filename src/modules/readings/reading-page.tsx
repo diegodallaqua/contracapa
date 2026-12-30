@@ -8,8 +8,10 @@ import {
 } from '@/modules/comments/comments.api';
 import { CommentDialog } from '@/modules/comments/components/comment-dialog';
 import { Discussion } from '@/modules/comments/components/discussion';
+import { DiscussionSkeleton } from '@/modules/comments/components/discussion-skeleton';
 import { useDiscussionUpdates } from '@/modules/comments/use-discussion-updates';
-import { ErrorState, Loading } from '@/shared/components/feedback';
+import { useUnlockedComments } from '@/modules/comments/use-unlocked-comments';
+import { ErrorState, Loading, Placeholder } from '@/shared/components/feedback';
 import { HeaderBar } from '@/shared/components/header-bar';
 import { Icon } from '@/shared/components/icon';
 import { ConfirmDialog } from '@/shared/components/modal';
@@ -40,6 +42,7 @@ export function ReadingPage() {
       <HeaderBar>
         <Link
           to="/estante"
+          viewTransition
           className="inline-flex min-h-11 items-center gap-1 text-label-lg text-primary hover:underline"
         >
           <Icon name="arrow_back" />
@@ -61,12 +64,33 @@ export function ReadingPage() {
         )}
         {!reading && !error && (
           <div className="lg:col-span-12">
-            <Loading label="Abrindo o livro…" />
+            <ReadingLoading />
           </div>
         )}
         {reading && <ReadingDetails reading={reading} onChange={setData} />}
       </Page>
     </div>
+  );
+}
+
+function ReadingLoading() {
+  return (
+    <Loading label="Abrindo o livro…">
+      <div className="flex flex-col gap-8 lg:grid lg:grid-cols-12 lg:items-start">
+        <div className="flex flex-col gap-4 rounded-lg border border-outline-variant bg-surface p-6 lg:col-span-4">
+          <Placeholder className="h-36 w-24 lg:h-48 lg:w-32" />
+          <Placeholder className="h-9 w-3/4" />
+          <Placeholder className="h-5 w-1/2" />
+          <Placeholder className="h-2.5" />
+          <Placeholder className="h-11" />
+          <Placeholder className="h-11" />
+        </div>
+        <div className="lg:col-span-8">
+          <Placeholder className="mb-4 h-9 w-1/2" />
+          <DiscussionSkeleton />
+        </div>
+      </div>
+    </Loading>
   );
 }
 
@@ -80,17 +104,20 @@ function ReadingDetails({ reading, onChange }: ReadingDetailsProps) {
     getDiscussion(reading.id, signal),
   );
   useDiscussionUpdates(reading.id, discussion.refresh);
+  const { unlocked, unlockComments } = useUnlockedComments(discussion);
   const [dialog, setDialog] = useState<OpenDialog | null>(null);
   const [message, setMessage] = useState('');
+  const [wasSaved, setWasSaved] = useState(false);
   const closeDialog = () => setDialog(null);
 
   function openDialog(nextDialog: OpenDialog) {
     setMessage('');
+    setWasSaved(false);
     setDialog(nextDialog);
   }
 
   /** The server decides again what this reader can see. */
-  function refreshDiscussion(nextMessage = '') {
+  function refreshDiscussion(nextMessage: string) {
     setMessage(nextMessage);
     discussion.reload();
   }
@@ -99,12 +126,16 @@ function ReadingDetails({ reading, onChange }: ReadingDetailsProps) {
     <>
       <ReadingSummary
         reading={reading}
+        wasSaved={wasSaved}
         onUpdateProgress={() => openDialog({ type: 'progress' })}
         onComment={() => openDialog({ type: 'comment' })}
       />
       <Discussion
         discussion={discussion}
+        currentPage={reading.currentPage}
+        unlocked={unlocked}
         message={message}
+        onComment={() => openDialog({ type: 'comment' })}
         onEdit={(comment) => openDialog({ type: 'comment', comment })}
         onDelete={(comment) => openDialog({ type: 'delete', comment })}
         onReport={(comment) => openDialog({ type: 'report', comment })}
@@ -117,7 +148,8 @@ function ReadingDetails({ reading, onChange }: ReadingDetailsProps) {
           hint="Ao avançar, comentários até a nova página são liberados automaticamente."
           onSaved={(saved) => {
             onChange(saved);
-            refreshDiscussion();
+            setWasSaved(true);
+            unlockComments();
           }}
           onClose={closeDialog}
         />

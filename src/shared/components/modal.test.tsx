@@ -19,6 +19,53 @@ describe('Modal', () => {
 
     await waitFor(() => expect(onClose).toHaveBeenCalledOnce());
   });
+
+  it('can start at something other than the first field', () => {
+    render(
+      <Modal title="Atualizar progresso" initialFocus="input[type=range]" onClose={vi.fn()}>
+        {() => (
+          <>
+            <input aria-label="Página" />
+            <input type="range" aria-label="Marcador" />
+          </>
+        )}
+      </Modal>,
+    );
+
+    expect(screen.getByLabelText('Marcador')).toHaveFocus();
+  });
+
+  it('tells when it has left the screen', async () => {
+    let finish!: () => void;
+    const finished = new Promise<void>((resolve) => (finish = resolve));
+    const animations = vi
+      .spyOn(HTMLDialogElement.prototype, 'getAnimations')
+      .mockReturnValue([{ finished } as unknown as Animation]);
+    const onLeft = vi.fn();
+    render(
+      <Modal title="Atualizar progresso" onClose={vi.fn()}>
+        {(close, hasLeft) => (
+          <button
+            type="button"
+            onClick={() => {
+              close();
+              void hasLeft().then(onLeft);
+            }}
+          >
+            Salvar
+          </button>
+        )}
+      </Modal>,
+    );
+
+    await userEvent.click(screen.getByRole('button', { name: 'Salvar' }));
+    expect(screen.queryByRole('dialog')).not.toBeInTheDocument();
+    expect(onLeft).not.toHaveBeenCalled();
+
+    finish();
+    await waitFor(() => expect(onLeft).toHaveBeenCalledOnce());
+    animations.mockRestore();
+  });
 });
 
 describe('ConfirmDialog', () => {

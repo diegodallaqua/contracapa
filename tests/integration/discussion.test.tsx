@@ -12,6 +12,16 @@ const BOOK = '/estante/10';
 const discussion = () => screen.findByRole('region', { name: 'Comentários do clube' });
 const button = (name: string) => screen.findByRole('button', { name });
 
+const isBefore = (first: Element, second: Element) =>
+  Boolean(first.compareDocumentPosition(second) & Node.DOCUMENT_POSITION_FOLLOWING);
+
+async function advanceTo(user: ReturnType<typeof renderApp>['user'], page: number) {
+  await user.click(await button('Atualizar progresso'));
+  await user.clear(screen.getByLabelText('Página atual'));
+  await user.type(screen.getByLabelText('Página atual'), String(page));
+  await user.click(await button('Salvar página'));
+}
+
 describe('the discussion of a book', () => {
   it('shows only the comments up to the page of the reader', async () => {
     renderApp(BOOK);
@@ -27,14 +37,41 @@ describe('the discussion of a book', () => {
   it('unlocks comments as the reader advances', async () => {
     const { user } = renderApp(BOOK);
 
-    await user.click(await button('Atualizar progresso'));
-    await user.clear(screen.getByLabelText('Página atual'));
-    await user.type(screen.getByLabelText('Página atual'), '101');
-    await user.click(await button('Salvar página'));
+    await advanceTo(user, 101);
 
     expect(await screen.findByText('Segredo da página seguinte.')).toBeVisible();
     expect(screen.queryByText(LOCKED)).not.toBeInTheDocument();
     expect(screen.getByText('Meu progresso: pág. 101 de 200')).toBeVisible();
+    expect(screen.getByText('Progresso salvo na página 101.')).toBeInTheDocument();
+  });
+
+  it('shows where the comments that have just been unlocked begin', async () => {
+    club.comments.push(comment(102, 'Mais um segredo.'), comment(180, 'Segredo do fim.'));
+    const { user } = renderApp(BOOK);
+    await screen.findByText('Bentinho exagera.');
+    expect(screen.queryByText(/comentários? liberados?$/)).not.toBeInTheDocument();
+
+    await advanceTo(user, 102);
+
+    const mark = await screen.findByText('2 comentários liberados');
+    expect(isBefore(screen.getByText('Exatamente na página em que estou.'), mark)).toBe(true);
+    expect(isBefore(mark, screen.getByText('Segredo da página seguinte.'))).toBe(true);
+
+    await advanceTo(user, 180);
+
+    expect(await screen.findByText('1 comentário liberado')).toBeVisible();
+    expect(screen.queryByText('2 comentários liberados')).not.toBeInTheDocument();
+  });
+
+  it('separates what the reader has read from what is ahead', async () => {
+    club.comments.push(comment(150, 'Escrevi antes da hora.', { isOwn: true }));
+    renderApp(BOOK);
+
+    const mark = await screen.findByText('Você está na pág. 100');
+
+    expect(isBefore(screen.getByText('Exatamente na página em que estou.'), mark)).toBe(true);
+    expect(isBefore(mark, screen.getByText('Escrevi antes da hora.'))).toBe(true);
+    expect(isBefore(mark, screen.getByText(LOCKED))).toBe(true);
   });
 
   it('summarizes a long list of locked comments', async () => {
@@ -47,9 +84,11 @@ describe('the discussion of a book', () => {
 
   it('invites to write when nobody has commented', async () => {
     club.comments = [];
-    renderApp(BOOK);
+    const { user } = renderApp(BOOK);
 
     expect(await screen.findByText('Ninguém comentou este livro ainda')).toBeVisible();
+    await user.click(await button('Escrever o primeiro comentário'));
+    expect(screen.getByRole('dialog', { name: 'Novo comentário' })).toBeVisible();
   });
 
   it('says that it is loading', async () => {
@@ -92,6 +131,7 @@ describe('real time', () => {
 
     expect(await screen.findByText('Escrito agora mesmo.')).toBeVisible();
     expect(screen.getByText('3 liberados · 1 bloqueado')).toBeVisible();
+    expect(screen.queryByText('1 comentário liberado')).not.toBeInTheDocument();
   });
 
   it('only counts what is ahead of the reader', async () => {

@@ -5,3 +5,6 @@ package-lock.json
 # Design references exported from Stitch
 DESIGN.md
 stitch_contra_capa_clube_do_livro/
+
+# State of the design review tool, which only exists where it is installed
+.impeccable/

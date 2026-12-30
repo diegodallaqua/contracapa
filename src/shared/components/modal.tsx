@@ -7,13 +7,16 @@ interface ModalProps {
   title: string;
   description?: ReactNode;
   size?: 'md' | 'lg';
+  /** Selector of what receives the focus at first, when it is not the first field. */
+  initialFocus?: string;
   /** Called after the window has left the screen. */
   onClose: () => void;
-  children: (close: () => void) => ReactNode;
+  /** After closing it, whoever changes the page behind the window can wait for it to leave. */
+  children: (close: () => void, hasLeft: () => Promise<void>) => ReactNode;
 }
 
 /** Opens a native dialog, which keeps the focus inside it and closes with Esc. */
-function useDialog(onClose: () => void) {
+function useDialog(onClose: () => void, initialFocus = 'input, select, textarea') {
   const ref = useRef<HTMLDialogElement>(null);
 
   useEffect(() => {
@@ -21,23 +24,38 @@ function useDialog(onClose: () => void) {
     if (!dialog || dialog.open) return;
 
     dialog.showModal();
-    dialog.querySelector<HTMLElement>('input, select, textarea')?.focus();
-  }, []);
+    dialog.querySelector<HTMLElement>(initialFocus)?.focus();
+  }, [initialFocus]);
 
-  async function handleClose() {
+  async function hasLeft() {
     const animations = ref.current?.getAnimations() ?? [];
     await Promise.allSettled(animations.map(({ finished }) => finished));
+  }
+
+  async function handleClose() {
+    await hasLeft();
     onClose();
   }
 
-  return { dialogProps: { ref, onClose: handleClose }, close: () => ref.current?.close() };
+  return {
+    dialogProps: { ref, onClose: handleClose },
+    close: () => ref.current?.close(),
+    hasLeft,
+  };
 }
 
 const DIALOG =
   'modal m-auto w-[calc(100%-2rem)] rounded-lg border border-outline-variant bg-surface p-6 text-on-surface';
 
-export function Modal({ title, description, size = 'md', onClose, children }: ModalProps) {
-  const { dialogProps, close } = useDialog(onClose);
+export function Modal({
+  title,
+  description,
+  size = 'md',
+  initialFocus,
+  onClose,
+  children,
+}: ModalProps) {
+  const { dialogProps, close, hasLeft } = useDialog(onClose, initialFocus);
   const titleId = useId();
 
   return (
@@ -62,7 +80,7 @@ export function Modal({ title, description, size = 'md', onClose, children }: Mo
           <Icon name="close" className="size-5.5" />
         </button>
       </header>
-      {children(close)}
+      {children(close, hasLeft)}
     </dialog>
   );
 }

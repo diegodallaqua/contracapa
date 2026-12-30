@@ -33,6 +33,7 @@ export function AddBookPage() {
       action={
         <Link
           to="/estante"
+          viewTransition
           className="touch-target shrink-0 text-label-md text-primary hover:underline"
         >
           Ver estante
@@ -68,25 +69,41 @@ export function AddBookPage() {
             {!isDesktop && confirmation}
           </div>
 
+          {!isDesktop && (
+            <Button
+              ref={manualFormToggle}
+              variant="secondary"
+              size="small"
+              icon="edit"
+              aria-expanded={isManualFormOpen}
+              aria-controls={MANUAL_FORM_ID}
+              onClick={() => setIsManualFormOpen(!isManualFormOpen)}
+              className="self-start"
+            >
+              Cadastrar manualmente
+            </Button>
+          )}
+
+          {!isDesktop && isManualFormOpen && (
+            <section id={MANUAL_FORM_ID} aria-label="Cadastro manual" className={CARD}>
+              <h2 className="mb-1 font-display text-headline-md">Cadastrar livro manualmente</h2>
+              <p className="mb-4 text-body-md text-on-surface-muted">
+                Informe os dados da sua edição para proteger seus comentários por página.
+              </p>
+              <ManualBookForm
+                onCancel={closeManualForm}
+                onAdded={(reading) => {
+                  setAdded(reading);
+                  closeManualForm();
+                }}
+              />
+            </section>
+          )}
+
           <section aria-label="Resultados da busca" className="flex flex-col gap-4">
-            <div className="flex items-center justify-between gap-4">
-              <h2 className="font-display text-headline-md">
-                {isDesktop || search ? 'Resultados do catálogo' : 'Catálogo sugerido'}
-              </h2>
-              {!isDesktop && (
-                <Button
-                  ref={manualFormToggle}
-                  variant="secondary"
-                  size="small"
-                  icon="edit"
-                  aria-expanded={isManualFormOpen}
-                  aria-controls={MANUAL_FORM_ID}
-                  onClick={() => setIsManualFormOpen(!isManualFormOpen)}
-                >
-                  Cadastrar manualmente
-                </Button>
-              )}
-            </div>
+            <h2 className="font-display text-headline-md">
+              {isDesktop || search ? 'Resultados do catálogo' : 'Catálogo sugerido'}
+            </h2>
             <BookSearchResults
               search={search}
               manualFormHint={
@@ -108,21 +125,6 @@ export function AddBookPage() {
             {/* The key clears the fields after each book. */}
             <ManualBookForm key={added?.id} onAdded={setAdded} />
           </aside>
-        )}
-        {!isDesktop && isManualFormOpen && (
-          <section id={MANUAL_FORM_ID} aria-label="Cadastro manual" className={CARD}>
-            <h2 className="mb-1 font-display text-headline-md">Cadastrar livro manualmente</h2>
-            <p className="mb-4 text-body-md text-on-surface-muted">
-              Informe os dados da sua edição para proteger seus comentários por página.
-            </p>
-            <ManualBookForm
-              onCancel={closeManualForm}
-              onAdded={(reading) => {
-                setAdded(reading);
-                closeManualForm();
-              }}
-            />
-          </section>
         )}
       </div>
 

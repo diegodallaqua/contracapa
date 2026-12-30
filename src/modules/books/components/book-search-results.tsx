@@ -1,5 +1,5 @@
 import { Button } from '@/shared/components/button';
-import { ErrorState, Loading } from '@/shared/components/feedback';
+import { ErrorState, Loading, Placeholder } from '@/shared/components/feedback';
 import { useDebouncedValue } from '@/shared/hooks/use-debounced-value';
 import { useResource } from '@/shared/hooks/use-resource';
 import { searchCatalog, searchOpenLibrary, type BookResult } from '../books.api';
@@ -94,10 +94,10 @@ function ResultsLoading() {
             key={card}
             className="flex gap-4 rounded-md border border-outline-variant bg-surface p-4"
           >
-            <div className="h-20 w-14 rounded-sm bg-surface-container" />
+            <Placeholder className="h-20 w-14" />
             <div className="flex-1 space-y-2 py-2">
-              <div className="h-5 w-1/2 rounded-sm bg-surface-container" />
-              <div className="h-4 w-1/3 rounded-sm bg-surface-container" />
+              <Placeholder className="h-5 w-1/2" />
+              <Placeholder className="h-4 w-1/3" />
             </div>
           </div>
         ))}

@@ -15,4 +15,18 @@ describe('BookCover', () => {
     rerender(<BookCover coverUrl="/covers/b.webp" className="" />);
     expect(image()).toHaveAttribute('src', '/covers/b.webp');
   });
+
+  it('prints the title of a book without a cover, which nobody hears twice', () => {
+    const { container, rerender } = render(
+      <BookCover coverUrl={null} title="Úrsula" className="" />,
+    );
+    expect(container).toHaveTextContent('Úrsula');
+    expect(container.firstElementChild).toHaveAttribute('aria-hidden', 'true');
+
+    rerender(<BookCover coverUrl="/covers/a.webp" title="Úrsula" className="" />);
+    expect(container).not.toHaveTextContent('Úrsula');
+
+    fireEvent.error(container.querySelector('img')!);
+    expect(container).toHaveTextContent('Úrsula');
+  });
 });

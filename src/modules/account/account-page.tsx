@@ -41,7 +41,7 @@ export function AccountPage() {
         <p className="mb-4 text-body-md text-pretty text-on-surface-muted">
           Apaga seu cadastro, sua estante, seus comentários e suas denúncias.
         </p>
-        <Button variant="danger" onClick={() => setIsDeleting(true)}>
+        <Button variant="outlinedDanger" onClick={() => setIsDeleting(true)}>
           Excluir conta
         </Button>
       </section>

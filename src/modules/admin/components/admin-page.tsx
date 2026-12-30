@@ -29,6 +29,7 @@ export function AdminPage({ title, children }: AdminPageProps) {
           <NavLink
             key={to}
             to={to}
+            viewTransition
             className={({ isActive }) =>
               `flex items-center justify-center ${segmentClasses(isActive)}`
             }

@@ -16,7 +16,7 @@ A paleta une tons botânicos e terrosos que garantem conforto em leituras longas
 - **Fundo e Superfície:** Papel claro quente (`#F6F7F2`) com cartões brancos (`#FFFFFF`) no tema claro; verde-musgo profundo (`#111713`) com superfícies elevadas (`#1A231D`) no tema escuro. Abaixo da parede de capas, a página inicial inteira usa a cor de fundo, sem faixas nem bordas entre as seções.
 - **Principal:** Verde floresta (`#2F5D46` no claro; `#7FBF9A` no escuro) para botões principais, links e ações de confirmação. No tema escuro, o texto dos botões principais usa exatamente a cor de fundo (`#111713`).
 - **Destaque:** Terracota (`#C4622D` no claro; `#E8935F` no escuro) reservado exclusivamente para barra de progresso, ícone de cadeado, marcador de página e pequenos detalhes visuais - nunca em texto pequeno.
-- **Capa de tecido:** Verde encadernação (`#2F5D46` no claro; `#204C37` no escuro) com ramos dourados nos cantos. É a capa do livro que conta a história do projeto: fechado no fim da página inicial, aberto na página da história.
+- **Capa de tecido:** Verde encadernação (`#2F5D46` no claro; `#204C37` no escuro) com ramos dourados nos cantos. É a capa do livro que conta a história do projeto: fechado no fim da página inicial, aberto na página da história. Também encaderna, com o título impresso, os livros da estante que não têm capa.
 - **Acessibilidade:** Nunca depender apenas de cor; toda informação crítica (como comentário bloqueado, progresso ou erro) combina ícone, rótulo visível e texto claro.
 
 ```yaml
@@ -157,6 +157,10 @@ typography:
 
 O aplicativo é **mobile-first** (390px) e se adapta de forma fluida para **desktop** (até 1040px de largura máxima centrada, preservando largura de leitura confortável de 45–75 caracteres para comentários). Usa uma grade fluida baseada em múltiplos de 4px e 8px, com áreas de toque mínimas de 44px de altura.
 
+**Estante:** Os livros ficam em pé, lado a lado, em uma prateleira de madeira: 2 por fileira no celular, 3 no tablet, 4 e 5 em telas maiores. A madeira ocupa a fileira inteira, mesmo onde faltam livros, e no celular vai até as bordas da tela. O livro todo abre as discussões, e só o botão de progresso tem outra função.
+
+**Uma ação principal por tela:** Na área logada, o botão verde cheio aparece no máximo uma vez. Ações repetidas em cada livro ou resultado usam o botão de contorno, assim como excluir a conta. O vermelho cheio fica para a janela que confirma a exclusão.
+
 ```yaml
 spacing:
   gutter-xs: 4px
@@ -170,13 +174,13 @@ spacing:
 
 ## Elevation & Depth
 
-A hierarquia visual usa **camadas tonais** e **contornos sutis de baixo contraste** (`outline-variant`), sem sombras pesadas ou efeitos de vidro fosco (`backdrop-blur`). Cartões de livros e comentários pousam sobre o fundo de papel com bordas suaves de 1px; o cartão de comentário bloqueado usa `surface-container` com borda tracejada sutil para comunicar conteúdo trancado sem revelar texto ou autor.
+A hierarquia visual usa **camadas tonais** e **contornos sutis de baixo contraste** (`outline-variant`), sem sombras pesadas ou efeitos de vidro fosco (`backdrop-blur`). Cartões de busca e de comentários pousam sobre o fundo de papel com bordas suaves de 1px, e os livros da estante se apoiam na madeira, sem cartão em volta; o cartão de comentário bloqueado usa `surface-container` com borda tracejada sutil para comunicar conteúdo trancado sem revelar texto ou autor.
 
 A exceção é o livro da história, que pousa sobre a página com uma sombra larga e baixa. A luz muda na folha que vira: ela escurece perto da lombada e, no tema escuro, clareia na borda, para se destacar da página de baixo.
 
 ## Shapes
 
-Cantos levemente arredondados evocam páginas aparadas e marcadores de livro. Referências sutis a marcadores de página aparecem como pequenas fitas verticais ou chanfros discretos no topo de cartões de leitura.
+Cantos levemente arredondados evocam páginas aparadas e marcadores de livro. Referências sutis a marcadores de página aparecem como pequenas fitas verticais ou chanfros discretos no topo de cartões de leitura. O mesmo marcador se arrasta para atualizar o progresso e, na discussão, mostra a página em que o leitor está: antes dele fica o que já foi lido, e depois, o que ainda está por vir.
 
 ```yaml
 rounded:
@@ -199,6 +203,16 @@ As páginas públicas têm um efeito forte por seção, e o resto fica quieto:
 - **Livro que se folheia:** Na história, cada gesto da roda do mouse vira uma folha em 900ms, em torno da lombada. No toque, a folha acompanha o dedo e a rolagem só para com o livro assentado. Telas largas mostram duas páginas, e as estreitas, uma. Em telas baixas ou com menos movimento, as páginas ficam uma abaixo da outra.
 - **Livro que chega:** O livro fechado do fim da página inicial cresce até virar o da história em 420ms.
 
+Na área logada, que é de uso diário, nada se move sozinho. Todo movimento responde a uma ação ou mostra o que mudou:
+
+- **Troca de tela:** O conteúdo antigo se dissolve no novo em 180ms, e o cabeçalho fica parado.
+- **Livro na estante:** A capa sobe 6px quando o mouse ou o teclado está sobre o livro.
+- **Progresso salvo:** A janela sai primeiro. Só então a barra anda até a nova página, em 500ms, e o botão mostra "Progresso salvo" por 2,5 segundos.
+- **Comentário liberado:** É o único momento com destaque. A página vai até o primeiro comentário novo, o cadeado se abre, o cartão bloqueado some e o comentário aparece sobre um terracota claro, que esfria em 900ms. No máximo cinco se abrem assim, um depois do outro, a cada 150ms, e só quando estão na tela. O que outro leitor acabou de escrever chega sem cadeado.
+- **Carregamento:** Blocos claros ocupam o lugar do que está por vir e pulsam. A madeira da estante já está lá, parada.
+
+Com menos movimento, a informação continua à vista: a marca que conta os comentários liberados e o aviso de progresso salvo aparecem sem nenhum deslocamento.
+
 ```yaml
 motion:
   state-change:
@@ -213,6 +227,18 @@ motion:
     duration: 150ms
     delay: 0ms
     timingFunction: cubic-bezier(0.3, 0, 1, 1)
+  screen-change:
+    duration: 180ms
+    delay: 0ms
+    timingFunction: ease
+  progress:
+    duration: 500ms
+    delay: 0ms
+    timingFunction: cubic-bezier(0.2, 0, 0, 1)
+  lock-open:
+    duration: 220ms
+    delay: 300ms
+    timingFunction: cubic-bezier(0.2, 0, 0, 1)
   page-turn:
     duration: 900ms
     delay: 0ms
@@ -224,7 +250,7 @@ motion:
 - **Tom de voz:** Acolhedor, claro e literário, em português do Brasil natural. Sem gírias de rede social ("engajar", "bombar", "feed") nem termos corporativos.
 - **Capitalização:** Frases em *sentence case* nos títulos, botões e rótulos.
 - **Ações:** Verbos claros que descrevem o resultado (`Atualizar progresso`, `Publicar comentário`, `Confirmar denúncia`, `Adicionar à estante`).
-- **Estados vazios:** Acolhedores e instrutivos, oferecendo a próxima ação óbvia (`Sua estante ainda está vazia. Que tal escolher sua primeira leitura?`).
+- **Estados vazios:** Acolhedores e instrutivos, oferecendo a próxima ação óbvia (`Sua estante ainda está vazia. Que tal escolher sua primeira leitura?`). O desenho mostra um lugar à espera do leitor: o contorno do primeiro livro na prateleira ou as poltronas da história em uma discussão sem comentários.
 - **Números e datas:** Porcentagens e números de página usam algarismos tabulares (`p. 142 de 256 · 55%`), datas no formato curto brasileiro (`12 out. 2026`).
 
 ## Components

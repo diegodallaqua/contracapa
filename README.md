@@ -180,7 +180,7 @@ tests/
 
 Em cada módulo, `*.api.ts` reúne as chamadas à API e os tipos das respostas, `*.schemas.ts` valida os formulários, `*-page.tsx` são as telas e `components/`, as partes delas. Componentes não usam `fetch` diretamente.
 
-As telas seguem os esboços de `stitch_contra_capa_clube_do_livro/` e as regras de [`DESIGN.md`](DESIGN.md). A página inicial e a da história foram criadas depois, com as mesmas regras. A fonte Lato está fixada na versão 5.3.1 do pacote `@fontsource/lato`, a mesma dos esboços, porque as letras da versão 6 são um pouco mais largas e mudariam quebras de linha.
+As telas seguem os esboços de `stitch_contra_capa_clube_do_livro/` e as regras de [`DESIGN.md`](DESIGN.md). A página inicial e a da história foram criadas depois, com as mesmas regras, e a estante herdou delas a prateleira e o marcador que se arrasta. A fonte Lato está fixada na versão 5.3.1 do pacote `@fontsource/lato`, a mesma dos esboços, porque as letras da versão 6 são um pouco mais largas e mudariam quebras de linha.
 
 ## Direitos autorais
 
