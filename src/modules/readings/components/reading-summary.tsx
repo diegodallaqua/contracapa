@@ -23,6 +23,7 @@ export function ReadingSummary({ reading, onUpdateProgress, onComment }: Reading
       <div className="grid sm:grid-cols-[auto_1fr] sm:gap-x-6 lg:grid-cols-1">
         <BookCover
           coverUrl={book.coverUrl}
+          title={book.title}
           className="mb-6 h-36 w-24 sm:row-span-2 sm:mb-0 sm:h-40 sm:w-28 lg:row-span-1 lg:mb-4 lg:h-48 lg:w-32"
         />
         <div className="mb-4 pr-6 lg:mb-6 lg:pr-0">
