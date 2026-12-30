@@ -1,6 +1,6 @@
 import type { ReactNode } from 'react';
 import { Button } from '@/shared/components/button';
-import { ErrorState, Loading, StatusMessage } from '@/shared/components/feedback';
+import { ErrorState, Loading, Placeholder, StatusMessage } from '@/shared/components/feedback';
 import { ItemAction } from '@/shared/components/item-action';
 import { SearchField } from '@/shared/components/search-field';
 import type { Paginated } from '../admin.api';
@@ -30,7 +30,7 @@ export function AdminList<Item>({
 
   function renderItems() {
     if (error) return <ErrorState message={error} onRetry={reload} />;
-    if (!data) return <Loading label="Carregando a lista…" />;
+    if (!data) return <ListLoading />;
     if (data.total === 0) {
       return (
         <p role="status" className="py-4 text-body-md text-on-surface-muted">
@@ -65,6 +65,21 @@ export function AdminList<Item>({
       </div>
       {renderItems()}
     </>
+  );
+}
+
+function ListLoading() {
+  return (
+    <Loading label="Carregando a lista…">
+      <div className="divide-y divide-outline-variant rounded-lg border border-outline-variant bg-surface">
+        {[1, 2, 3, 4, 5].map((item) => (
+          <div key={item} className="space-y-2 p-4 md:px-6">
+            <Placeholder className="h-5 w-1/3" />
+            <Placeholder className="h-4 w-1/2" />
+          </div>
+        ))}
+      </div>
+    </Loading>
   );
 }
 

@@ -81,6 +81,11 @@ interface LoadingProps {
   children?: ReactNode;
 }
 
+/** Part of that outline, in the place of a text, of an image or of a button. */
+export function Placeholder({ className }: { className: string }) {
+  return <div className={`animate-pulse rounded-sm bg-outline-variant ${className}`} />;
+}
+
 export function Loading({ label, children }: LoadingProps) {
   return (
     <div role="status">
@@ -90,11 +95,7 @@ export function Loading({ label, children }: LoadingProps) {
         )}
         {label}
       </span>
-      {children && (
-        <div aria-hidden="true" className="animate-pulse">
-          {children}
-        </div>
-      )}
+      {children && <div aria-hidden="true">{children}</div>}
     </div>
   );
 }

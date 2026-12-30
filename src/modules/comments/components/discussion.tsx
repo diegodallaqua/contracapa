@@ -3,6 +3,7 @@ import type { Resource } from '@/shared/hooks/use-resource';
 import { pluralize } from '@/shared/lib/format';
 import type { Comment, Discussion as DiscussionData } from '../comments.api';
 import { CommentCard } from './comment-card';
+import { DiscussionSkeleton } from './discussion-skeleton';
 import { LockedCard } from './locked-card';
 
 const MAX_LOCKED_CARDS = 5;
@@ -21,7 +22,13 @@ export function Discussion({ discussion, message, onEdit, onDelete, onReport }: 
 
   function renderComments() {
     if (error) return <ErrorState message={error} onRetry={reload} />;
-    if (!data) return <Loading label="Carregando os comentários…" />;
+    if (!data) {
+      return (
+        <Loading label="Carregando os comentários…">
+          <DiscussionSkeleton />
+        </Loading>
+      );
+    }
 
     const { comments, lockedCount } = data;
     if (comments.length + lockedCount === 0) return <EmptyDiscussion />;

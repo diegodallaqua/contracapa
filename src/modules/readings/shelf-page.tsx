@@ -1,7 +1,7 @@
 import { useState } from 'react';
 import { useCurrentUser } from '@/modules/auth/auth-context';
 import { Button, ButtonLink } from '@/shared/components/button';
-import { EmptyState, ErrorState, Loading } from '@/shared/components/feedback';
+import { EmptyState, ErrorState, Loading, Placeholder } from '@/shared/components/feedback';
 import { Page, PageHeading } from '@/shared/components/page';
 import { useResource } from '@/shared/hooks/use-resource';
 import { pluralize } from '@/shared/lib/format';
@@ -110,10 +110,10 @@ function ShelfLoading() {
             className="flex h-56 flex-col gap-4 rounded-md border border-outline-variant bg-surface p-6"
           >
             <div className="flex gap-4">
-              <div className="h-28 w-20 rounded-sm bg-surface-container" />
+              <Placeholder className="h-28 w-20" />
               <div className="flex-1 space-y-2">
-                <div className="h-6 rounded-sm bg-surface-container" />
-                <div className="h-4 w-2/3 rounded-sm bg-surface-container" />
+                <Placeholder className="h-6" />
+                <Placeholder className="h-4 w-2/3" />
               </div>
             </div>
           </div>
