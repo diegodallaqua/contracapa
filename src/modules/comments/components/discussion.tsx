@@ -1,9 +1,11 @@
+import { Fragment } from 'react';
 import { EmptyState, ErrorState, Loading, StatusMessage } from '@/shared/components/feedback';
 import type { Resource } from '@/shared/hooks/use-resource';
 import { pluralize } from '@/shared/lib/format';
 import type { Comment, Discussion as DiscussionData } from '../comments.api';
+import { ArrivingComment } from './arriving-comment';
 import { CommentCard } from './comment-card';
-import { ReaderMark } from './discussion-marks';
+import { ReaderMark, UnlockedMark } from './discussion-marks';
 import { DiscussionSkeleton } from './discussion-skeleton';
 import { LockedCard } from './locked-card';
 
@@ -13,6 +15,8 @@ interface DiscussionProps {
   discussion: Resource<DiscussionData>;
   /** Where the reader is, which divides the list in two. */
   currentPage: number;
+  /** Comments that the last progress has unlocked. */
+  unlocked: ReadonlySet<number>;
   /** Result of the last action, such as a comment that has just been published. */
   message: string;
   onEdit: (comment: Comment) => void;
@@ -23,6 +27,7 @@ interface DiscussionProps {
 export function Discussion({
   discussion,
   currentPage,
+  unlocked,
   message,
   onEdit,
   onDelete,
@@ -44,18 +49,29 @@ export function Discussion({
     if (comments.length + lockedCount === 0) return <EmptyDiscussion />;
 
     const hiddenCards = lockedCount - MAX_LOCKED_CARDS;
+    const justUnlocked = comments.filter(({ id }) => unlocked.has(id));
     // Only the comments that the reader wrote can be ahead of the page where the reader is.
     const isAhead = ({ isOwn, page }: Comment) => isOwn && page > currentPage;
 
-    const renderComment = (comment: Comment) => (
-      <CommentCard
-        key={comment.id}
-        comment={comment}
-        onEdit={() => onEdit(comment)}
-        onDelete={() => onDelete(comment)}
-        onReport={() => onReport(comment)}
-      />
-    );
+    const renderComment = (comment: Comment) => {
+      const order = justUnlocked.indexOf(comment);
+      // There were no more locked cards than these on the screen.
+      const opensLock = order >= 0 && order < MAX_LOCKED_CARDS;
+
+      return (
+        <Fragment key={comment.id}>
+          {order === 0 && <UnlockedMark count={justUnlocked.length} />}
+          <ArrivingComment unlockedOrder={opensLock ? order : undefined}>
+            <CommentCard
+              comment={comment}
+              onEdit={() => onEdit(comment)}
+              onDelete={() => onDelete(comment)}
+              onReport={() => onReport(comment)}
+            />
+          </ArrivingComment>
+        </Fragment>
+      );
+    };
 
     return (
       <>

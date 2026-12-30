@@ -10,6 +10,7 @@ import { CommentDialog } from '@/modules/comments/components/comment-dialog';
 import { Discussion } from '@/modules/comments/components/discussion';
 import { DiscussionSkeleton } from '@/modules/comments/components/discussion-skeleton';
 import { useDiscussionUpdates } from '@/modules/comments/use-discussion-updates';
+import { useUnlockedComments } from '@/modules/comments/use-unlocked-comments';
 import { ErrorState, Loading, Placeholder } from '@/shared/components/feedback';
 import { HeaderBar } from '@/shared/components/header-bar';
 import { Icon } from '@/shared/components/icon';
@@ -103,6 +104,7 @@ function ReadingDetails({ reading, onChange }: ReadingDetailsProps) {
     getDiscussion(reading.id, signal),
   );
   useDiscussionUpdates(reading.id, discussion.refresh);
+  const { unlocked, unlockComments } = useUnlockedComments(discussion);
   const [dialog, setDialog] = useState<OpenDialog | null>(null);
   const [message, setMessage] = useState('');
   const [wasSaved, setWasSaved] = useState(false);
@@ -115,7 +117,7 @@ function ReadingDetails({ reading, onChange }: ReadingDetailsProps) {
   }
 
   /** The server decides again what this reader can see. */
-  function refreshDiscussion(nextMessage = '') {
+  function refreshDiscussion(nextMessage: string) {
     setMessage(nextMessage);
     discussion.reload();
   }
@@ -131,6 +133,7 @@ function ReadingDetails({ reading, onChange }: ReadingDetailsProps) {
       <Discussion
         discussion={discussion}
         currentPage={reading.currentPage}
+        unlocked={unlocked}
         message={message}
         onEdit={(comment) => openDialog({ type: 'comment', comment })}
         onDelete={(comment) => openDialog({ type: 'delete', comment })}
@@ -145,7 +148,7 @@ function ReadingDetails({ reading, onChange }: ReadingDetailsProps) {
           onSaved={(saved) => {
             onChange(saved);
             setWasSaved(true);
-            refreshDiscussion();
+            unlockComments();
           }}
           onClose={closeDialog}
         />
