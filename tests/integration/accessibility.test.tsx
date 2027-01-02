@@ -79,6 +79,16 @@ describe('accessibility', () => {
     expect(await findProblems()).toEqual([]);
   });
 
+  it('of the review in the admin panel', async () => {
+    club.user = admin;
+    server.use(...createFakeAdminApi().handlers);
+    const { user } = renderApp('/painel/livros');
+    await click(user, 'Ver resenha de Dom Casmurro');
+    await screen.findByText('Um marido conta a própria história.');
+
+    expect(await findProblems()).toEqual([]);
+  });
+
   it.each([
     { path: 'livros', create: 'Novo livro' },
     { path: 'comentarios', create: 'Novo comentário' },

@@ -1,5 +1,5 @@
 import { http, HttpResponse } from 'msw';
-import type { ModeratedComment } from '@/modules/admin/admin.api';
+import type { BookReview, ModeratedComment } from '@/modules/admin/admin.api';
 import type { User } from '@/modules/auth/auth.api';
 import type { CatalogBook } from '@/modules/books/books.api';
 import { domCasmurro, iracema, reader } from './fake-api';
@@ -63,13 +63,29 @@ export function createFakeAdminApi() {
   const books: CatalogBook[] = [domCasmurro, iracema];
   const users: User[] = [admin, reader];
   const comments = [createComment(1, 'Sem problemas.'), createComment(2, 'Conta o final!', 2)];
+  /** The same for every book. */
+  const review: BookReview = {
+    status: 'ready',
+    text: 'Um marido conta a própria história.',
+    llmModel: 'modelo-de-teste',
+  };
 
   return {
     books,
     users,
     comments,
+    review,
     handlers: [
       ...createCrud('/api/admin/books', books, iracema),
+      http.get('/api/admin/books/:id/review', () => HttpResponse.json(review)),
+      http.post('/api/admin/books/:id/review', () => {
+        Object.assign(review, { status: 'pending', text: null, llmModel: null });
+        return new HttpResponse(null, { status: 204 });
+      }),
+      http.delete('/api/admin/books/:id/review', () => {
+        review.status = 'hidden';
+        return new HttpResponse(null, { status: 204 });
+      }),
       ...createCrud('/api/admin/users', users, reader),
       ...createCrud('/api/admin/comments', comments, createComment(0, '')),
       http.delete('/api/admin/comments/:id/reports', ({ params }) => {

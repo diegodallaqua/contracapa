@@ -1,15 +1,18 @@
 import { useState } from 'react';
 import type { CatalogBook } from '@/modules/books/books.api';
 import { BookCover } from '@/modules/books/components/book-cover';
+import { ItemAction } from '@/shared/components/item-action';
 import { ConfirmDialog } from '@/shared/components/modal';
 import { pluralize } from '@/shared/lib/format';
 import { deleteBook, listBooks } from './admin.api';
 import { AdminItem, AdminList } from './components/admin-list';
 import { AdminPage } from './components/admin-page';
 import { BookDialog } from './components/book-dialog';
+import { ReviewDialog } from './components/review-dialog';
 import { useAdminList } from './use-admin-list';
 
-type OpenDialog = { type: 'form'; book?: CatalogBook } | { type: 'delete'; book: CatalogBook };
+type OpenDialog =
+  { type: 'form'; book?: CatalogBook } | { type: 'review' | 'delete'; book: CatalogBook };
 
 export function BooksAdminPage() {
   const list = useAdminList('admin-books', listBooks);
@@ -29,6 +32,14 @@ export function BooksAdminPage() {
           <AdminItem
             key={book.id}
             name={book.title}
+            extraAction={
+              <ItemAction
+                icon="auto_stories"
+                label="Ver resenha"
+                target={`de ${book.title}`}
+                onClick={() => setDialog({ type: 'review', book })}
+              />
+            }
             onEdit={() => setDialog({ type: 'form', book })}
             onDelete={() => setDialog({ type: 'delete', book })}
           >
@@ -52,6 +63,9 @@ export function BooksAdminPage() {
 
       {dialog?.type === 'form' && (
         <BookDialog book={dialog.book} onSaved={list.refresh} onClose={closeDialog} />
+      )}
+      {dialog?.type === 'review' && (
+        <ReviewDialog book={dialog.book} onChanged={list.refresh} onClose={closeDialog} />
       )}
       {dialog?.type === 'delete' && (
         <ConfirmDialog
