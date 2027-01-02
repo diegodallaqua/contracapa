@@ -35,10 +35,11 @@ A ideia nasceu de um spoiler. Ela está contada na página [A história por trá
 
 - **Acompanhar a leitura** em uma estante com o progresso de cada livro.
 - **Comentar por página** e ler só o que outros leitores escreveram até onde você chegou.
+- **Ler uma resenha sem spoilers** de cada livro, com contexto, análise e opinião, escrita por IA e identificada como tal.
 - **Acompanhar a conversa em tempo real**, sem recarregar a página e sem receber spoiler.
 - **Encontrar livros** na Open Library ou cadastrá-los manualmente, com foto de capa do computador ou do celular.
 - **Denunciar spoilers**, que somem na hora para quem denunciou.
-- **Administrar** usuários, livros e comentários em um painel próprio.
+- **Administrar** usuários, livros, resenhas e comentários em um painel próprio.
 - **Ler com conforto** no celular ou no computador, em tema claro ou escuro.
 
 ## Tempo real, sem spoiler
@@ -89,12 +90,13 @@ As imagens acompanham o tema do seu GitHub.
 
 - **O spoiler nunca chega ao navegador.** A API decide o que cada leitor pode ver e envia apenas os comentários liberados e a quantidade dos bloqueados. Não há texto, autor ou página escondidos no HTML ou na resposta da rede.
 - **O tempo real segue a mesma regra.** A API avisa que a discussão mudou, sem dizer o quê, e o navegador busca os comentários pela rota de sempre. O aviso usa Server-Sent Events, que bastam quando só o servidor precisa falar. Se a conexão cai, o site a refaz e recupera o que perdeu. Com a página escondida, ele não ouve nada.
+- **A IA não se passa por leitor.** A resenha tem um cartão próprio, com título e aviso, e não entra na contagem de comentários. Só o começo do texto aparece, para que a conversa continue por perto. Quem administra pode ocultá-la ou pedir outra.
 - **Cores com nomes de função.** Os componentes usam nomes como `surface` e `primary`, que mudam de valor no tema escuro. Nenhum componente precisa conhecer o tema.
 - **Tema sem piscar.** A preferência é aplicada por `public/apply-theme.js` antes da primeira pintura da página.
 - **A página inicial não espera a API.** As páginas públicas abrem enquanto o servidor ainda está acordando. Quem já entrou neste navegador vai direto para a estante, sem ver a página inicial piscar.
 - **Movimento com limite.** As capas param quando saem da tela, quando o visitante pede ou quando o sistema pede menos movimento. Abaixo delas, o fundo fica parado, e só os textos, livros e cartões entram e saem com a rolagem, em CSS puro. A história é um livro que se folheia com a rolagem. Em telas baixas, ou para quem prefere menos movimento, as mesmas páginas ficam uma abaixo da outra.
 - **Acessibilidade desde o início.** Navegação por teclado, rótulos visíveis, áreas de toque de 44 px e informação que não depende só de cor.
-- **Testes do ponto de vista do usuário.** Mais de 170 testes verificam o que a pessoa vê e faz, com a API simulada pelo MSW.
+- **Testes do ponto de vista do usuário.** Mais de 200 testes verificam o que a pessoa vê e faz, com a API simulada pelo MSW.
 
 ## Tecnologias
 
@@ -131,7 +133,7 @@ Se a API estiver em outro endereço, copie `.env.example` para `.env` e ajuste o
 
 Tudo que começa com `VITE_` fica visível no navegador. Não coloque segredos nessas variáveis.
 
-O envio de capas só funciona com as variáveis `R2_*` da API preenchidas. Sem elas, os livros podem ser cadastrados sem capa.
+O envio de capas só funciona com as variáveis `R2_*` da API preenchidas. Sem elas, os livros podem ser cadastrados sem capa. As resenhas dependem das variáveis `LLM_*`, também da API. Sem elas, a página do livro mostra apenas os comentários.
 
 </details>
 
@@ -168,7 +170,7 @@ src/
 │   ├── auth/             cadastro, login, demonstração e sessão
 │   ├── books/            busca e cadastro de livros
 │   ├── readings/         estante, página do livro e progresso
-│   ├── comments/         discussão em tempo real, publicação e denúncia
+│   ├── comments/         resenha, discussão em tempo real, publicação e denúncia
 │   ├── account/          dados e exclusão da conta
 │   └── admin/            painel administrativo
 ├── shared/               cliente HTTP, componentes, hooks e formatação
