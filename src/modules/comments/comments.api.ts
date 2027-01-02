@@ -12,6 +12,8 @@ export interface Comment {
 }
 
 export interface Discussion {
+  /** What an LLM wrote about the book, without spoilers. Null while there is nothing to show. */
+  review: { text: string } | null;
   comments: Comment[];
   lockedCount: number;
 }

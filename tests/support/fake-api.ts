@@ -1,7 +1,7 @@
 import { http, HttpResponse } from 'msw';
 import type { Credentials, User } from '@/modules/auth/auth.api';
 import type { CatalogBook, OpenLibraryBook } from '@/modules/books/books.api';
-import type { Comment, CommentInput } from '@/modules/comments/comments.api';
+import type { Comment, CommentInput, Discussion } from '@/modules/comments/comments.api';
 import type { Reading } from '@/modules/readings/readings.api';
 
 export const PASSWORD = 'uma senha boa';
@@ -19,6 +19,8 @@ interface Club {
   books: CatalogBook[];
   openLibrary: OpenLibraryBook[];
   readings: Reading[];
+  /** Text of the LLM about the first book, when there is one. */
+  review: Discussion['review'];
   /** Discussion of the first book, already in reading order. */
   comments: StoredComment[];
 }
@@ -69,6 +71,7 @@ const createClub = (): Club => ({
   books: [domCasmurro, iracema],
   openLibrary: [{ ...iracema, id: null, openLibraryId: 'OL3W', title: 'Senhora' }],
   readings: [createReading(domCasmurro, 200, 100)],
+  review: null,
   comments: [
     comment(50, 'Bentinho exagera.'),
     comment(100, 'Exatamente na página em que estou.'),
@@ -225,7 +228,11 @@ export const handlers = [
     const progress = positionOf(reading.currentPage, reading.numberOfPages);
     const visible = club.comments.filter(({ isReported }) => !isReported);
     const comments = visible.filter(({ isOwn, position }) => isOwn || position <= progress);
-    return HttpResponse.json({ comments, lockedCount: visible.length - comments.length });
+    return HttpResponse.json({
+      review: club.review,
+      comments,
+      lockedCount: visible.length - comments.length,
+    });
   }),
   http.post<{ id: string }, CommentInput>(
     '/api/readings/:id/comments',

@@ -116,6 +116,35 @@ describe('the discussion of a book', () => {
   });
 });
 
+describe('the review of a book', () => {
+  it('comes before the comments and is not counted as one of them', async () => {
+    club.review = { text: 'Um marido conta a própria história.' };
+    renderApp(BOOK);
+
+    const review = await screen.findByText('Um marido conta a própria história.');
+
+    expect(screen.getByRole('heading', { name: 'Resenha escrita por IA' })).toBeVisible();
+    expect(isBefore(review, screen.getByText('Bentinho exagera.'))).toBe(true);
+    expect(screen.getByText('2 liberados · 1 bloqueado')).toBeVisible();
+  });
+
+  it('is there even when nobody has commented', async () => {
+    club.review = { text: 'Um marido conta a própria história.' };
+    club.comments = [];
+    renderApp(BOOK);
+
+    expect(await screen.findByText('Um marido conta a própria história.')).toBeVisible();
+    expect(screen.getByText('Ninguém comentou este livro ainda')).toBeVisible();
+  });
+
+  it('leaves no trace while the book has none', async () => {
+    renderApp(BOOK);
+    await screen.findByText('Bentinho exagera.');
+
+    expect(screen.queryByText('Resenha escrita por IA')).not.toBeInTheDocument();
+  });
+});
+
 describe('real time', () => {
   /** Somebody else changes the discussion, and the API tells who has the book open. */
   function changeElsewhere(change: () => void) {
@@ -153,6 +182,19 @@ describe('real time', () => {
 
     expect(await screen.findByText('1 liberado · 1 bloqueado')).toBeVisible();
     expect(screen.queryByText('Bentinho exagera.')).not.toBeInTheDocument();
+  });
+
+  it('shows the review as soon as it is written, and takes it out when it is hidden', async () => {
+    renderApp(BOOK);
+    await screen.findByText('Bentinho exagera.');
+
+    changeElsewhere(() => (club.review = { text: 'Um marido conta a própria história.' }));
+    expect(await screen.findByText('Um marido conta a própria história.')).toBeVisible();
+
+    changeElsewhere(() => (club.review = null));
+    await waitFor(() =>
+      expect(screen.queryByText('Resenha escrita por IA')).not.toBeInTheDocument(),
+    );
   });
 
   it('keeps the discussion and what is being written when the update fails', async () => {

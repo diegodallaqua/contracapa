@@ -9,6 +9,7 @@ import { ReaderMark, UnlockedMark } from './discussion-marks';
 import { DiscussionSkeleton } from './discussion-skeleton';
 import { EmptyDiscussion } from './empty-discussion';
 import { LockedCard } from './locked-card';
+import { ReviewCard } from './review-card';
 
 const MAX_LOCKED_CARDS = 5;
 
@@ -112,6 +113,7 @@ export function Discussion({
           )}
         </div>
       </div>
+      {data?.review && !error && <ReviewCard text={data.review.text} />}
       {renderComments()}
     </section>
   );

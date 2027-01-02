@@ -59,6 +59,7 @@ describe('accessibility', () => {
 
   it('of the discussion and its windows', async () => {
     club.comments.push(comment(10, 'Meu comentário.', { isOwn: true }));
+    club.review = { text: 'Um marido conta a própria história.' };
     const { user } = renderApp('/estante/10');
     await screen.findByText('Bentinho exagera.');
     expect(await findProblems()).toEqual([]);
