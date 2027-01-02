@@ -148,6 +148,78 @@ describe('managing books', () => {
   });
 });
 
+describe('managing reviews', () => {
+  const dialog = () => within(screen.getByRole('dialog', { name: 'Resenha escrita por IA' }));
+
+  it('shows what the LLM wrote and hides it from the readers', async () => {
+    const { user } = renderApp('/painel/livros');
+
+    await user.click(await button('Ver resenha de Dom Casmurro'));
+    expect(await dialog().findByText('Um marido conta a própria história.')).toBeVisible();
+    expect(dialog().getByText(/^Publicada\./)).toBeVisible();
+    expect(dialog().getByText('Modelo: modelo-de-teste')).toBeVisible();
+    await user.click(await button('Ocultar resenha'));
+
+    expect(await screen.findByText('A resenha de "Dom Casmurro" foi ocultada.')).toBeVisible();
+    expect(panel.review.status).toBe('hidden');
+
+    await user.click(await button('Ver resenha de Dom Casmurro'));
+    expect(await dialog().findByText(/^Oculta\./)).toBeVisible();
+    expect(screen.queryByRole('button', { name: 'Ocultar resenha' })).not.toBeInTheDocument();
+  });
+
+  it('asks for another one, which waits in the queue', async () => {
+    const { user } = renderApp('/painel/livros');
+
+    await user.click(await button('Ver resenha de Iracema'));
+    await user.click(await button('Gerar de novo'));
+    expect(await screen.findByText('A resenha de "Iracema" voltou para a fila.')).toBeVisible();
+
+    await user.click(await button('Ver resenha de Iracema'));
+    expect(await dialog().findByText(/^Na fila para ser escrita\./)).toBeVisible();
+    expect(screen.queryByRole('button', { name: 'Gerar de novo' })).not.toBeInTheDocument();
+  });
+
+  it('can try again a book that the LLM has given up', async () => {
+    Object.assign(panel.review, { status: 'unavailable', text: null, llmModel: null });
+    const { user } = renderApp('/painel/livros');
+
+    await user.click(await button('Ver resenha de Iracema'));
+    expect(await dialog().findByText(/^Sem resenha\./)).toBeVisible();
+    await user.click(await button('Gerar de novo'));
+
+    await waitFor(() => expect(panel.review.status).toBe('pending'));
+  });
+
+  it('keeps the window open when something fails', async () => {
+    server.use(
+      http.delete('/api/admin/books/:id/review', () =>
+        apiError(500, 'INTERNAL_ERROR', 'O servidor falhou.'),
+      ),
+    );
+    const { user } = renderApp('/painel/livros');
+
+    await user.click(await button('Ver resenha de Dom Casmurro'));
+    await user.click(await button('Ocultar resenha'));
+
+    expect(await dialog().findByRole('alert')).toHaveTextContent('O servidor falhou.');
+    expect(dialog().getByText('Um marido conta a própria história.')).toBeVisible();
+  });
+
+  it('explains why the review could not be loaded', async () => {
+    server.use(
+      http.get('/api/admin/books/:id/review', () =>
+        apiError(404, 'BOOK_NOT_FOUND', 'Livro não encontrado.'),
+      ),
+    );
+    const { user } = renderApp('/painel/livros');
+
+    await user.click(await button('Ver resenha de Dom Casmurro'));
+
+    expect(await dialog().findByRole('alert')).toHaveTextContent('Livro não encontrado.');
+  });
+});
+
 describe('managing comments', () => {
   it('filters the reported ones and dismisses the reports', async () => {
     const { user } = renderApp('/painel/comentarios');

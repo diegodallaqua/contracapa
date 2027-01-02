@@ -59,6 +59,7 @@ describe('accessibility', () => {
 
   it('of the discussion and its windows', async () => {
     club.comments.push(comment(10, 'Meu comentário.', { isOwn: true }));
+    club.review = { text: 'Um marido conta a própria história.' };
     const { user } = renderApp('/estante/10');
     await screen.findByText('Bentinho exagera.');
     expect(await findProblems()).toEqual([]);
@@ -74,6 +75,16 @@ describe('accessibility', () => {
   it('of the account', async () => {
     renderApp('/conta');
     await screen.findByRole('heading', { name: 'Minha conta' });
+
+    expect(await findProblems()).toEqual([]);
+  });
+
+  it('of the review in the admin panel', async () => {
+    club.user = admin;
+    server.use(...createFakeAdminApi().handlers);
+    const { user } = renderApp('/painel/livros');
+    await click(user, 'Ver resenha de Dom Casmurro');
+    await screen.findByText('Um marido conta a própria história.');
 
     expect(await findProblems()).toEqual([]);
   });

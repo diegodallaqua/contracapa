@@ -6,6 +6,7 @@ import type { Discussion } from './comments.api';
 import { useUnlockedComments } from './use-unlocked-comments';
 
 const discussionWith = (...ids: number[]): Discussion => ({
+  review: null,
   comments: ids.map((id) => ({
     id,
     authorName: 'Rafael Nogueira',

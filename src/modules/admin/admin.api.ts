@@ -33,6 +33,13 @@ export interface ModeratedComment {
   reportCount: number;
 }
 
+/** What an LLM wrote about a book. Readers only see the ones that are ready. */
+export interface BookReview {
+  status: 'pending' | 'ready' | 'unavailable' | 'hidden';
+  text: string | null;
+  llmModel: string | null;
+}
+
 type BookInput = Omit<CatalogBook, 'id'>;
 type NewUser = Credentials & Pick<User, 'name' | 'type'>;
 
@@ -45,6 +52,13 @@ export const updateBook = (id: number, book: BookInput) =>
   http.patch<CatalogBook>(`/admin/books/${id}`, book);
 
 export const deleteBook = (id: number) => http.delete(`/admin/books/${id}`);
+
+export const getReview = (bookId: number, signal: AbortSignal) =>
+  http.get<BookReview>(`/admin/books/${bookId}/review`, { signal });
+
+export const rewriteReview = (bookId: number) => http.post<void>(`/admin/books/${bookId}/review`);
+
+export const hideReview = (bookId: number) => http.delete(`/admin/books/${bookId}/review`);
 
 export const listUsers = (query: ListQuery, signal: AbortSignal) =>
   http.get<Paginated<User>>('/admin/users', { query: { ...query }, signal });
